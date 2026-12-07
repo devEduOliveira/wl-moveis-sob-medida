@@ -1,6 +1,6 @@
 # WL Móveis Sob Medida (site)
 
-Site estático em **Angular 11.2.14** (CLI 11.2.19, TypeScript 4.0.8) com prerender via `@nguniversal`, para **Node 16** localmente; o CI e o deploy usam **Node 14**, como pede a spec do card.
+Site estático em **Angular 11.2.14** (CLI 11.2.19, TypeScript 4.0.8) com prerender via `@nguniversal`, em **Node 16** (`.nvmrc`), localmente, no CI e no deploy.
 
 ## Como rodar
 
@@ -23,8 +23,8 @@ npm run format -- <arquivos>   # Prettier do projeto
 
 ## Como publicar
 
-- **CI:** `.github/workflows/ci.yml` roda a cada push com **Node 14**: `npm ci`, `prettier --check .`, build de produção, prerender e testes.
-- **Vercel:** o deploy é feito pelo GitHub Actions (job `deploy`, só em push na `main`): o site é gerado com Node 14 e a pasta pronta é enviada com `vercel deploy --prebuilt --prod`. A Vercel não faz build (ela não oferece mais Node 14/16 e o webpack 4 do Angular 11 falha nos Node novos). Cadastre nos segredos do repositório `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` (nunca no código; veja `.env.example`). O deploy não foi executado aqui: a primeira publicação valida o fluxo.
+- **CI:** `.github/workflows/ci.yml` (na raiz do repositório) roda em `front/` a cada push e pull request, com o Node do `.nvmrc`: `npm ci`, `prettier --check .`, build de produção, prerender e testes.
+- **Vercel:** o deploy é feito pelo GitHub Actions (job `deploy`, só em push na `main`): o site é gerado com o mesmo Node 16 e a pasta pronta é enviada com `vercel deploy --prebuilt --prod`. A Vercel não faz build (ela não oferece mais Node 14/16 e o webpack 4 do Angular 11 falha nos Node novos). Cadastre nos segredos do repositório `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` (nunca no código; veja `.env.example`). O deploy não foi executado aqui: a primeira publicação valida o fluxo.
 
 ## Estrutura
 

@@ -3,7 +3,7 @@
 // Não automatizáveis aqui (conferidos pelos comandos/portões da esteira):
 //  - CA-1: `npm ci` + `ng build` com código de saída 0 é o próprio comando de build do gate.
 //  - CA-5 (parte `prettier --check`): é um comando de CLI; os 4 arquivos de raiz do CA-5 já existem e já têm cobertura de fato.
-//  - CA-9: o workflow vive em .github/ (fora de src; o diretório ainda não existe e um require.context nele quebraria a compilação); só se prova rodando o CI.
+//  - CA-9: o workflow vive em .github/ na raiz do repositório (fora do projeto Angular, fora do alcance do require.context); só se prova rodando o CI.
 //  - CA-10: depende da URL real da Vercel respondendo 200.
 import { Location } from '@angular/common';
 import { Component } from '@angular/core';
