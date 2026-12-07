@@ -17,7 +17,9 @@ module.exports = function (config) {
       require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma'),
     ],
-    client: { clearContext: false },
+    // Sem iframe: no Chrome headless o iframe do Karma não recebe o foco do navegador, `:focus-visible` nunca casa
+    // e todo teste de contorno de foco falha mesmo com o CSS certo.
+    client: { clearContext: false, useIframe: false },
     coverageReporter: {
       dir: require('path').join(__dirname, './coverage/wl-moveis-sob-medida-front'),
       subdir: '.',
