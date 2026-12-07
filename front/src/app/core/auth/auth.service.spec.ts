@@ -2,7 +2,7 @@ import { ConfigService } from '../services/config.service';
 import { AuthService } from './auth.service';
 
 describe('AuthService', () => {
-  const config = (obrigatoria: boolean) => ({ autenticacaoObrigatoria: obrigatoria }) as ConfigService;
+  const config = (obrigatoria: boolean) => ({ autenticacaoObrigatoria: obrigatoria } as ConfigService);
 
   beforeEach(() => sessionStorage.clear());
   afterEach(() => sessionStorage.clear());
