@@ -1,0 +1,107 @@
+<div class="pagina">
+  <header class="container topo">
+    <p class="rotulo-secao">Mostruário</p>
+    <h1 class="titulo">Materiais que usamos</h1>
+    <p class="intro">Trabalhamos somente com MDF. Veja padrões, puxadores e ferragens.</p>
+  </header>
+
+  <div #conteudo class="conteudo">
+    <div class="abas">
+      <div class="container abas__lista" role="tablist" aria-label="Mostruário" (keydown)="aoTeclarAbas($event)">
+        <button
+          *ngFor="let a of abas"
+          type="button"
+          class="aba"
+          role="tab"
+          [id]="'aba-' + a.id"
+          [class.aba--ativa]="aba === a.id"
+          [attr.aria-selected]="aba === a.id"
+          [attr.aria-controls]="aba === a.id ? 'painel-' + a.id : null"
+          [attr.tabindex]="aba === a.id ? 0 : -1"
+          (click)="abrir(a.id)"
+        >
+          {{ a.rotulo }}
+        </button>
+      </div>
+    </div>
+
+    <section *ngIf="aba === 'mdf'" id="painel-mdf" class="faixa" role="tabpanel" aria-labelledby="aba-mdf">
+      <div class="container faixa__topo">
+        <div class="segmentos" role="group" aria-label="Família de MDF">
+          <button
+            *ngFor="let g of grupos"
+            type="button"
+            class="segmento"
+            [class.segmento--ativo]="grupo === g.id"
+            [attr.aria-pressed]="grupo === g.id"
+            (click)="escolherGrupo(g.id)"
+          >
+            {{ g.rotulo }}
+          </button>
+        </div>
+      </div>
+      <ng-container *ngFor="let g of grupos">
+        <app-carrossel-foco
+          *ngIf="grupo === g.id"
+          [attr.data-teste]="'grupo-' + g.id"
+          [itens]="g.padroes"
+          [rotulo]="'Padrões de MDF: ' + g.titulo"
+          [inicial]="4"
+        >
+          <ng-template let-p>
+            <app-amostra-mdf [cor]="p.cor" [estilo]="p.estilo"></app-amostra-mdf>
+            <span class="sr-only">{{ p.nome }}, {{ p.fabricante }}</span>
+          </ng-template>
+          <ng-template #palco let-p>
+            <app-amostra-mdf class="palco__peca palco__peca--mdf" [cor]="p.cor" [estilo]="p.estilo"></app-amostra-mdf>
+            <div class="ficha">
+              <p class="ficha__categoria">{{ g.titulo }}</p>
+              <h2 class="ficha__nome">{{ p.nome }}</h2>
+              <p class="ficha__fabricante">{{ p.fabricante }}</p>
+              <p class="ficha__texto">{{ p.descricao }}</p>
+            </div>
+          </ng-template>
+        </app-carrossel-foco>
+      </ng-container>
+    </section>
+
+    <section *ngIf="aba === 'puxadores'" id="painel-puxadores" class="faixa faixa--puxadores" role="tabpanel" aria-labelledby="aba-puxadores">
+      <app-carrossel-foco data-teste="grupo-puxadores" [itens]="puxadores" rotulo="Modelos de puxadores" [inicial]="4">
+        <ng-template let-x>
+          <app-puxador-ilustracao [tipo]="x.tipo" [cor]="x.cor"></app-puxador-ilustracao>
+          <span class="sr-only">{{ x.nome }}</span>
+        </ng-template>
+        <ng-template #palco let-x>
+          <app-puxador-ilustracao class="palco__peca palco__peca--puxador" [tipo]="x.tipo" [cor]="x.cor"></app-puxador-ilustracao>
+          <div class="ficha">
+            <p class="ficha__categoria">Puxadores</p>
+            <h2 class="ficha__nome">{{ x.nome }}</h2>
+            <p class="ficha__fabricante">{{ x.material }}, {{ x.acabamento }}</p>
+            <p class="ficha__texto">{{ x.descricao }}</p>
+          </div>
+        </ng-template>
+      </app-carrossel-foco>
+    </section>
+
+    <section *ngIf="aba === 'ferragens'" id="painel-ferragens" class="container ferragens-painel" role="tabpanel" aria-labelledby="aba-ferragens">
+      <div *ngFor="let c of ferragens" class="categoria" [attr.data-teste]="'ferragens-' + c.id">
+        <h2 class="categoria__titulo">{{ c.titulo }}</h2>
+        <ul class="ferragens">
+          <li *ngFor="let f of c.itens" class="ferragem">
+            <app-ferragem-icone class="ferragem__icone" [icone]="f.icone"></app-ferragem-icone>
+            <h3 class="ferragem__nome">{{ f.nome }}</h3>
+            <p class="ferragem__texto">{{ f.descricao }}</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="container fecho">
+    <p *ngIf="aba !== 'ferragens'" class="legenda aviso" role="note">{{ aviso }}</p>
+    <div class="chamada">
+      <p class="chamada__texto">Já sabe o que quer? Leve suas escolhas para o orçamento.</p>
+      <a app-botao variante="primario" tamanho="g" routerLink="/orcamento">Pedir orçamento</a>
+    </div>
+  </div>
+</div>

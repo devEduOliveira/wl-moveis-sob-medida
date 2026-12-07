@@ -1,0 +1,191 @@
+@use 'sass:map';
+
+// Único lugar de cor, fonte, espaçamento, raio, sombra e breakpoints.
+// As custom properties ficam no mixin `tokens-root`, incluído UMA vez em styles.scss
+// (assim os componentes que importam este arquivo para usar os breakpoints não repetem o :root).
+
+// Breakpoints (mobile first; use em @media (min-width: $bp-...)). Documentados:
+//   $bp-sm  576px  celular grande
+//   $bp-md  768px  tablet
+//   $bp-lg 1024px  desktop: o header troca o hambúrguer pelo menu aberto
+//   $bp-xl 1280px  desktop largo
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Cores por tema. Cada chave vira `--cor-<chave>`, e todos os temas precisam ter as mesmas chaves (conferido em `conferir-temas`).
+//   destaque       só fundo, borda e detalhe: nunca cor de texto sobre fundo claro (não passa AA)
+//   detalhe-escuro detalhe dourado sobre fundo ESCURO (ícones, contraste de não-texto >= 3:1 contra a marca). Nunca para texto.
+//   erro           vermelho com contraste AA sobre o fundo do tema
+//   overlay(-forte) véu sobre fotos
+//   dourado-texto  dourado para TEXTO pequeno (rótulos) sobre o fundo da página
+//   dourado-claro  dourado para texto sobre a marca e fotos escurecidas
+//   fundo-vidro    header sólido ao rolar
+//   fundo-sec      texto secundário sobre superfície escura
+//   linha-clara    linhas finas sobre superfície escura
+$temas: (
+  claro: (
+    fundo: #f7f4ef,
+    fundo-alt: #ede6dc,
+    texto: #1e1a17,
+    texto-sec: #6b625a,
+    marca: #3b2a20,
+    destaque: #b08d57,
+    destaque-hover: #967544,
+    detalhe-escuro: #b08d57,
+    borda: #d9d0c3,
+    erro: #9b2c1f,
+    foco: #1e1a17,
+    foco-inverso: #f7f4ef,
+    overlay: rgba(30, 26, 23, 0.55),
+    overlay-forte: rgba(30, 26, 23, 0.82),
+    dourado-texto: #7a5f33,
+    dourado-claro: #c9a874,
+    fundo-vidro: rgba(247, 244, 239, 0.94),
+    fundo-sec: rgba(247, 244, 239, 0.74),
+    linha-clara: rgba(247, 244, 239, 0.2),
+  ),
+  escuro: (
+    fundo: #14110f,
+    fundo-alt: #1f1a17,
+    texto: #ede4d6,
+    texto-sec: #9a8f84,
+    marca: #4a3426,
+    destaque: #c9a46a,
+    destaque-hover: #b08356,
+    detalhe-escuro: #c9a46a,
+    borda: #4a3426,
+    erro: #e07a6a,
+    foco: #ede4d6,
+    foco-inverso: #ede4d6,
+    overlay: rgba(30, 26, 23, 0.55),
+    overlay-forte: rgba(30, 26, 23, 0.82),
+    dourado-texto: #c9a46a,
+    dourado-claro: #c9a874,
+    fundo-vidro: rgba(20, 17, 15, 0.94),
+    fundo-sec: rgba(247, 244, 239, 0.74),
+    linha-clara: rgba(247, 244, 239, 0.2),
+  ),
+);
+
+// Tema aplicado no :root; os demais só valem com [data-tema='<nome>'].
+$tema-padrao: claro;
+
+@mixin cores-do-tema($nome) {
+  @if not map.has-key($temas, $nome) {
+    @error "Tema desconhecido: #{$nome}.";
+  }
+  @each $chave, $valor in map.get($temas, $nome) {
+    --cor-#{$chave}: #{$valor};
+  }
+}
+
+// Quebra o build se algum tema tiver chave a mais ou a menos que o padrão.
+@mixin conferir-temas {
+  $base: map.get($temas, $tema-padrao);
+  @each $nome, $cores in $temas {
+    @each $chave in map.keys($base) {
+      @if not map.has-key($cores, $chave) {
+        @error "Tema #{$nome}: falta a cor #{$chave}.";
+      }
+    }
+    @each $chave in map.keys($cores) {
+      @if not map.has-key($base, $chave) {
+        @error "Tema #{$nome}: a cor #{$chave} não existe no tema #{$tema-padrao}.";
+      }
+    }
+  }
+}
+
+@mixin tokens-root {
+  @include conferir-temas;
+
+  :root {
+    @include cores-do-tema($tema-padrao);
+
+    // Fontes
+    --fonte-titulo: 'Playfair Display', Georgia, serif;
+    --fonte-texto: 'Manrope', system-ui, sans-serif;
+    --peso-regular: 400;
+    --peso-medio: 500;
+    --peso-semi: 600;
+    // Títulos: Playfair em 500 nos grandes (h1, h2) e 600 nos menores.
+    --peso-titulo-grande: 500;
+    --peso-titulo: 600;
+
+    // Escala fluida
+    --fs-h1: clamp(2.25rem, 1.6rem + 3vw, 4rem);
+    --fs-h2: clamp(1.875rem, 1.45rem + 2vw, 3rem);
+    --fs-h3: clamp(1.5rem, 1.25rem + 1.2vw, 2.25rem);
+    --fs-h4: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    // Corpo: 16px no celular, 17-18px no desktop.
+    --fs-corpo: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    --fs-small: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+    --fs-legenda: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --altura-linha: 1.6;
+    // Texto corrido de leitura (página Sobre): maior e com mais entrelinha.
+    --fs-leitura: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    --altura-leitura: 1.75;
+
+    // Espaçamento
+    --esp-1: 0.25rem;
+    --esp-2: 0.5rem;
+    --esp-3: 0.75rem;
+    --esp-4: 1rem;
+    --esp-5: 1.5rem;
+    --esp-6: 2.5rem;
+    --esp-7: 4rem;
+    --esp-8: 6rem;
+
+    // Raio, borda, sombra e foco
+    --raio-sm: 2px;
+    --raio: 4px;
+    --borda-largura: 1px;
+    --sombra-sutil: 0 1px 3px rgba(30, 26, 23, 0.08);
+    --sombra-media: 0 12px 32px rgba(30, 26, 23, 0.18);
+    --transicao: 0.25s ease;
+    // Amostras do mostruário (sombra e brilho sobre o tom do padrão).
+    --amostra-sombra: rgba(0, 0, 0, 0.3);
+    --amostra-brilho: rgba(255, 255, 255, 0.32);
+    --foco-largura: 3px;
+    --foco-offset: 2px;
+    --opacidade-desabilitado: 0.5;
+
+    --sombra-minima: 0 1px 0 rgba(30, 26, 23, 0.06), 0 6px 20px rgba(30, 26, 23, 0.05);
+
+    // Tipografia editorial
+    --fs-display: clamp(2.75rem, 1.4rem + 5.6vw, 6.25rem);
+    --fs-titulo: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    --fs-subtitulo: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+    --fs-rotulo: 0.75rem;
+    --fs-controle: 0.8125rem;
+    --espacejado: 0.18em; // letter-spacing de rótulos, menu e botões
+    --espacejado-curto: 0.12em;
+
+    // Ritmo da página
+    --altura-header: 4.5rem; // 72px
+    --esp-secao: clamp(4.5rem, 2.8rem + 6.7vw, 9rem); // 72-96px no celular, 120-144px no desktop
+    --margem-pagina: clamp(1.5rem, 0.25rem + 4.2vw, 4rem);
+
+    // Tamanhos de controle (altura mínima: também alvo de toque)
+    --alvo-p: 2.25rem;
+    --alvo-m: 2.75rem;
+    --alvo-g: 3.5rem;
+
+    // Container
+    --container-max: 84rem;
+    --container-texto: 40rem;
+    // Texto corrido de leitura (página Sobre): ~65 caracteres por linha.
+    --medida-texto: 65ch;
+    --card-min: 16rem;
+  }
+
+  @each $nome in map.keys($temas) {
+    @if $nome != $tema-padrao {
+      [data-tema='#{$nome}'] {
+        @include cores-do-tema($nome);
+      }
+    }
+  }
+}

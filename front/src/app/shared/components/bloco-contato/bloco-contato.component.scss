@@ -1,0 +1,98 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+.contato {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-7);
+}
+
+.contato__texto {
+  min-width: 0;
+}
+
+.contato__lista {
+  display: grid;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: var(--esp-5) 0 0;
+  border-top: var(--borda-largura) solid var(--cor-destaque);
+  list-style: none;
+}
+
+.contato__item {
+  min-width: 0;
+}
+
+.cartao {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--esp-4);
+  min-height: var(--alvo-m);
+  color: var(--cor-texto);
+  text-decoration: none;
+}
+
+.cartao__icone {
+  display: inline-flex;
+  padding-top: var(--esp-1);
+  color: var(--cor-dourado-texto);
+  --icone-tamanho: 1.25rem;
+}
+
+// Traço fino nos ícones.
+.cartao__icone ::ng-deep svg {
+  stroke-width: 1.2;
+}
+
+.cartao__texto {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cartao__rotulo {
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.cartao__valor {
+  font-size: var(--fs-corpo);
+}
+
+.cartao--link .cartao__valor {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: var(--esp-1);
+  transition: text-decoration-color var(--transicao);
+}
+
+.cartao--link:hover .cartao__valor {
+  text-decoration-color: var(--cor-destaque);
+}
+
+.contato__mapa {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  --mapa-altura: calc(var(--card-min) * 1.25);
+}
+
+@media (min-width: $bp-lg) {
+  .contato {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--esp-8);
+    align-items: stretch;
+  }
+
+  .contato__mapa {
+    --mapa-altura: 100%;
+  }
+}

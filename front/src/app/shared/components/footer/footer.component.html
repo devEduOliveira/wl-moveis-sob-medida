@@ -1,0 +1,61 @@
+<footer class="rodape">
+  <div class="container rodape__conteudo">
+    <div class="rodape__bloco">
+      <p class="rodape__marca">{{ marca }}</p>
+      <p *ngIf="frase" class="rodape__frase">{{ frase }}</p>
+    </div>
+
+    <div *ngIf="temContato" class="rodape__bloco">
+      <h2 class="rodape__titulo">Contato</h2>
+      <ul class="rodape__lista">
+        <li *ngIf="whatsappHref">
+          <a class="rodape__item" [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            <app-icone nome="whatsapp"></app-icone>
+            <span>WhatsApp<span class="sr-only"> (abre em nova aba)</span></span>
+          </a>
+        </li>
+        <li *ngIf="telefoneHref">
+          <a class="rodape__item" [href]="telefoneHref">
+            <app-icone nome="telefone"></app-icone>
+            <span>{{ telefone }}</span>
+          </a>
+        </li>
+        <li *ngIf="email">
+          <a class="rodape__item" [href]="'mailto:' + email">
+            <app-icone nome="email"></app-icone>
+            <span>{{ email }}</span>
+          </a>
+        </li>
+        <li *ngIf="endereco" class="rodape__item">
+          <app-icone nome="endereco"></app-icone>
+          <span>{{ endereco }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div *ngIf="temSocial" class="rodape__bloco">
+      <h2 class="rodape__titulo">Siga e visite</h2>
+      <ul class="rodape__lista">
+        <li *ngIf="instagram">
+          <a class="rodape__item" [href]="instagram" target="_blank" rel="noopener noreferrer">
+            <app-icone nome="instagram"></app-icone>
+            <span>Instagram {{ usuarioInstagram }}<span class="sr-only"> (abre em nova aba)</span></span>
+          </a>
+        </li>
+        <li *ngIf="horario" class="rodape__item">
+          <app-icone nome="relogio"></app-icone>
+          <span>
+            <strong class="rodape__rotulo">Horário de atendimento</strong>
+            {{ horario }}
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="copyright" class="rodape__base">
+    <div class="container">
+      <small>{{ copyright }}</small>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,34 @@
+<div class="carrossel" role="group" aria-roledescription="carrossel" [attr.aria-label]="rotulo || null">
+  <div *ngIf="palco && itens.length" class="container palco" data-teste="carrossel-palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltar($event)">
+    <ng-container *ngTemplateOutlet="palco; context: contexto(itens[foco] || itens[0], foco)"></ng-container>
+  </div>
+
+  <ul #trilho class="trilho" (scroll)="aoRolar()" (keydown)="aoTeclar($event)">
+    <li
+      #elemento
+      *ngFor="let item of itens; let i = index"
+      class="item"
+      [class.item--foco]="i === foco"
+      role="group"
+      aria-roledescription="item"
+      [attr.aria-label]="i + 1 + ' de ' + total"
+      [attr.tabindex]="i === foco ? 0 : -1"
+      (mousemove)="aoMoverMouse($event, i)"
+      (focus)="focar(i)"
+      (click)="selecionar(i)"
+    >
+      <ng-container *ngTemplateOutlet="modelo; context: contexto(item, i)"></ng-container>
+    </li>
+  </ul>
+
+  <div class="container controles">
+    <span class="contador" data-teste="carrossel-contador">{{ contador }}</span>
+    <span class="progresso" aria-hidden="true"><span class="progresso__barra" data-teste="carrossel-progresso" [style.width.%]="progresso"></span></span>
+    <button type="button" class="seta" data-teste="carrossel-anterior" aria-label="Item anterior" [disabled]="foco <= 0" (click)="mover(-1)">
+      <app-icone nome="seta-esquerda"></app-icone>
+    </button>
+    <button type="button" class="seta" data-teste="carrossel-proximo" aria-label="Próximo item" [disabled]="foco >= total - 1" (click)="mover(1)">
+      <app-icone nome="seta-direita"></app-icone>
+    </button>
+  </div>
+</div>

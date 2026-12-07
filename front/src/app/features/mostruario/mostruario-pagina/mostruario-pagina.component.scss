@@ -1,0 +1,284 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+.pagina {
+  padding-bottom: var(--esp-secao);
+}
+
+.topo {
+  padding-top: var(--esp-5);
+  padding-bottom: var(--esp-5);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--fs-titulo);
+  line-height: 1.05;
+}
+
+.intro {
+  margin: var(--esp-3) 0 0;
+  color: var(--cor-texto-sec);
+}
+
+// Abas fixas sob o cabeçalho.
+.abas {
+  position: sticky;
+  top: var(--altura-header);
+  z-index: 20;
+  background: var(--cor-fundo);
+  border-bottom: var(--borda-largura) solid var(--cor-borda);
+}
+
+.abas__lista {
+  display: flex;
+  gap: var(--esp-6);
+}
+
+.aba {
+  min-height: var(--alvo-g);
+  padding: 0;
+  border: 0;
+  border-bottom: calc(var(--borda-largura) * 2) solid transparent;
+  background: transparent;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-controle);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.aba:hover {
+  color: var(--cor-texto);
+}
+
+.aba--ativa {
+  border-bottom-color: var(--cor-destaque);
+  color: var(--cor-texto);
+}
+
+// Faixa escura de ponta a ponta: o desfoque das laterais do carrossel se mistura com ela.
+.faixa {
+  padding: var(--esp-4) 0 var(--esp-5);
+  overflow: hidden;
+  background: var(--cor-marca);
+  color: var(--cor-fundo);
+  --cor-foco: var(--cor-foco-inverso);
+}
+
+.faixa__topo {
+  margin-bottom: var(--esp-4);
+}
+
+.segmentos {
+  display: inline-flex;
+  max-width: 100%;
+  border: var(--borda-largura) solid var(--cor-linha-clara);
+}
+
+.segmento {
+  min-height: var(--alvo-m);
+  padding: 0 var(--esp-4);
+  border: 0;
+  background: transparent;
+  color: var(--cor-fundo);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado-curto);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.segmento--ativo {
+  background: var(--cor-destaque);
+  color: var(--cor-texto);
+}
+
+// Palco: peça grande e a ficha ao lado (embaixo no celular).
+:host ::ng-deep .palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-5);
+  align-items: end;
+}
+
+.palco__peca {
+  width: 100%;
+}
+
+.palco__peca--mdf {
+  max-width: calc(var(--card-min) * 0.85);
+}
+
+.palco__peca--puxador {
+  max-width: calc(var(--card-min) * 1.5);
+}
+
+.ficha {
+  min-width: 0;
+  // Altura reservada: a página não pula quando o texto muda de tamanho.
+  min-height: calc(var(--esp-8) * 2);
+}
+
+.ficha__categoria {
+  margin: 0 0 var(--esp-3);
+  color: var(--cor-dourado-claro);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.ficha__nome {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fs-subtitulo);
+}
+
+.ficha__fabricante {
+  margin: 0 0 var(--esp-3);
+  padding-bottom: var(--esp-3);
+  border-bottom: var(--borda-largura) solid var(--cor-linha-clara);
+}
+
+.ficha__texto {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--cor-fundo-sec);
+}
+
+// Ferragens: por categoria, sem caixas, só linhas finas.
+.ferragens-painel {
+  padding-top: var(--esp-7);
+}
+
+.categoria + .categoria {
+  margin-top: var(--esp-secao);
+}
+
+.categoria__titulo {
+  margin: 0 0 var(--esp-5);
+  font-size: var(--fs-subtitulo);
+}
+
+.ferragens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--esp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ferragem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--esp-4);
+  padding: var(--esp-5) 0;
+  border-top: var(--borda-largura) solid var(--cor-borda);
+}
+
+.ferragem__icone {
+  grid-row: 1 / -1;
+  width: var(--alvo-g);
+  height: var(--alvo-g);
+  color: var(--cor-dourado-texto);
+}
+
+.ferragem__nome {
+  margin: 0 0 var(--esp-1);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-corpo);
+  font-weight: var(--peso-semi);
+}
+
+.ferragem__texto {
+  margin: 0;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-small);
+}
+
+.fecho {
+  padding-top: var(--esp-5);
+}
+
+.aviso {
+  max-width: var(--medida-texto);
+}
+
+.chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-5);
+  margin-top: var(--esp-secao);
+  padding-top: var(--esp-6);
+  border-top: var(--borda-largura) solid var(--cor-destaque);
+}
+
+.chamada__texto {
+  max-width: 24ch;
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-subtitulo);
+  line-height: 1.2;
+}
+
+@media (min-width: $bp-md) {
+  :host ::ng-deep .palco {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--esp-7);
+  }
+
+  .palco__peca {
+    justify-self: end;
+  }
+
+  // A peça acompanha a altura da tela, para miniaturas, contador e setas caberem na primeira dobra.
+  .palco__peca--mdf {
+    max-width: calc(clamp(16rem, 100vh - 35.5rem, 25rem) * 0.8);
+  }
+
+  .palco__peca--puxador {
+    max-width: calc(clamp(16rem, 100vh - 35.5rem, 25rem) * 1.4);
+  }
+
+  .ferragens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: $bp-lg) {
+  // Título à esquerda e a linha de apoio ao lado, assentada na base: o conteúdo sobe.
+  .topo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--esp-7);
+    align-items: end;
+  }
+
+  .topo .rotulo-secao {
+    grid-column: 1 / -1;
+  }
+
+  .categoria {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--esp-6);
+  }
+
+  .categoria__titulo {
+    padding-top: var(--esp-5);
+  }
+
+  .categoria .ferragens {
+    border-bottom: var(--borda-largura) solid var(--cor-borda);
+  }
+}

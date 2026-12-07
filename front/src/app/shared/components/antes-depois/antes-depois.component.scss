@@ -1,0 +1,72 @@
+// Quem usa pode trocar a proporção (--prop-comparacao) e limitar a largura (--largura-comparacao).
+:host {
+  display: block;
+  max-width: 100%;
+}
+
+.moldura {
+  position: relative;
+  width: 100%;
+  max-width: var(--largura-comparacao, 100%);
+}
+
+.comparador {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--prop-comparacao, 16 / 10);
+  overflow: hidden;
+  --divider-width: var(--borda-largura);
+  --divider-color: var(--cor-fundo);
+}
+
+.comparador:focus-visible {
+  outline: var(--foco-largura) solid var(--cor-foco);
+  outline-offset: var(--foco-offset);
+}
+
+.comparador img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: var(--prop-comparacao, 16 / 10);
+  object-fit: cover;
+}
+
+// Alça de arrastar: quadrado dourado com setas, sobre a linha vertical clara do divisor.
+.alca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  border: var(--borda-largura) solid var(--cor-fundo);
+  background: var(--cor-destaque);
+  color: var(--cor-texto);
+  cursor: ew-resize;
+}
+
+.alca__setas {
+  width: var(--esp-5);
+  height: var(--esp-5);
+}
+
+.rotulo {
+  position: absolute;
+  bottom: var(--esp-4);
+  padding: var(--esp-1) var(--esp-3);
+  background: var(--cor-overlay-forte);
+  color: var(--cor-fundo);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.rotulo--antes {
+  left: var(--esp-4);
+}
+
+.rotulo--depois {
+  right: var(--esp-4);
+}

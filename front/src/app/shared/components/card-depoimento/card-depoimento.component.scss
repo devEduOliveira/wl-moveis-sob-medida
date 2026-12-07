@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+// Citação sem caixa: uma linha dourada em cima, o texto grande e quem disse.
+.depoimento {
+  margin: 0;
+  padding: var(--esp-5) 0 0;
+  border-top: var(--borda-largura) solid var(--cor-destaque);
+}
+
+.depoimento__nota {
+  margin-bottom: var(--esp-4);
+}
+
+.depoimento__texto {
+  margin: 0 0 var(--esp-4);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-h4);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.depoimento__autor {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-small);
+}
+
+.depoimento__detalhe {
+  color: var(--cor-texto-sec);
+}

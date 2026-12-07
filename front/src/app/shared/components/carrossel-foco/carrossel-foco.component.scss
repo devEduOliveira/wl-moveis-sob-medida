@@ -1,0 +1,120 @@
+@import '../../../../styles/tokens';
+
+// Feito para uma faixa de fundo contrastante de ponta a ponta: as bordas do trilho se dissolvem na própria faixa.
+// Quem usa define as cores pelo texto (`color`) e a largura das miniaturas com --carrossel-item.
+:host {
+  display: block;
+  min-width: 0;
+  --item: var(--carrossel-item, 5.5rem);
+}
+
+.trilho {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-3);
+  margin: var(--esp-4) 0 0;
+  padding: var(--esp-2) calc(50% - var(--item) / 2) var(--esp-3);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(90deg, transparent 0, black 18%, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 18%, black 82%, transparent 100%);
+}
+
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+
+// Miniaturas: menores e apagadas; a em foco volta ao tamanho cheio.
+.item {
+  flex: none;
+  width: var(--item);
+  scroll-snap-align: center;
+  cursor: pointer;
+  opacity: 0.45;
+  transform: scale(0.86);
+  transform-origin: center bottom;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+.item--foco {
+  opacity: 1;
+  transform: none;
+}
+
+.item:focus-visible {
+  outline: var(--foco-largura) solid var(--cor-foco);
+  outline-offset: calc(var(--foco-offset) * -1);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.contador {
+  flex: none;
+  font-size: var(--fs-controle);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--espacejado-curto);
+}
+
+.progresso {
+  position: relative;
+  flex: 1;
+  height: var(--borda-largura);
+  margin: 0 var(--esp-3);
+  background: var(--cor-linha-clara);
+}
+
+.progresso__barra {
+  position: absolute;
+  top: calc(var(--borda-largura) * -0.5);
+  left: 0;
+  height: calc(var(--borda-largura) * 2);
+  background: var(--cor-destaque);
+  transition: width var(--transicao);
+}
+
+.seta {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity var(--transicao);
+  --icone-tamanho: 1.25rem;
+}
+
+.seta:hover:not(:disabled) {
+  opacity: 0.7;
+}
+
+.seta:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .progresso__barra {
+    transition: none;
+  }
+}
+
+@media (min-width: $bp-md) {
+  :host {
+    --item: var(--carrossel-item, 6rem);
+  }
+}

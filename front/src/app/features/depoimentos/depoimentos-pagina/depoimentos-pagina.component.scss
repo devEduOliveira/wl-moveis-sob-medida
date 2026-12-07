@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.intro {
+  max-width: var(--container-texto);
+  margin-bottom: var(--esp-6);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  gap: var(--esp-5);
+}
+
+.extras {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  margin-top: var(--esp-4);
+}
+
+.foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}

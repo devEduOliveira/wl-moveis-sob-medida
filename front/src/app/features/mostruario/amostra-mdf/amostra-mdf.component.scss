@@ -1,0 +1,86 @@
+@import './texturas';
+
+:host {
+  display: block;
+}
+
+.amostra {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--amostra-cor);
+  box-shadow: inset 0 0 0 var(--borda-largura) var(--amostra-sombra);
+}
+
+// Reflexo suave por cima de qualquer padrão.
+.amostra::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--amostra-brilho) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+// Textura sobre o tom: o ruído é preto (padrões claros) ou branco (escuros).
+.amostra--claro {
+  --grao: #{$tex-grao-liso};
+  --veio: #{$tex-veio-fino};
+  --veio-largo: #{$tex-veio-largo};
+  --pedra: #{$tex-concreto};
+  --escova: #{$tex-escovado};
+  --mistura: multiply;
+}
+
+.amostra--escuro {
+  --grao: #{$tex-grao-liso-claro};
+  --veio: #{$tex-veio-fino-claro};
+  --veio-largo: #{$tex-veio-largo-claro};
+  --pedra: #{$tex-concreto-claro};
+  --escova: #{$tex-escovado-claro};
+  --mistura: soft-light;
+}
+
+.amostra--liso {
+  background-image: var(--grao);
+  background-blend-mode: var(--mistura);
+}
+
+.amostra--madeira {
+  background-image: var(--veio-largo), var(--veio), var(--grao);
+  background-blend-mode: var(--mistura), var(--mistura), var(--mistura);
+}
+
+// Ripas verticais em relevo, sobre um veio de madeira.
+.amostra--ripado {
+  background-image: repeating-linear-gradient(
+      90deg,
+      var(--amostra-sombra) 0,
+      transparent 3px,
+      transparent 20px,
+      var(--amostra-brilho) 22px,
+      transparent 24px,
+      transparent 28px
+    ),
+    var(--veio), var(--grao);
+  background-blend-mode: normal, var(--mistura), var(--mistura);
+}
+
+// Trama de tecido: fios cruzados bem finos.
+.amostra--tecido {
+  background-image: repeating-linear-gradient(0deg, var(--amostra-sombra) 0, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, var(--amostra-sombra) 0, transparent 1px, transparent 3px), var(--grao);
+  background-blend-mode: normal, normal, var(--mistura);
+}
+
+.amostra--concreto {
+  background-image: var(--pedra), var(--grao);
+  background-blend-mode: var(--mistura), var(--mistura);
+}
+
+// Metálico: escovado com reflexos em faixa.
+.amostra--metalico {
+  background-image: linear-gradient(115deg, transparent 0%, var(--amostra-brilho) 28%, transparent 46%, var(--amostra-brilho) 70%, transparent 100%),
+    var(--escova);
+  background-blend-mode: normal, var(--mistura);
+}

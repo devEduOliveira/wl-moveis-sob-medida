@@ -1,0 +1,209 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+.pagina {
+  padding-bottom: var(--esp-secao);
+}
+
+// Topo curto, para o antes e depois aparecer já na primeira tela.
+.topo {
+  padding-top: var(--esp-6);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--fs-titulo);
+  line-height: 1.05;
+}
+
+.intro {
+  margin: var(--esp-3) 0 0;
+  color: var(--cor-texto-sec);
+}
+
+.antes-depois {
+  margin-top: var(--esp-6);
+}
+
+.antes-depois__titulo {
+  margin-bottom: var(--esp-3);
+}
+
+.antes-depois__legenda {
+  margin: var(--esp-2) 0 0;
+}
+
+.projetos {
+  margin-top: var(--esp-secao);
+}
+
+// Filtros fixos no topo enquanto o grid passa.
+.barra {
+  position: sticky;
+  top: var(--altura-header);
+  z-index: 20;
+  background: var(--cor-fundo);
+  border-bottom: var(--borda-largura) solid var(--cor-borda);
+}
+
+.barra__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-6);
+}
+
+.barra__titulo {
+  display: none;
+  margin: 0;
+}
+
+.filtros {
+  display: flex;
+  min-width: 0;
+  gap: var(--esp-5);
+  overflow-x: auto;
+  padding: var(--esp-2) var(--esp-1);
+  scrollbar-width: none;
+}
+
+.filtros::-webkit-scrollbar {
+  display: none;
+}
+
+// Grid: o primeiro projeto ocupa a largura toda; os outros vão em 2 colunas com alturas alternadas.
+.mosaico {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-5);
+  align-items: start;
+  margin: var(--esp-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mosaico__item {
+  min-width: 0;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cor-fundo-alt);
+  color: var(--cor-fundo);
+  text-decoration: none;
+}
+
+.mosaico__item--destaque .tile {
+  aspect-ratio: 4 / 5;
+}
+
+.tile__imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.tile__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+  background: linear-gradient(to top, var(--cor-overlay-forte) 0%, var(--cor-overlay) 60%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transicao);
+}
+
+.tile__ambiente {
+  color: var(--cor-dourado-claro);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.tile__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-subtitulo);
+  line-height: 1.15;
+}
+
+.tile:hover .tile__overlay,
+.tile:focus-visible .tile__overlay {
+  opacity: 1;
+}
+
+.tile:hover .tile__imagem,
+.tile:focus-visible .tile__imagem {
+  transform: scale(1.03);
+}
+
+.tile:focus-visible {
+  outline-offset: calc(var(--foco-offset) * -2);
+  outline-color: var(--cor-fundo);
+}
+
+// Sem mouse (celular): o nome e o ambiente ficam sempre à vista, num degradê só na base da foto.
+@media (hover: none) {
+  .tile__overlay {
+    background: linear-gradient(to top, var(--cor-overlay-forte) 0%, transparent 55%);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile__imagem,
+  .tile__overlay {
+    transition: none;
+  }
+
+  .tile:hover .tile__imagem,
+  .tile:focus-visible .tile__imagem {
+    transform: none;
+  }
+}
+
+@media (min-width: $bp-md) {
+  .mosaico {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-7) var(--esp-6);
+  }
+
+  .mosaico__item--destaque {
+    grid-column: 1 / -1;
+  }
+
+  .mosaico__item--destaque .tile {
+    aspect-ratio: 21 / 10;
+  }
+
+  // Coluna da direita desce um degrau.
+  .mosaico__item:nth-child(odd):not(.mosaico__item--destaque) {
+    margin-top: var(--esp-7);
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .topo__linha {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--esp-6);
+  }
+
+  .barra__titulo {
+    display: block;
+  }
+}

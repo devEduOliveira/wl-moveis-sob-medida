@@ -1,0 +1,57 @@
+<div class="pagina">
+  <header class="container topo">
+    <p class="rotulo-secao">01 — Portfólio</p>
+    <div class="topo__linha">
+      <h1 class="titulo">Projetos sob medida</h1>
+      <p class="intro">Veja o antes e depois e escolha um ambiente.</p>
+    </div>
+  </header>
+
+  <section *ngIf="comparacoes.length" class="container antes-depois" aria-labelledby="antes-depois-titulo">
+    <h2 id="antes-depois-titulo" class="rotulo-secao antes-depois__titulo">02 — Antes e depois</h2>
+    <app-carrossel-antes-depois [projetos]="comparacoes"></app-carrossel-antes-depois>
+    <p class="legenda antes-depois__legenda">{{ legendaComparacao }}</p>
+  </section>
+
+  <section #projetosRaiz class="projetos" aria-labelledby="projetos-titulo" *ngIf="{ ambiente: ambiente$ | async, projetos: projetos$ | async } as v">
+    <div class="barra">
+      <div class="container barra__conteudo">
+        <h2 id="projetos-titulo" class="rotulo-secao barra__titulo">03 — Projetos</h2>
+        <div class="filtros" role="group" aria-label="Filtrar por ambiente">
+          <button app-chip-filtro [ativo]="!v.ambiente" (click)="filtrar(null)">todos</button>
+          <button *ngFor="let a of ambientes" app-chip-filtro [ativo]="v.ambiente === a" (click)="alternar(a, v.ambiente)">{{ a }}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="sr-only" role="status">{{ v.projetos?.length }} {{ v.projetos?.length === 1 ? 'projeto' : 'projetos' }}</p>
+      <ul class="mosaico" *ngIf="v.projetos?.length; else vazio">
+        <li *ngFor="let p of v.projetos; let i = index; trackBy: trackSlug" class="mosaico__item" [class.mosaico__item--destaque]="i === 0" appRevelar>
+          <a
+            class="tile"
+            [routerLink]="['/portfolio', p.slug]"
+            [style.aspect-ratio]="i === 0 ? null : proporcao(i - 1)"
+            [attr.aria-label]="'Ver projeto ' + p.titulo + ', ' + p.ambiente"
+          >
+            <img
+              class="tile__imagem"
+              [src]="p.capa.src"
+              [attr.srcset]="srcset(p.capa.src) || null"
+              [attr.sizes]="i === 0 ? '(min-width: 1024px) 1344px, 100vw' : '(min-width: 768px) 50vw, 100vw'"
+              [alt]="p.capa.alt"
+              loading="lazy"
+            />
+            <span class="tile__overlay">
+              <span class="tile__ambiente">{{ p.ambiente }}</span>
+              <span class="tile__titulo">{{ p.titulo }}</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <ng-template #vazio>
+        <app-estado-vazio mensagem="Ainda não temos projetos concluídos neste ambiente."></app-estado-vazio>
+      </ng-template>
+    </div>
+  </section>
+</div>

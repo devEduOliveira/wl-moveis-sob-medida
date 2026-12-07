@@ -1,0 +1,87 @@
+.campo {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-5);
+}
+
+.campo__rotulo {
+  font-weight: var(--peso-medio);
+}
+
+.campo--caixa {
+  flex-direction: row;
+  align-items: center;
+}
+
+.campo--caixa .campo__rotulo {
+  order: 2;
+}
+
+.campo--caixa .campo__ajuda,
+.campo--caixa .campo__erro {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.campo__ajuda,
+.campo__erro {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+
+.campo__ajuda {
+  color: var(--cor-texto-sec);
+}
+
+.campo__erro {
+  color: var(--cor-erro);
+  font-weight: var(--peso-medio);
+}
+
+.campo__controle {
+  width: 100%;
+  min-height: var(--alvo-m);
+  padding: var(--esp-2) var(--esp-3);
+  border: var(--borda-largura) solid var(--cor-texto-sec);
+  border-radius: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-corpo);
+}
+
+textarea.campo__controle {
+  min-height: calc(var(--alvo-g) * 2);
+  resize: vertical;
+}
+
+.campo__controle:hover:not(:disabled) {
+  border-color: var(--cor-texto);
+}
+
+.campo__controle[type='checkbox'] {
+  width: var(--esp-5);
+  min-height: var(--esp-5);
+  height: var(--esp-5);
+  padding: 0;
+  accent-color: var(--cor-marca);
+}
+
+.campo__controle[type='file'] {
+  padding: var(--esp-2);
+  background: var(--cor-fundo-alt);
+  border-style: dashed;
+}
+
+.campo__controle[aria-invalid='true'] {
+  border-color: var(--cor-erro);
+  border-width: calc(var(--borda-largura) * 2);
+}
+
+.campo__controle:disabled {
+  background: var(--cor-fundo-alt);
+  opacity: var(--opacidade-desabilitado);
+  cursor: not-allowed;
+}

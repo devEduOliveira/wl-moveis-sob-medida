@@ -1,0 +1,86 @@
+# Configuração base + um perfil por ambiente. O perfil ativo vem de SPRING_PROFILES_ACTIVE (padrão: local).
+# Segredos nunca ficam aqui: use variáveis de ambiente (${NOME}) e o gerenciador de segredos do ambiente.
+spring:
+  application:
+    name: wl-moveis-sob-medida-back
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false          # a transação termina na camada de aplicação, não no controller
+    hibernate:
+      ddl-auto: validate         # o schema é versionado (migrations); o Hibernate só confere
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  error:
+    include-message: never       # mensagens de erro só pelo handler global (formato único)
+
+app:
+  jobs:
+    habilitado: false            # job agendado desligado por padrão (ligue por perfil ou variável APP_JOBS_HABILITADO)
+    tarefas-abertas:
+      cron: "0 0 8 * * *"        # todo dia às 8h
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:h2:mem:wl-moveis-sob-medida-back;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop      # só local: sobe o schema a partir das entidades
+  h2:
+    console:
+      enabled: false
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:wl-moveis-sob-medida-back-teste;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USUARIO}
+    password: ${DB_SENHA}
+logging:
+  level:
+    br.com.wlmoveissobmedida: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USUARIO}
+    password: ${DB_SENHA}
+logging:
+  level:
+    root: WARN
+    br.com.wlmoveissobmedida: INFO

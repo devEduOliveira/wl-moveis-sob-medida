@@ -1,0 +1,14 @@
+/inicio
+/portfolio
+/sobre
+/contato
+/orcamento
+/mostruario
+/depoimentos
+/faq
+/portfolio/banheiro-suite
+/portfolio/closet-aberto
+/portfolio/cozinha-gourmet
+/portfolio/cozinha-integrada
+/portfolio/escritorio-home-office
+/portfolio/quarto-casal

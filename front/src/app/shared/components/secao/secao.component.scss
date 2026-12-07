@@ -1,0 +1,106 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+// Mesmo ritmo vertical em todas as seções.
+.secao {
+  position: relative;
+  padding-top: var(--esp-secao);
+  padding-bottom: var(--esp-secao);
+}
+
+.secao__conteudo {
+  position: relative;
+}
+
+.secao__cabecalho {
+  max-width: var(--container-texto);
+  margin-bottom: var(--esp-7);
+}
+
+.secao__titulo {
+  margin: 0;
+  font-size: var(--fs-titulo);
+  line-height: 1.08;
+}
+
+.secao__texto {
+  max-width: 44ch;
+  margin: var(--esp-5) 0 0;
+  color: var(--cor-secundaria, var(--cor-texto-sec));
+}
+
+.secao__corpo {
+  min-width: 0;
+}
+
+:host(.secao--padrao) {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+:host(.secao--alternada) {
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto);
+}
+
+:host(.secao--destaque) {
+  background: var(--cor-marca);
+  color: var(--cor-fundo);
+  --cor-foco: var(--cor-foco-inverso);
+  --cor-rotulo: var(--cor-dourado-claro);
+  --cor-secundaria: var(--cor-fundo-sec);
+}
+
+// Botão secundário sobre o fundo escuro: contorno e texto claros (o padrão, escuro, sumiria).
+:host(.secao--destaque) ::ng-deep .botao--secundario {
+  border-color: var(--cor-fundo);
+  color: var(--cor-fundo);
+}
+
+:host(.secao--destaque) ::ng-deep .botao--secundario:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+:host(.secao--com-imagem) .secao {
+  overflow: hidden;
+}
+
+.secao__fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.secao__veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--cor-marca) 0%, var(--cor-marca) 20%, transparent 100%);
+  opacity: 0.92;
+}
+
+@media (max-width: #{$bp-lg - 1px}) {
+  .secao__veu {
+    background: var(--cor-marca);
+    opacity: 0.82;
+  }
+}
+
+// "lado": cabeçalho numa coluna à esquerda e o conteúdo à direita.
+@media (min-width: $bp-lg) {
+  .secao__conteudo--lado {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--esp-7);
+    align-items: start;
+  }
+
+  .secao__conteudo--lado .secao__cabecalho {
+    margin-bottom: 0;
+  }
+}

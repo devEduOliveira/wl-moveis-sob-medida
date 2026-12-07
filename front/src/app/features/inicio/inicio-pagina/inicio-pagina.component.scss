@@ -1,0 +1,275 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+// Hero: foto de ponta a ponta atrás do cabeçalho; o texto assenta na base, em duas colunas desiguais no desktop.
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--cor-marca);
+  color: var(--cor-fundo);
+  --cor-foco: var(--cor-foco-inverso);
+  --cor-rotulo: var(--cor-dourado-claro);
+}
+
+.hero__imagem {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Escurece o topo (cabeçalho transparente) e a base (texto); o meio da foto fica limpo.
+.hero__veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--cor-overlay-forte) 0%,
+    var(--cor-overlay) 22%,
+    var(--cor-overlay) 45%,
+    var(--cor-overlay-forte) 80%,
+    var(--cor-overlay-forte) 100%
+  );
+}
+
+.hero__corpo {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-5);
+  padding-top: calc(var(--altura-header) + var(--esp-6));
+  padding-bottom: var(--esp-7);
+}
+
+.hero__titulo {
+  max-width: 15ch;
+  margin: 0;
+  font-size: var(--fs-display);
+  line-height: 1;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.hero__texto {
+  max-width: 36ch;
+  margin: 0;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+}
+
+// Botão secundário sobre fundo escuro: contorno e texto claros.
+.hero .botao--secundario {
+  border-color: var(--cor-fundo);
+  color: var(--cor-fundo);
+}
+
+.hero .botao--secundario:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+// Projetos: três fotos na mesma proporção, em tamanhos diferentes e desencontradas.
+.projetos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-7);
+  align-items: start;
+  margin: 0 0 var(--esp-6);
+  padding: 0;
+  list-style: none;
+}
+
+.projeto {
+  min-width: 0;
+}
+
+.projeto__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.projeto__moldura {
+  display: block;
+  overflow: hidden;
+  background: var(--cor-fundo-alt);
+}
+
+.projeto__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.projeto__link:hover .projeto__foto,
+.projeto__link:focus-visible .projeto__foto {
+  transform: scale(1.03);
+}
+
+.projeto__ambiente {
+  display: block;
+  margin-top: var(--esp-4);
+  color: var(--cor-dourado-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.projeto__titulo {
+  display: block;
+  margin-top: var(--esp-1);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-subtitulo);
+}
+
+.projeto__texto {
+  display: block;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-small);
+}
+
+// Serviços: índice em linhas finas. No desktop, uma foto grande à esquerda acompanha a linha sob o mouse ou o foco.
+.servicos {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servicos__item {
+  min-width: 0;
+  border-top: var(--borda-largura) solid var(--cor-borda);
+}
+
+.servicos__item:last-child {
+  border-bottom: var(--borda-largura) solid var(--cor-borda);
+}
+
+.legenda--comparacao {
+  margin: var(--esp-3) 0 var(--esp-4);
+}
+
+// Depoimentos: o primeiro grande, os outros dois menores ao lado.
+.depoimentos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-6);
+}
+
+.contato__cabecalho {
+  margin-bottom: var(--esp-6);
+}
+
+.contato__titulo {
+  margin: 0;
+  font-size: var(--fs-titulo);
+  line-height: 1.08;
+}
+
+.contato__texto {
+  max-width: 36ch;
+  margin: var(--esp-4) 0 0;
+  color: var(--cor-texto-sec);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projeto__foto {
+    transition: none;
+  }
+
+  .projeto__link:hover .projeto__foto,
+  .projeto__link:focus-visible .projeto__foto {
+    transform: none;
+  }
+}
+
+@media (min-width: $bp-md) {
+  .projetos {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--esp-5);
+    row-gap: var(--esp-8);
+  }
+
+  .projeto:nth-child(1) {
+    grid-column: 1 / span 7;
+  }
+
+  .projeto:nth-child(2) {
+    grid-column: 9 / span 4;
+    margin-top: var(--esp-8);
+  }
+
+  .projeto:nth-child(3) {
+    grid-column: 4 / span 8;
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .hero__corpo {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--esp-7);
+    align-items: end;
+  }
+
+  .servicos {
+    padding-left: 50%;
+  }
+
+  .servicos__item ::ng-deep .servico {
+    display: block;
+  }
+
+  .servicos__item ::ng-deep .servico__imagem {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 44%;
+    height: 100%;
+    aspect-ratio: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transicao);
+  }
+
+  // A primeira foto fica sempre por baixo: sem mouse sobre a lista, é ela que aparece.
+  .servicos__item:first-child ::ng-deep .servico__imagem {
+    opacity: 1;
+  }
+
+  .servicos__item:hover ::ng-deep .servico__imagem,
+  .servicos__item:focus-within ::ng-deep .servico__imagem {
+    z-index: 1;
+    opacity: 1;
+  }
+
+  .depoimentos {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--esp-8);
+  }
+
+  .depoimentos__item:first-child {
+    grid-row: 1 / span 2;
+  }
+
+  .depoimentos__item:first-child ::ng-deep .depoimento__texto {
+    font-size: var(--fs-titulo);
+    line-height: 1.2;
+  }
+}

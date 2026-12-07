@@ -1,0 +1,4 @@
+<div class="mapa" *ngIf="endereco">
+  <iframe *ngIf="embedUrl" class="mapa__quadro" [src]="embedUrl" [title]="titulo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<a *ngIf="endereco" class="mapa__link" [href]="linkMapa" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>

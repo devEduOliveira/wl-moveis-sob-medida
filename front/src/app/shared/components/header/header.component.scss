@@ -1,0 +1,272 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+  --icone-tamanho: 1.375rem;
+}
+
+// O fundo (vidro) vive no ::before: backdrop-filter no próprio header prenderia o menu `fixed` do celular dentro dele.
+.cabecalho {
+  position: relative;
+  height: var(--altura-header);
+  color: var(--cor-texto);
+  transition: color var(--transicao);
+}
+
+.cabecalho::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cor-fundo-vidro);
+  box-shadow: var(--sombra-minima);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity var(--transicao), background-color var(--transicao);
+}
+
+.cabecalho--transparente {
+  color: var(--cor-fundo);
+  --cor-foco: var(--cor-foco-inverso);
+}
+
+.cabecalho--transparente::before {
+  opacity: 0;
+}
+
+.cabecalho--aberto {
+  color: var(--cor-fundo);
+  --cor-foco: var(--cor-foco-inverso);
+}
+
+.cabecalho--aberto::before {
+  background: var(--cor-marca);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.cabecalho__conteudo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  height: 100%;
+}
+
+// Logo: monograma "WL" num quadrado fino dourado e o nome ao lado.
+.cabecalho__marca {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--alvo-m);
+  color: inherit;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-corpo);
+  font-weight: var(--peso-titulo-grande);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cabecalho__wl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-p);
+  height: var(--alvo-p);
+  margin-right: var(--esp-1);
+  border: var(--borda-largura) solid var(--cor-destaque);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+}
+
+.cabecalho__nome {
+  white-space: pre;
+}
+
+.cabecalho__hamburguer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cabecalho__barras,
+.cabecalho__barras::before,
+.cabecalho__barras::after {
+  display: block;
+  width: var(--esp-5);
+  height: var(--borda-largura);
+  background: currentColor;
+  content: '';
+  transition: transform var(--transicao), background-color var(--transicao);
+}
+
+.cabecalho__barras {
+  position: relative;
+}
+
+.cabecalho__barras::before {
+  position: absolute;
+  top: calc(var(--esp-2) * -1);
+}
+
+.cabecalho__barras::after {
+  position: absolute;
+  top: var(--esp-2);
+}
+
+// Aberto: o hambúrguer vira um X
+.cabecalho__barras--aberto {
+  background: transparent;
+}
+
+.cabecalho__barras--aberto::before {
+  top: 0;
+  background: var(--cor-fundo);
+  transform: rotate(45deg);
+}
+
+.cabecalho__barras--aberto::after {
+  top: 0;
+  background: var(--cor-fundo);
+  transform: rotate(-45deg);
+}
+
+// Celular: menu em tela cheia, fundo da marca e links grandes.
+.cabecalho__menu {
+  position: fixed;
+  top: var(--altura-header);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-6);
+  padding: var(--esp-6) var(--margem-pagina);
+  overflow-y: auto;
+  background: var(--cor-marca);
+  color: var(--cor-fundo);
+  --cor-foco: var(--cor-foco-inverso);
+}
+
+.cabecalho__menu--aberto {
+  display: flex;
+}
+
+.cabecalho__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecalho__link {
+  padding: var(--esp-3) 0;
+  border-bottom: var(--borda-largura) solid var(--cor-linha-clara);
+  color: inherit;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-titulo);
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.cabecalho__link--ativo {
+  border-bottom-color: var(--cor-destaque);
+}
+
+.cabecalho__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.cabecalho__whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-width: var(--alvo-m);
+  min-height: var(--alvo-m);
+  color: inherit;
+  font-size: var(--fs-controle);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado-curto);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: opacity var(--transicao);
+}
+
+.cabecalho__whatsapp:hover {
+  opacity: 0.7;
+}
+
+@media (min-width: $bp-lg) {
+  .cabecalho__hamburguer {
+    display: none;
+  }
+
+  .cabecalho__menu {
+    position: static;
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    color: inherit;
+    --cor-foco: inherit;
+  }
+
+  // Menu no centro do cabeçalho, independente das larguras do logo e dos botões.
+  .cabecalho__links {
+    position: absolute;
+    left: 50%;
+    flex-direction: row;
+    gap: var(--esp-5);
+    transform: translateX(-50%);
+  }
+
+  .cabecalho__link {
+    padding: var(--esp-2) 0;
+    border-bottom-color: transparent;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-rotulo);
+    font-weight: var(--peso-semi);
+    letter-spacing: var(--espacejado);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: border-color var(--transicao);
+  }
+
+  .cabecalho__link:hover,
+  .cabecalho__link--ativo {
+    border-bottom-color: var(--cor-destaque);
+  }
+
+  .cabecalho__acoes {
+    flex-wrap: nowrap;
+    gap: var(--esp-3);
+  }
+
+  .cabecalho__whatsapp-texto {
+    display: none;
+  }
+}
+
+@media (min-width: $bp-xl) {
+  .cabecalho__links {
+    gap: var(--esp-6);
+  }
+}

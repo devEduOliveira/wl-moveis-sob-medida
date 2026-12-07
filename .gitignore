@@ -1,0 +1,26 @@
+# Dependências e build
+node_modules/
+dist/
+.angular/
+target/
+
+# Testes e relatórios
+coverage/
+reports/
+.stryker-tmp/
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp

@@ -1,0 +1,37 @@
+// Mapa sem moldura. Quem usa define a altura com --mapa-altura (ou deixa o mapa preencher a coluna).
+:host {
+  display: block;
+}
+
+.mapa {
+  position: relative;
+  flex: 1;
+  height: var(--mapa-altura, var(--card-min));
+  min-height: var(--card-min);
+  background: var(--cor-fundo-alt);
+}
+
+.mapa__quadro {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.7) sepia(0.15);
+}
+
+.mapa__link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  min-height: var(--alvo-m);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-controle);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado-curto);
+  text-decoration-color: var(--cor-destaque);
+  text-underline-offset: var(--esp-2);
+  text-transform: uppercase;
+}

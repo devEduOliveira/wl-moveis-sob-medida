@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.topo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+}
+
+// Cada seção cuida do próprio respiro (full-bleed): a casca só reserva a altura do cabeçalho fixo.
+.conteudo {
+  display: block;
+  padding-top: var(--altura-header);
+}
+
+// Na home o hero começa atrás do cabeçalho transparente.
+.conteudo--sob-topo {
+  padding-top: 0;
+}

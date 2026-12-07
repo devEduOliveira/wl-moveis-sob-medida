@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.lista-tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  gap: var(--esp-4);
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.token {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.amostra {
+  width: var(--alvo-g);
+  height: var(--alvo-m);
+  border: var(--borda-largura) solid var(--cor-borda);
+  border-radius: var(--raio-sm);
+}
+
+.amostra--fundo {
+  background: var(--cor-fundo);
+}
+.amostra--fundo-alt {
+  background: var(--cor-fundo-alt);
+}
+.amostra--texto {
+  background: var(--cor-texto);
+}
+.amostra--texto-sec {
+  background: var(--cor-texto-sec);
+}
+.amostra--marca {
+  background: var(--cor-marca);
+}
+.amostra--destaque {
+  background: var(--cor-destaque);
+}
+.amostra--destaque-hover {
+  background: var(--cor-destaque-hover);
+}
+.amostra--borda {
+  background: var(--cor-borda);
+}
+.amostra--erro {
+  background: var(--cor-erro);
+}
+
+.barra-esp {
+  height: var(--esp-3);
+  background: var(--cor-marca);
+}
+
+@for $i from 1 through 8 {
+  .barra-esp--#{$i} {
+    width: var(--esp-#{$i});
+  }
+}
+
+.aviso {
+  max-width: 100%;
+  margin: var(--esp-4) 0 var(--esp-5);
+  padding: var(--esp-4);
+  border: var(--borda-largura) solid var(--cor-erro);
+  border-left-width: var(--esp-2);
+  border-radius: var(--raio);
+  background: var(--cor-fundo-alt);
+}
+
+.aviso p {
+  margin: var(--esp-2) 0 0;
+}
+
+.caixas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.caixa {
+  padding: var(--esp-4);
+  border: var(--borda-largura) solid var(--cor-borda);
+  background: var(--cor-fundo);
+}
+
+.caixa--raio-sm {
+  border-radius: var(--raio-sm);
+}
+.caixa--raio {
+  border-radius: var(--raio);
+}
+.caixa--sombra {
+  box-shadow: var(--sombra-sutil);
+}
+
+.grade-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-4);
+}
+
+.coluna-form {
+  max-width: var(--container-texto);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-4);
+}
+
+.grade-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  gap: var(--esp-5);
+}

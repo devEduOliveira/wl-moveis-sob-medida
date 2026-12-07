@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.puxador {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.porta {
+  fill: var(--cor-texto-sec);
+  stroke: var(--cor-texto);
+  stroke-width: 1;
+}
+
+.sombra,
+.vao {
+  fill: var(--amostra-sombra);
+}
+
+.vao {
+  stroke: var(--cor-texto-sec);
+  stroke-width: 0.5;
+}
+
+.brilho {
+  fill: var(--amostra-brilho);
+  stroke: var(--amostra-brilho);
+  stroke-width: 1.5;
+}
+
+.peca {
+  stroke: var(--amostra-brilho);
+  stroke-width: 1.2;
+}

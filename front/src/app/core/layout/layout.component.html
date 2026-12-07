@@ -1,0 +1,24 @@
+<app-header
+  class="topo"
+  [marca]="config.site.nome"
+  [itens]="itensMenu"
+  [acao]="acao"
+  [whatsapp]="config.site.whatsapp"
+  [sobreHero]="sobreHero"
+  (menuAberto)="menuAberto = $event"
+></app-header>
+<main class="conteudo" [class.conteudo--sob-topo]="sobreHero">
+  <router-outlet></router-outlet>
+</main>
+<app-footer
+  [marca]="config.site.nome"
+  [frase]="frase"
+  [telefone]="config.site.telefone"
+  [whatsapp]="config.site.whatsapp"
+  [email]="config.site.email"
+  [endereco]="config.site.endereco"
+  [instagram]="config.site.instagram"
+  [horario]="config.site.horario"
+  [copyright]="copyright"
+></app-footer>
+<app-whatsapp-flutuante [oculto]="menuAberto"></app-whatsapp-flutuante>

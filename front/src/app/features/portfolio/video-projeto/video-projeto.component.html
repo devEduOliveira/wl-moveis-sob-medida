@@ -1,0 +1,31 @@
+<figure class="video">
+  <div class="video__area">
+    <ng-container *ngIf="video.tipo === 'cloudinary'">
+      <video
+        class="video__player"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"
+        [poster]="video.poster.src"
+        [attr.aria-label]="video.poster.alt"
+        [attr.data-src]="urlCloudinary"
+        [attr.src]="carregar ? urlCloudinary : null"
+      ></video>
+    </ng-container>
+    <ng-container *ngIf="video.tipo === 'youtube'">
+      <img class="video__poster" [src]="video.poster.src" [alt]="video.poster.alt" loading="lazy" />
+      <iframe
+        *ngIf="carregar"
+        class="video__player video__player--embed"
+        [src]="urlYoutube"
+        title="Vídeo do projeto"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </ng-container>
+  </div>
+  <figcaption class="video__legenda">{{ legenda }}</figcaption>
+</figure>

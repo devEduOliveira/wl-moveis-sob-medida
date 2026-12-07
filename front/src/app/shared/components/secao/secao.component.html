@@ -1,0 +1,16 @@
+<section class="secao" [attr.id]="ancora || null" [attr.aria-label]="titulo || null">
+  <ng-container *ngIf="imagem">
+    <img class="secao__fundo" [src]="imagem" [attr.srcset]="srcset || null" sizes="100vw" alt="" aria-hidden="true" loading="lazy" />
+    <div class="secao__veu" aria-hidden="true"></div>
+  </ng-container>
+  <div class="container secao__conteudo" [class.secao__conteudo--lado]="layout === 'lado'">
+    <header *ngIf="titulo || rotulo" class="secao__cabecalho" appRevelar>
+      <p *ngIf="rotulo" class="rotulo-secao">{{ rotulo }}</p>
+      <h2 *ngIf="titulo" class="secao__titulo">{{ titulo }}</h2>
+      <p *ngIf="texto" class="secao__texto">{{ texto }}</p>
+    </header>
+    <div class="secao__corpo">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</section>

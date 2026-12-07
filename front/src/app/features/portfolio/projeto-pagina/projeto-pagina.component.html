@@ -1,0 +1,28 @@
+<ng-container *ngIf="projeto$ | async as p; else naoEncontrado">
+  <app-secao>
+    <a app-botao variante="link" tamanho="p" routerLink="/portfolio" [queryParams]="{ ambiente: p.ambiente }">Voltar ao portfólio</a>
+    <header class="cabeca">
+      <app-badge-ambiente>{{ p.ambiente }}</app-badge-ambiente>
+      <h1 class="titulo">{{ p.titulo }}</h1>
+      <p class="descricao">{{ p.descricao }}</p>
+    </header>
+    <div class="midia">
+      <app-video-projeto [video]="p.video"></app-video-projeto>
+    </div>
+  </app-secao>
+
+  <app-secao *ngIf="p.fotos.length" variante="alternada" titulo="Galeria do projeto">
+    <app-galeria-lightbox [fotos]="p.fotos"></app-galeria-lightbox>
+  </app-secao>
+
+  <app-secao *ngIf="p.antes && p.depois" titulo="Antes e depois">
+    <app-antes-depois [imagemAntes]="p.antes.src" [altAntes]="p.antes.alt" [imagemDepois]="p.depois.src" [altDepois]="p.depois.alt"></app-antes-depois>
+  </app-secao>
+</ng-container>
+
+<ng-template #naoEncontrado>
+  <app-secao>
+    <app-estado-vazio mensagem="Projeto não encontrado."></app-estado-vazio>
+    <a app-botao variante="link" routerLink="/portfolio">Ver todos os projetos</a>
+  </app-secao>
+</ng-template>

@@ -1,0 +1,11 @@
+<article class="card">
+  <div class="card__moldura">
+    <img class="card__imagem" [src]="imagem" [attr.srcset]="srcset || null" [attr.sizes]="srcset ? sizes : null" [alt]="alt" loading="lazy" />
+  </div>
+  <div class="card__corpo">
+    <app-badge-ambiente *ngIf="ambiente">{{ ambiente }}</app-badge-ambiente>
+    <h3 class="card__titulo">{{ titulo }}</h3>
+    <p class="card__texto">{{ descricao }}</p>
+    <ng-content></ng-content>
+  </div>
+</article>

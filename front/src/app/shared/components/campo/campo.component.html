@@ -1,0 +1,6 @@
+<div class="campo" [class.campo--caixa]="tipo === 'caixa'" [class.campo--erro]="!!erro">
+  <label class="campo__rotulo" data-teste="campo-rotulo" [attr.for]="controleId">{{ rotulo }}</label>
+  <ng-content></ng-content>
+  <p *ngIf="ajuda" class="campo__ajuda" data-teste="campo-ajuda" [id]="idAjuda">{{ ajuda }}</p>
+  <p *ngIf="erro" class="campo__erro" data-teste="campo-erro" role="alert" [id]="idErro"><span class="sr-only">Erro: </span>{{ erro }}</p>
+</div>

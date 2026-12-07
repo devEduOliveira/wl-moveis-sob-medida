@@ -1,0 +1,112 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+  background: var(--cor-marca);
+  color: var(--cor-fundo);
+}
+
+.rodape {
+  padding-top: var(--esp-secao);
+  // Linha fina: separa o rodapé de uma seção de destaque (mesma cor) logo acima.
+  border-top: var(--borda-largura) solid var(--cor-linha-clara);
+}
+
+.rodape__conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-7);
+  padding-bottom: var(--esp-7);
+}
+
+.rodape__bloco {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rodape__marca {
+  max-width: 12ch;
+  margin: 0 0 var(--esp-5);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-titulo);
+  font-weight: var(--peso-titulo-grande);
+  line-height: 1.05;
+}
+
+.rodape__frase {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--cor-fundo-sec);
+}
+
+.rodape__titulo {
+  margin: 0 0 var(--esp-5);
+  padding-bottom: var(--esp-4);
+  border-bottom: var(--borda-largura) solid var(--cor-linha-clara);
+  color: var(--cor-dourado-claro);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.rodape__lista {
+  display: grid;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  font-size: var(--fs-small);
+  list-style: none;
+}
+
+.rodape__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  min-height: var(--alvo-p);
+  color: var(--cor-fundo);
+  text-decoration: none;
+}
+
+a.rodape__item:hover span {
+  text-decoration: underline;
+  text-decoration-color: var(--cor-destaque);
+  text-underline-offset: var(--esp-1);
+}
+
+.rodape__item app-icone {
+  margin-top: var(--esp-1);
+  color: var(--cor-detalhe-escuro);
+  --icone-tamanho: 1.125rem;
+}
+
+.rodape__rotulo {
+  display: block;
+  font-weight: var(--peso-semi);
+}
+
+.rodape__base {
+  padding: var(--esp-5) 0 var(--esp-8);
+  border-top: var(--borda-largura) solid var(--cor-linha-clara);
+  color: var(--cor-fundo-sec);
+}
+
+:host ::ng-deep a {
+  color: var(--cor-fundo);
+}
+
+:host ::ng-deep :focus-visible {
+  outline-color: var(--cor-foco-inverso);
+}
+
+@media (min-width: $bp-lg) {
+  .rodape__conteudo {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+    gap: var(--esp-7);
+  }
+
+  .rodape__base {
+    padding-bottom: var(--esp-5);
+  }
+}

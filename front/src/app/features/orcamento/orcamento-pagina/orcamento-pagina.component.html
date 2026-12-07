@@ -1,0 +1,201 @@
+<app-secao>
+  <p class="rotulo-secao">Orçamento</p>
+  <h1 class="titulo">Peça seu orçamento</h1>
+  <p class="intro">
+    Conte o que você imagina e envie fotos do local. Retornamos pelo telefone ou WhatsApp para combinar as medidas e apresentar uma proposta sob medida.
+  </p>
+
+  <div class="layout">
+    <div class="principal">
+      <section
+        *ngIf="resultado as r"
+        id="orc-resultado"
+        class="resultado"
+        tabindex="-1"
+        role="status"
+        aria-labelledby="orc-resultado-titulo"
+        data-teste="orcamento-sucesso"
+      >
+        <span class="resultado__icone"><app-icone nome="check"></app-icone></span>
+        <h2 id="orc-resultado-titulo" class="resultado__titulo">Pedido recebido</h2>
+        <p>
+          Obrigado, {{ form.value.nome }}! Seu protocolo é <strong>{{ r.protocolo }}</strong
+          >.
+        </p>
+        <p *ngIf="r.simulado" class="resultado__aviso" data-teste="orcamento-simulado">
+          Este site está em modo de demonstração: o pedido ainda <strong>não chega</strong> à marcenaria. Para falar agora, use o botão do WhatsApp abaixo.
+        </p>
+        <div class="acoes">
+          <a *ngIf="whatsappHref" app-botao variante="primario" tamanho="m" [href]="whatsappHref" target="_blank" rel="noopener noreferrer"
+            >Continuar pelo WhatsApp</a
+          >
+          <button app-botao variante="secundario" tamanho="m" type="button" (click)="novoPedido()">Fazer outro pedido</button>
+        </div>
+      </section>
+
+      <form
+        *ngIf="!resultado"
+        class="formulario"
+        [formGroup]="form"
+        novalidate
+        (ngSubmit)="enviar()"
+        aria-label="Pedido de orçamento"
+        data-teste="orcamento-form"
+      >
+        <p *ngIf="tentou && form.invalid" class="resumo" role="alert">Há campos para corrigir antes de enviar. Eles estão marcados abaixo.</p>
+
+        <div class="grade">
+          <app-campo controleId="orc-nome" rotulo="Nome *" [erro]="erro('nome')">
+            <input
+              appControleCampo
+              id="orc-nome"
+              type="text"
+              formControlName="nome"
+              autocomplete="name"
+              [invalido]="!!erro('nome')"
+              [descritoPor]="descrito('nome', 'orc-nome')"
+            />
+          </app-campo>
+          <app-campo controleId="orc-telefone" rotulo="Telefone / WhatsApp *" ajuda="Com DDD." [erro]="erro('telefone')">
+            <input
+              appControleCampo
+              id="orc-telefone"
+              type="tel"
+              inputmode="tel"
+              formControlName="telefone"
+              autocomplete="tel"
+              placeholder="(11) 91234-5678"
+              [invalido]="!!erro('telefone')"
+              [descritoPor]="descrito('telefone', 'orc-telefone', true)"
+            />
+          </app-campo>
+          <app-campo controleId="orc-email" rotulo="E-mail" [erro]="erro('email')">
+            <input
+              appControleCampo
+              id="orc-email"
+              type="email"
+              formControlName="email"
+              autocomplete="email"
+              [invalido]="!!erro('email')"
+              [descritoPor]="descrito('email', 'orc-email')"
+            />
+          </app-campo>
+          <app-campo controleId="orc-ambiente" rotulo="Ambiente *" [erro]="erro('ambiente')">
+            <select
+              appControleCampo
+              id="orc-ambiente"
+              formControlName="ambiente"
+              [invalido]="!!erro('ambiente')"
+              [descritoPor]="descrito('ambiente', 'orc-ambiente')"
+            >
+              <option value="" disabled>Escolha o ambiente</option>
+              <option *ngFor="let a of ambientes" [value]="a">{{ a }}</option>
+            </select>
+          </app-campo>
+        </div>
+
+        <app-campo
+          controleId="orc-medidas"
+          rotulo="Medidas aproximadas"
+          ajuda="Se tiver, informe largura, altura e profundidade do espaço. Pode ser uma estimativa."
+        >
+          <input
+            appControleCampo
+            id="orc-medidas"
+            type="text"
+            formControlName="medidas"
+            placeholder="Ex.: parede de 3,20 m por 2,60 m"
+            descritoPor="orc-medidas-ajuda"
+          />
+        </app-campo>
+
+        <app-campo
+          controleId="orc-descricao"
+          rotulo="O que você precisa *"
+          ajuda="Estilo, cores, o que precisa guardar, referências."
+          [erro]="erro('descricao')"
+        >
+          <textarea
+            appControleCampo
+            id="orc-descricao"
+            rows="5"
+            formControlName="descricao"
+            [invalido]="!!erro('descricao')"
+            [descritoPor]="descrito('descricao', 'orc-descricao', true)"
+          ></textarea>
+        </app-campo>
+
+        <app-campo
+          controleId="orc-fotos"
+          rotulo="Fotos do local"
+          [ajuda]="'Até ' + maxFotos + ' fotos JPG, PNG ou WebP, de no máximo ' + limiteFoto + ' cada.'"
+        >
+          <input
+            #entrada
+            appControleCampo
+            id="orc-fotos"
+            type="file"
+            multiple
+            accept="image/jpeg,image/png,image/webp"
+            descritoPor="orc-fotos-ajuda"
+            data-teste="orcamento-fotos"
+            [disabled]="fotos.length >= maxFotos"
+            (change)="escolherFotos(entrada)"
+          />
+        </app-campo>
+        <ul *ngIf="errosFotos.length" class="erros-fotos" role="alert">
+          <li *ngFor="let e of errosFotos">{{ e }}</li>
+        </ul>
+        <ul *ngIf="fotos.length" class="previews" aria-label="Fotos escolhidas">
+          <li *ngFor="let f of fotos; let i = index" class="preview">
+            <img class="preview__imagem" [src]="f.url" [alt]="'Foto ' + (i + 1) + ': ' + f.arquivo.name" />
+            <span class="preview__nome">{{ f.arquivo.name }} · {{ f.tamanho }}</span>
+            <button class="preview__remover" type="button" [attr.aria-label]="'Remover foto ' + (i + 1) + ': ' + f.arquivo.name" (click)="removerFoto(i)">
+              <app-icone nome="fechar"></app-icone>
+            </button>
+          </li>
+        </ul>
+        <p *ngIf="fotos.length" class="contagem">{{ fotos.length }} de {{ maxFotos }} fotos</p>
+
+        <app-campo
+          controleId="orc-aceite"
+          tipo="caixa"
+          rotulo="Aceito que a WL Móveis entre em contato por telefone, WhatsApp ou e-mail. *"
+          [erro]="erro('aceite')"
+        >
+          <input
+            appControleCampo
+            id="orc-aceite"
+            type="checkbox"
+            formControlName="aceite"
+            [invalido]="!!erro('aceite')"
+            [descritoPor]="descrito('aceite', 'orc-aceite')"
+          />
+        </app-campo>
+
+        <p *ngIf="erroEnvio" class="falha" role="alert" data-teste="orcamento-erro">{{ erroEnvio }}</p>
+
+        <div class="acoes">
+          <button app-botao variante="primario" tamanho="g" type="submit" [disabled]="enviando" data-teste="orcamento-enviar">
+            {{ enviando ? 'Enviando…' : 'Enviar pedido' }}
+          </button>
+          <button app-botao variante="secundario" tamanho="g" type="button" [disabled]="enviando" data-teste="orcamento-whatsapp" (click)="enviarWhatsapp()">
+            <app-icone nome="whatsapp"></app-icone>
+            Enviar pelo WhatsApp
+          </button>
+        </div>
+        <p class="legenda">Campos com * são obrigatórios. No WhatsApp, a mensagem sai pronta com os dados acima; é só anexar as fotos na conversa.</p>
+      </form>
+    </div>
+
+    <aside class="lateral" aria-label="Como funciona">
+      <h2 class="lateral__titulo">Como funciona</h2>
+      <ol class="passos">
+        <li>Você envia o pedido, com fotos e medidas aproximadas.</li>
+        <li>Entramos em contato para entender o projeto e agendar a medição.</li>
+        <li>Você recebe o projeto e o orçamento, sem compromisso.</li>
+      </ol>
+      <p class="lateral__texto">Já sabe os padrões de MDF que quer? Veja o <a routerLink="/mostruario">mostruário</a> e cite no pedido.</p>
+    </aside>
+  </div>
+</app-secao>

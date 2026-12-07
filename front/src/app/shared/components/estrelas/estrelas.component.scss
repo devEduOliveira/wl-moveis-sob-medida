@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.estrelas {
+  display: inline-flex;
+  gap: var(--esp-1);
+  line-height: 1;
+}
+
+// Estrelas são desenho (o texto "Nota X de 5" vai no aria-label): o dourado entra como preenchimento, nunca como cor de texto.
+.estrela {
+  width: var(--fs-h4);
+  height: var(--fs-h4);
+  fill: none;
+  stroke: var(--cor-texto-sec);
+  stroke-width: var(--borda-largura);
+}
+
+.estrela--cheia {
+  fill: var(--cor-destaque);
+  stroke: var(--cor-destaque);
+}

@@ -1,0 +1,41 @@
+<app-secao>
+  <h1 class="titulo">Sobre a WL Móveis</h1>
+  <p class="intro">{{ intro }}</p>
+</app-secao>
+
+<app-secao *ngFor="let b of blocos; let i = index" [variante]="i % 2 === 0 ? 'padrao' : 'alternada'" [titulo]="b.titulo">
+  <div class="linha" [class.linha--invertida]="i % 2 === 1">
+    <div class="texto">
+      <p *ngFor="let p of b.paragrafos">{{ p }}</p>
+    </div>
+    <img
+      class="linha__foto"
+      [src]="b.foto.src"
+      [attr.srcset]="srcset(b.foto.src) || null"
+      sizes="(min-width: 1024px) 560px, (min-width: 768px) 45vw, 100vw"
+      [alt]="b.foto.alt"
+      loading="lazy"
+    />
+  </div>
+</app-secao>
+
+<app-secao [variante]="blocos.length % 2 === 0 ? 'padrao' : 'alternada'" [titulo]="oficina.titulo">
+  <div class="oficina">
+    <p class="oficina__texto">{{ oficina.texto }}</p>
+    <ul class="galeria">
+      <li *ngFor="let f of oficina.fotos">
+        <figure class="galeria__figura">
+          <img
+            class="galeria__foto"
+            [src]="f.src"
+            [attr.srcset]="srcset(f.src) || null"
+            sizes="(min-width: 1024px) 280px, (min-width: 576px) 30vw, 45vw"
+            [alt]="f.alt"
+            loading="lazy"
+          />
+          <figcaption class="galeria__legenda">{{ f.legenda }}</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</app-secao>

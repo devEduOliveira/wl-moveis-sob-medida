@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.card__moldura {
+  overflow: hidden;
+  background: var(--cor-fundo-alt);
+}
+
+.card__imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card__imagem {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card__imagem {
+    transition: none;
+  }
+
+  .card:hover .card__imagem {
+    transform: none;
+  }
+}
+
+.card__corpo {
+  padding-top: var(--esp-4);
+}
+
+.card__titulo {
+  margin: var(--esp-2) 0 var(--esp-1);
+  font-size: var(--fs-h4);
+}
+
+.card__texto {
+  margin: 0;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-small);
+}

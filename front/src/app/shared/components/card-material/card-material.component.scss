@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.material {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  padding: var(--esp-4) 0;
+  border-top: var(--borda-largura) solid var(--cor-borda);
+}
+
+.material__amostra {
+  flex: none;
+  width: calc(var(--alvo-g) * 1.5);
+  height: calc(var(--alvo-g) * 1.5);
+  object-fit: cover;
+}
+
+.material__nome {
+  margin: 0 0 var(--esp-1);
+  font-size: var(--fs-h4);
+}
+
+.material__texto {
+  margin: 0;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-small);
+}

@@ -1,0 +1,36 @@
+<svg class="puxador" viewBox="0 0 160 120" aria-hidden="true" focusable="false" [ngSwitch]="tipo">
+  <rect class="porta" x="6" y="6" width="148" height="108" rx="3"></rect>
+  <ng-container *ngSwitchCase="'perfil'">
+    <rect class="sombra" x="6" y="16" width="148" height="4"></rect>
+    <rect class="peca" [attr.fill]="cor" x="6" y="6" width="148" height="11" rx="2"></rect>
+    <rect class="brilho" x="6" y="8" width="148" height="2"></rect>
+  </ng-container>
+  <ng-container *ngSwitchCase="'gola'">
+    <rect class="vao" x="6" y="6" width="148" height="13" rx="2"></rect>
+    <rect class="peca" [attr.fill]="cor" x="6" y="19" width="148" height="4"></rect>
+  </ng-container>
+  <ng-container *ngSwitchCase="'cava'">
+    <ellipse class="vao" cx="80" cy="60" rx="38" ry="16"></ellipse>
+    <path class="brilho" d="M44 68a38 16 0 0 0 72 0" fill="none"></path>
+  </ng-container>
+  <ng-container *ngSwitchCase="'ponto'">
+    <circle class="sombra" cx="124" cy="62" r="13"></circle>
+    <circle class="peca" [attr.fill]="cor" cx="124" cy="60" r="12"></circle>
+    <circle class="brilho" cx="120" cy="56" r="3.5"></circle>
+  </ng-container>
+  <ng-container *ngSwitchCase="'alca'">
+    <rect class="sombra" x="116" y="24" width="13" height="74" rx="6.5"></rect>
+    <rect class="peca" [attr.fill]="cor" x="114" y="22" width="13" height="74" rx="6.5"></rect>
+    <rect class="brilho" x="117" y="28" width="3" height="62" rx="1.5"></rect>
+  </ng-container>
+  <ng-container *ngSwitchCase="'embutido'">
+    <rect class="vao" x="48" y="40" width="64" height="40" rx="20"></rect>
+    <rect class="peca" [attr.fill]="cor" x="56" y="48" width="48" height="24" rx="12"></rect>
+    <rect class="brilho" x="62" y="51" width="36" height="3" rx="1.5"></rect>
+  </ng-container>
+  <ng-container *ngSwitchCase="'tic-tac'">
+    <circle class="vao" cx="80" cy="92" r="16"></circle>
+    <circle class="peca" [attr.fill]="cor" cx="80" cy="92" r="10"></circle>
+    <circle class="brilho" cx="76" cy="88" r="3"></circle>
+  </ng-container>
+</svg>

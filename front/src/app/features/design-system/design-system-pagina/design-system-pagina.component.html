@@ -1,0 +1,138 @@
+<app-header data-teste="header" marca="Wl Móveis" [itens]="itensMenu"></app-header>
+
+<app-secao data-teste="secao-padrao" titulo="Design system">
+  <p>Tokens e componentes base do site. Página interna: não indexada e fora do sitemap.</p>
+
+  <h3>Cores</h3>
+  <ul class="lista-tokens">
+    <li *ngFor="let c of cores" class="token">
+      <span class="amostra amostra--{{ c.classe }}" aria-hidden="true"></span>
+      <code>{{ c.nome }}</code>
+      <span class="legenda">{{ c.valor }}</span>
+    </li>
+  </ul>
+  <p class="legenda">O dourado (<code>--cor-destaque</code>) é só fundo, borda e detalhe: nunca cor de texto sobre fundo claro, porque não passa AA.</p>
+
+  <div class="aviso" role="note" data-teste="aviso-contraste">
+    <strong>Contraste do hover do botão primário</strong>
+    <p>
+      {{ '#967544' }} (hover) contra o texto {{ '#1E1A17' }}: <strong>{{ razaoHoverTexto }}</strong
+      >. Em repouso ({{ '#B08D57' }}): {{ razaoRepousoTexto }}. Mínimo AA para texto normal: 4.5:1.
+    </p>
+    <p *ngIf="hoverReprovaAA">
+      Aviso: esse tom não passa AA para texto normal. Por isso o hover do botão primário inverte para marca e fundo (AA) e o --cor-destaque-hover só aparece
+      onde não há texto, como no botão de WhatsApp. O tamanho da fonte do botão não muda no hover.
+    </p>
+  </div>
+
+  <h3>Tipografia</h3>
+  <h1>Título h1 (Playfair Display)</h1>
+  <h2>Título h2</h2>
+  <h3>Título h3</h3>
+  <h4>Título h4</h4>
+  <p>Texto de corpo em Manrope, com escala fluida por clamp().</p>
+  <p><small>Texto small.</small></p>
+  <p class="legenda">Legenda.</p>
+
+  <h3>Espaçamento, raio, sombra e breakpoints</h3>
+  <ul class="lista-tokens">
+    <li *ngFor="let n of espacos" class="token">
+      <span class="barra-esp barra-esp--{{ n }}" aria-hidden="true"></span>
+      <code>--esp-{{ n }}</code>
+    </li>
+  </ul>
+  <div class="caixas">
+    <div class="caixa caixa--raio-sm">--raio-sm (2px)</div>
+    <div class="caixa caixa--raio">--raio (4px)</div>
+    <div class="caixa caixa--sombra">--sombra-sutil</div>
+  </div>
+  <ul>
+    <li *ngFor="let b of breakpoints">
+      <code>{{ b.nome }}</code> {{ b.valor }}: {{ b.uso }}
+    </li>
+  </ul>
+</app-secao>
+
+<app-secao data-teste="secao-alternada" variante="alternada" titulo="Botões">
+  <div class="grade-botoes" *ngFor="let v of variantes">
+    <ng-container *ngFor="let t of tamanhos">
+      <button app-botao type="button" [variante]="v" [tamanho]="t" [attr.data-teste]="'botao-' + v + '-' + t">
+        {{ v === 'link' ? 'Saiba mais' : v === 'primario' ? 'Pedir orçamento' : 'Ver projetos' }} {{ t.toUpperCase() }}
+      </button>
+    </ng-container>
+  </div>
+  <div class="grade-botoes">
+    <button app-botao type="button" variante="primario" disabled>Desabilitado</button>
+    <button app-botao type="button" variante="secundario" disabled>Desabilitado</button>
+    <a app-botao variante="primario" href="/design-system">Como link</a>
+  </div>
+</app-secao>
+
+<app-secao titulo="Campos de formulário">
+  <div class="coluna-form">
+    <app-campo controleId="ds-nome" rotulo="Nome" ajuda="Como devemos te chamar.">
+      <input appControleCampo id="ds-nome" type="text" data-teste="campo-input" descritoPor="ds-nome-ajuda" />
+    </app-campo>
+    <app-campo controleId="ds-email" rotulo="E-mail" erro="Informe um e-mail válido.">
+      <input appControleCampo id="ds-email" type="email" value="email-invalido" [invalido]="true" descritoPor="ds-email-erro" />
+    </app-campo>
+    <app-campo controleId="ds-msg" rotulo="Mensagem">
+      <textarea appControleCampo id="ds-msg" data-teste="campo-textarea"></textarea>
+    </app-campo>
+    <app-campo controleId="ds-amb" rotulo="Ambiente">
+      <select appControleCampo id="ds-amb" data-teste="campo-select">
+        <option *ngFor="let a of ambientes" [value]="a">{{ a }}</option>
+      </select>
+    </app-campo>
+    <app-campo controleId="ds-aceite" rotulo="Aceito receber contato" tipo="caixa">
+      <input appControleCampo id="ds-aceite" type="checkbox" data-teste="campo-checkbox" />
+    </app-campo>
+    <app-campo controleId="ds-arq" rotulo="Fotos do ambiente" ajuda="Envie imagens JPG ou PNG.">
+      <input appControleCampo id="ds-arq" type="file" data-teste="campo-upload" descritoPor="ds-arq-ajuda" />
+    </app-campo>
+    <app-campo controleId="ds-off" rotulo="Campo desabilitado">
+      <input appControleCampo id="ds-off" type="text" disabled />
+    </app-campo>
+  </div>
+</app-secao>
+
+<app-secao variante="alternada" titulo="Cards, badge e chips">
+  <div class="chips" role="group" aria-label="Filtro de ambiente">
+    <button *ngFor="let a of ambientes" app-chip-filtro data-teste="chip-filtro" [ativo]="a === ambienteAtivo" (click)="escolher(a)">
+      {{ a }}
+    </button>
+  </div>
+  <p><app-badge-ambiente data-teste="badge-ambiente">Cozinha</app-badge-ambiente></p>
+  <div class="grade-cards">
+    <app-card-projeto
+      data-teste="card-projeto"
+      [imagem]="imagem"
+      alt="Cozinha planejada com armários em tom claro"
+      ambiente="Cozinha"
+      titulo="Cozinha integrada"
+      descricao="Marcenaria sob medida com acabamento em madeira."
+    ></app-card-projeto>
+    <app-card-material
+      data-teste="card-material"
+      [imagem]="imagem"
+      alt="Amostra de madeira de carvalho"
+      nome="Carvalho"
+      descricao="Veio aparente e acabamento fosco."
+    ></app-card-material>
+    <app-card-depoimento
+      data-teste="card-depoimento"
+      texto="O resultado ficou exatamente como imaginamos."
+      autor="Cliente de exemplo"
+      detalhe="Apartamento, São Paulo"
+    ></app-card-depoimento>
+  </div>
+</app-secao>
+
+<app-secao variante="destaque" titulo="Seção de destaque">
+  <p>Fundo <code>--cor-marca</code>, para chamadas importantes.</p>
+</app-secao>
+
+<app-footer data-teste="footer" marca="Wl Móveis sob medida">
+  <a routerLink="/contato">Contato</a>
+  <a routerLink="/portfolio">Portfólio</a>
+</app-footer>

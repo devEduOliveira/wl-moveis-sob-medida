@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 14
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --check .
+      - run: npm run build:prod
+      - run: npm run prerender
+      - run: npm run test:ci -- --browsers=ChromeHeadless
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 14
+          cache: npm
+      - run: npm ci
+      - run: npm run prerender
+      # O build é feito aqui (Node 14); a Vercel só recebe o resultado pronto.
+      - run: |
+          rm -rf .vercel/output && mkdir -p .vercel/output/static
+          cp -r dist/wl-moveis-sob-medida-front/browser/. .vercel/output/static/
+          printf '{"version":3,"cleanUrls":true}' > .vercel/output/config.json
+      - run: npx vercel@28 deploy --prebuilt --prod --token ${{ secrets.VERCEL_TOKEN }}

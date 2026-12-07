@@ -1,0 +1,46 @@
+<header class="cabecalho" [class.cabecalho--transparente]="transparente" [class.cabecalho--aberto]="aberto">
+  <div class="container cabecalho__conteudo">
+    <a class="cabecalho__marca" routerLink="/inicio" (click)="fechar()"
+      ><span *ngIf="destaque" class="cabecalho__wl">{{ destaque }}</span
+      ><span class="cabecalho__nome">{{ resto }}</span></a
+    >
+    <button
+      #botao
+      type="button"
+      class="cabecalho__hamburguer"
+      data-teste="menu-hamburguer"
+      aria-controls="menu-principal"
+      [attr.aria-expanded]="aberto ? 'true' : 'false'"
+      (click)="alternar()"
+    >
+      <span class="sr-only">{{ aberto ? 'Fechar menu' : 'Abrir menu' }}</span>
+      <span class="cabecalho__barras" [class.cabecalho__barras--aberto]="aberto" aria-hidden="true"></span>
+    </button>
+    <nav id="menu-principal" class="cabecalho__menu" data-teste="menu" aria-label="Principal" [class.cabecalho__menu--aberto]="aberto">
+      <div class="cabecalho__links">
+        <ng-container *ngFor="let item of itens">
+          <a *ngIf="item.fragmento; else pagina" class="cabecalho__link" [routerLink]="item.rota" [fragment]="item.fragmento" (click)="fechar()">{{
+            item.rotulo
+          }}</a>
+          <ng-template #pagina>
+            <a class="cabecalho__link" routerLinkActive="cabecalho__link--ativo" [routerLink]="item.rota" (click)="fechar()">{{ item.rotulo }}</a>
+          </ng-template>
+        </ng-container>
+      </div>
+      <div class="cabecalho__acoes">
+        <a
+          *ngIf="whatsappHref"
+          class="cabecalho__whatsapp"
+          [href]="whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Conversar no WhatsApp (abre em nova aba)"
+        >
+          <app-icone nome="whatsapp"></app-icone>
+          <span class="cabecalho__whatsapp-texto">WhatsApp</span>
+        </a>
+        <a *ngIf="acao" app-botao class="cabecalho__acao" variante="primario" tamanho="p" [routerLink]="acao.rota" (click)="fechar()">{{ acao.rotulo }}</a>
+      </div>
+    </nav>
+  </div>
+</header>

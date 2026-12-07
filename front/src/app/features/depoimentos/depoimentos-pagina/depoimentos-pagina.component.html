@@ -1,0 +1,22 @@
+<app-secao titulo="Depoimentos de clientes">
+  <p class="intro">Veja o que dizem quem já tem um móvel sob medida da WL.</p>
+  <app-estado-vazio *ngIf="depoimentos.length === 0; else lista" mensagem="Ainda não há depoimentos."></app-estado-vazio>
+  <ng-template #lista>
+    <div class="grade">
+      <app-card-depoimento *ngFor="let d of depoimentos" [texto]="d.texto" [autor]="d.autor" [detalhe]="d.local" [nota]="d.nota">
+        <div class="extras">
+          <app-badge-ambiente>{{ d.ambiente }}</app-badge-ambiente>
+          <img
+            *ngIf="d.foto"
+            class="foto"
+            [src]="d.foto.src"
+            [attr.srcset]="srcset(d.foto.src) || null"
+            sizes="(min-width: 1024px) 380px, 90vw"
+            [alt]="d.foto.alt"
+            loading="lazy"
+          />
+        </div>
+      </app-card-depoimento>
+    </div>
+  </ng-template>
+</app-secao>

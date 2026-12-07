@@ -1,0 +1,33 @@
+<div class="contato">
+  <div class="contato__texto">
+    <ng-content></ng-content>
+    <ul class="contato__lista">
+      <li *ngFor="let c of cartoes; trackBy: trackRotulo" class="contato__item">
+        <a
+          *ngIf="c.href; else informativo"
+          class="cartao cartao--link"
+          [href]="c.href"
+          [attr.target]="c.externo ? '_blank' : null"
+          [attr.rel]="c.externo ? 'noopener noreferrer' : null"
+          [attr.aria-label]="c.ariaLabel"
+        >
+          <span class="cartao__icone"><app-icone [nome]="c.icone"></app-icone></span>
+          <span class="cartao__texto">
+            <span class="cartao__rotulo">{{ c.rotulo }}</span>
+            <span class="cartao__valor">{{ c.valor }}</span>
+          </span>
+        </a>
+        <ng-template #informativo>
+          <div class="cartao">
+            <span class="cartao__icone"><app-icone [nome]="c.icone"></app-icone></span>
+            <span class="cartao__texto">
+              <span class="cartao__rotulo">{{ c.rotulo }}</span>
+              <span class="cartao__valor">{{ c.valor }}</span>
+            </span>
+          </div>
+        </ng-template>
+      </li>
+    </ul>
+  </div>
+  <app-mapa-sob-demanda class="contato__mapa" [endereco]="endereco" titulo="Mapa com a localização da marcenaria"></app-mapa-sob-demanda>
+</div>

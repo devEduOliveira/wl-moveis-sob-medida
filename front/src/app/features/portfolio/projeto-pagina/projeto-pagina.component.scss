@@ -1,0 +1,26 @@
+:host {
+  display: block;
+}
+
+.cabeca {
+  display: grid;
+  justify-items: start;
+  gap: var(--esp-3);
+  margin: var(--esp-4) 0 var(--esp-5);
+}
+
+.titulo {
+  margin: 0;
+}
+
+.descricao {
+  max-width: var(--container-texto);
+  margin: 0;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-h4);
+}
+
+// A foto/vídeo ocupa a largura toda do container.
+.midia {
+  width: 100%;
+}

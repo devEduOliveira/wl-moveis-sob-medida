@@ -1,0 +1,9 @@
+<figure class="depoimento">
+  <app-estrelas *ngIf="nota" class="depoimento__nota" [nota]="nota"></app-estrelas>
+  <blockquote class="depoimento__texto">{{ texto }}</blockquote>
+  <figcaption class="depoimento__autor">
+    <strong>{{ autor }}</strong>
+    <span *ngIf="detalhe" class="depoimento__detalhe">{{ detalhe }}</span>
+  </figcaption>
+  <ng-content></ng-content>
+</figure>

@@ -1,0 +1,33 @@
+// Filtro em texto: sem caixa; o ativo ganha uma linha dourada embaixo.
+.chip {
+  flex: none;
+  min-height: var(--alvo-m);
+  padding: var(--esp-2) 0;
+  border: 0;
+  border-bottom: calc(var(--borda-largura) * 2) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cor-texto-sec);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-controle);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado-curto);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.chip:hover:not(:disabled) {
+  color: var(--cor-texto);
+}
+
+.chip--ativo {
+  border-bottom-color: var(--cor-destaque);
+  color: var(--cor-texto);
+}
+
+.chip:disabled {
+  opacity: var(--opacidade-desabilitado);
+  cursor: not-allowed;
+}

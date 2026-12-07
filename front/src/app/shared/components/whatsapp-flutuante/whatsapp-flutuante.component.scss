@@ -1,0 +1,24 @@
+:host {
+  display: contents;
+}
+
+.whatsapp {
+  position: fixed;
+  right: var(--esp-4);
+  bottom: var(--esp-4);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--alvo-m) + var(--esp-1));
+  height: calc(var(--alvo-m) + var(--esp-1));
+  border-radius: 0;
+  background: var(--cor-destaque);
+  color: var(--cor-texto);
+  box-shadow: var(--sombra-sutil);
+  transition: background-color var(--transicao);
+}
+
+.whatsapp:hover {
+  background: var(--cor-destaque-hover);
+}

@@ -1,0 +1,117 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+.carrossel {
+  position: relative;
+}
+
+.trilho {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.par {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--esp-4);
+  min-width: 0;
+  scroll-snap-align: start;
+  // Espaço para o contorno de foco não ser cortado pela rolagem.
+  padding: var(--esp-1);
+}
+
+.par__fotos {
+  min-width: 0;
+  --prop-comparacao: 4 / 5;
+}
+
+.par__ambiente {
+  margin: 0 0 var(--esp-1);
+  color: var(--cor-dourado-texto);
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.par__nome {
+  margin: 0;
+  font-size: var(--fs-subtitulo);
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-top: var(--esp-4);
+  padding-top: var(--esp-3);
+  border-top: var(--borda-largura) solid var(--cor-borda);
+}
+
+.contador {
+  margin-right: auto;
+  font-size: var(--fs-controle);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--espacejado-curto);
+}
+
+.seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  padding: 0;
+  border: var(--borda-largura) solid var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: border-color var(--transicao), opacity var(--transicao);
+  --icone-tamanho: 1.125rem;
+}
+
+.seta:hover:not(:disabled) {
+  border-color: var(--cor-texto);
+}
+
+.seta:disabled {
+  opacity: var(--opacidade-desabilitado);
+  cursor: default;
+}
+
+@media (min-width: $bp-md) {
+  .par__fotos {
+    --prop-comparacao: 16 / 10;
+  }
+}
+
+// Desktop: foto grande à esquerda e a ficha do projeto à direita, alinhada pela base.
+@media (min-width: $bp-lg) {
+  .par {
+    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
+    align-content: stretch;
+    align-items: end;
+    gap: var(--esp-6);
+  }
+
+  // A altura nunca passa do que sobra na tela: o comparador aparece sem rolar a página.
+  .par__fotos {
+    --prop-comparacao: 16 / 9;
+    --largura-comparacao: calc((100vh - var(--altura-header) - var(--esp-8) * 2.5) * 1.78);
+  }
+}
