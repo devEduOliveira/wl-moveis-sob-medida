@@ -25,6 +25,7 @@ import { SecaoComponent } from './components/secao/secao.component';
 import { WhatsappFlutuanteComponent } from './components/whatsapp-flutuante/whatsapp-flutuante.component';
 import { AutofocoDirective } from './directives/autofoco.directive';
 import { ControleCampoDirective } from './directives/controle-campo.directive';
+import { ParallaxDirective } from './directives/parallax.directive';
 import { RevelarDirective } from './directives/revelar.directive';
 import { RotuloStatusPipe } from './pipes/rotulo-status.pipe';
 
@@ -51,6 +52,7 @@ const DECLARACOES = [
   MapaSobDemandaComponent,
   AutofocoDirective,
   ControleCampoDirective,
+  ParallaxDirective,
   RevelarDirective,
   RotuloStatusPipe,
 ];

@@ -4,98 +4,180 @@
   display: block;
 }
 
-.titulo {
-  margin: 0 0 var(--esp-4);
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 60vh;
+  overflow: hidden;
+  background: var(--cor-marca);
+  color: var(--cor-sobre-escuro);
 }
 
-.intro {
-  max-width: var(--medida-texto);
-  margin: 0;
-  font-size: var(--fs-leitura);
-  line-height: var(--altura-leitura);
-}
-
-// Texto de leitura: ~65 caracteres por linha, fonte maior e espaço entre parágrafos.
-.texto {
-  max-width: var(--medida-texto);
-  font-size: var(--fs-leitura);
-  line-height: var(--altura-leitura);
-}
-
-.texto p {
-  margin: 0 0 var(--esp-5);
-}
-
-.texto p:last-child {
-  margin-bottom: 0;
-}
-
-// Foto e texto lado a lado, alternando; empilhados no celular (texto primeiro).
-.linha {
-  display: grid;
-  gap: var(--esp-5);
-  align-items: center;
-}
-
-.linha__foto {
+.hero__foto {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
 }
 
-@media (min-width: $bp-md) {
-  .linha {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--esp-7);
-  }
-
-  .linha--invertida .linha__foto {
-    order: -1;
-  }
+// Escuro por inteiro e mais fechado na base, onde fica o texto (4,5:1 até sobre foto clara).
+.hero__veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--cor-overlay-forte) 0%, var(--cor-overlay-forte) 40%, var(--cor-overlay) 100%);
 }
 
-// Oficina: texto curto ao lado de uma galeria de fotos menores, cada uma com legenda.
-.oficina {
+.hero__corpo {
+  position: relative;
+  padding-top: var(--esp-7);
+  padding-bottom: var(--esp-6);
+}
+
+.hero__titulo {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fs-titulo);
+  line-height: 1.05;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+.hero__linha {
+  margin: 0;
+  font-size: var(--fs-h4);
+}
+
+.intro {
+  max-width: 36ch;
+  margin: var(--esp-6) auto 0;
+  font-size: var(--fs-h4);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+// Quatro etapas: empilhadas no celular (ícone ao lado do texto), lado a lado do tablet para cima.
+.etapas {
   display: grid;
   gap: var(--esp-5);
-  align-items: start;
-}
-
-.oficina__texto {
-  max-width: var(--medida-texto);
-  margin: 0;
-  font-size: var(--fs-leitura);
-  line-height: var(--altura-leitura);
-}
-
-.galeria {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--esp-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.galeria__figura {
-  margin: 0;
+.etapa {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--esp-4);
+  align-items: start;
 }
 
-.galeria__foto {
+.etapa__icone {
+  grid-row: span 2;
+  color: var(--cor-dourado-texto);
+  --icone-tamanho: 2.25rem;
+  --icone-traco: 1.1;
+}
+
+.etapa__titulo {
+  margin: 0 0 var(--esp-1);
+  font-size: var(--fs-h4);
+}
+
+.etapa__texto {
+  margin: 0;
+  color: var(--cor-texto-sec);
+  font-size: var(--fs-small);
+}
+
+.numeros {
+  padding: var(--esp-6) 0;
+  background: var(--cor-marca);
+  color: var(--cor-sobre-escuro);
+}
+
+.numeros__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-3);
+  margin-top: 0;
+  margin-bottom: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.numero__valor {
+  display: block;
+  color: var(--cor-dourado-claro);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-titulo);
+  font-weight: var(--peso-titulo-grande);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.numero__rotulo {
+  display: block;
+  margin-top: var(--esp-2);
+  font-size: var(--fs-legenda);
+}
+
+.oficina {
+  display: grid;
+  gap: var(--esp-5);
+  align-items: center;
+  padding-top: var(--esp-7);
+  padding-bottom: var(--esp-7);
+}
+
+.oficina__foto {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-.galeria__legenda {
-  margin-top: var(--esp-2);
-  color: var(--cor-texto-sec);
-  font-size: var(--fs-small);
+.oficina__titulo {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--fs-subtitulo);
+}
+
+.oficina__texto {
+  max-width: 34ch;
+  margin: 0;
+  font-size: var(--fs-leitura);
+  line-height: var(--altura-leitura);
+}
+
+.chamada {
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: $bp-md) {
+  .etapas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .etapa {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .etapa__icone {
+    grid-row: auto;
+    margin-bottom: var(--esp-3);
+  }
+
+  .oficina {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-7);
+  }
 }
 
 @media (min-width: $bp-lg) {
-  .oficina {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-    gap: var(--esp-7);
+  .hero {
+    min-height: 70vh;
   }
 }

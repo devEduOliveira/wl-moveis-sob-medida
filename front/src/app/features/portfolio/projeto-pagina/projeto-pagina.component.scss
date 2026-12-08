@@ -1,32 +1,24 @@
 :host {
   display: block;
+  padding-bottom: var(--esp-7);
 }
 
-.cabeca {
-  display: grid;
-  justify-items: start;
-  gap: var(--esp-3);
-  margin: var(--esp-4) 0 var(--esp-5);
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3) var(--esp-6);
+  margin-top: var(--esp-5);
 }
 
-.titulo {
-  margin: 0;
-}
-
-.descricao {
+.resumo__texto {
   max-width: var(--container-texto);
   margin: 0;
-  color: var(--cor-texto-sec);
   font-size: var(--fs-h4);
 }
 
-// A foto (ou o vídeo) ocupa a largura toda do container.
-.midia {
-  width: 100%;
-}
-
-.midia__foto {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+.video,
+.antes-depois {
+  margin-top: var(--esp-6);
 }

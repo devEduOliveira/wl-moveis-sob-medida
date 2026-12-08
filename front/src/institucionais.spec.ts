@@ -3,7 +3,7 @@
 //  - depoimento = `app-card-depoimento` (autor em `strong`, ambiente em `app-badge-ambiente`);
 //  - nota = elemento `[role="img"]` com aria-label "Nota N de 5"; estrela cheia = descendente com classe
 //    cheia/preenchida/filled/ativa (ou caractere ★ se as estrelas forem texto);
-//  - Sobre = três `h2` (história, equipe, oficina), cada um dentro de seu `section`/`app-secao`;
+//  - Sobre = `h2` de como trabalhamos, oficina e orçamento, cada um dentro de seu `section`/`app-secao`;
 //  - FAQ = `button[aria-controls]` por item; painel = elemento com o id de aria-controls, escondido com `hidden`/display none.
 // Premissa (CA-2): a página de depoimentos tem ao menos um depoimento com foto e ao menos um sem foto (senão o critério seria vazio).
 // CA-8: Enter/Espaço em `button` nativo geram `click`; por isso o teste usa click num <button> real e confere que o cabeçalho é <button>.
@@ -111,10 +111,10 @@ describe('Depoimentos, Sobre e FAQ', () => {
   });
 
   describe('Sobre', () => {
-    it('CA-4: mostra os blocos identificáveis (história, como trabalhamos, só MDF e oficina), cada um com conteúdo, e não tem equipe', async () => {
+    it('CA-4: mostra os blocos identificáveis (como trabalhamos, oficina e orçamento), cada um com conteúdo, e não tem equipe', async () => {
       await comPagina('/sobre', 360, (raiz) => {
         const h2s = Array.from(raiz.querySelectorAll('h2'));
-        [/hist[óo]ria/i, /como trabalhamos/i, /s[óo] mdf/i, /oficina/i].forEach((re) => {
+        [/como trabalhamos/i, /oficina/i, /or[çc]amento/i].forEach((re) => {
           const achados = h2s.filter((h) => re.test(norm(h.textContent)));
           expect(achados.length).toBe(1);
           const bloco = achados.length ? (achados[0].closest('section, app-secao') as HTMLElement) : null;

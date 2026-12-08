@@ -1,0 +1,163 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+.visor__palco {
+  position: relative;
+  height: 60vh;
+  min-height: 20rem;
+  overflow: hidden;
+  background: var(--cor-fundo-alt);
+  touch-action: pan-y;
+}
+
+.visor__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.visor__foto--ativa {
+  opacity: 1;
+}
+
+.visor__ficha {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: var(--esp-3) 0;
+}
+
+.visor__ficha-conteudo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-4);
+}
+
+.visor__ambiente {
+  margin: 0;
+  font-size: var(--fs-rotulo);
+  font-weight: var(--peso-semi);
+  letter-spacing: var(--espacejado);
+  text-transform: uppercase;
+}
+
+.visor__titulo {
+  margin: 0;
+  font-size: var(--fs-subtitulo);
+}
+
+.visor__contador {
+  flex: none;
+  margin: 0;
+  font-size: var(--fs-controle);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--espacejado-curto);
+}
+
+.visor__seta {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  padding: 0;
+  border: 0;
+  transform: translateY(-50%);
+  cursor: pointer;
+  --cor-foco: var(--cor-foco-inverso);
+}
+
+.visor__seta--ant {
+  left: var(--esp-3);
+}
+
+.visor__seta--prox {
+  right: var(--esp-3);
+}
+
+// Carrossel de miniaturas: rola para o lado quando não cabem todas.
+.miniaturas {
+  position: relative;
+  display: flex;
+  gap: var(--esp-2);
+  margin: var(--esp-2) 0 0;
+  // Espaço para o contorno de foco não ser cortado pela rolagem.
+  padding: var(--esp-1);
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.miniaturas::-webkit-scrollbar {
+  display: none;
+}
+
+.miniaturas__item {
+  flex: 0 0 28%;
+  max-width: 10rem;
+}
+
+// Centraliza quando sobram espaços, sem esconder o começo quando não sobram.
+.miniaturas__item:first-child {
+  margin-left: auto;
+}
+
+.miniaturas__item:last-child {
+  margin-right: auto;
+}
+
+.miniatura {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: calc(var(--borda-largura) * 3) solid transparent;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--transicao), border-color var(--transicao);
+}
+
+.miniatura img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.miniatura:hover,
+.miniatura--ativa {
+  opacity: 1;
+}
+
+.miniatura--ativa {
+  border-bottom-color: var(--cor-destaque);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visor__foto {
+    transition: none;
+  }
+}
+
+@media (min-width: $bp-md) {
+  .visor__ficha {
+    padding: var(--esp-4) 0;
+  }
+}
+
+@media (min-width: $bp-lg) {
+  .visor__palco {
+    height: 70vh;
+  }
+}

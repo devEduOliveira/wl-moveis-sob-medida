@@ -6,7 +6,7 @@ import { Depoimento } from '../inicio-pagina/inicio.conteudo';
 export const TEMPO_DEPOIMENTO = 6000;
 
 /**
- * Um depoimento por vez, grande e centralizado, com troca automática em fade e bolinhas de navegação.
+ * Um depoimento por vez, centralizado, com troca automática em fade e bolinhas de navegação.
  * Mouse ou foco em cima pausa; com "reduzir movimento" não troca sozinho.
  */
 @Component({

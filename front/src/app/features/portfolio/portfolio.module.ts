@@ -2,14 +2,14 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { SharedModule } from '@shared/shared.module';
-import { GaleriaLightboxComponent } from './galeria-lightbox/galeria-lightbox.component';
 import { PortfolioPaginaComponent } from './portfolio-pagina/portfolio-pagina.component';
 import { ProjetoPaginaComponent } from './projeto-pagina/projeto-pagina.component';
 import { VideoProjetoComponent } from './video-projeto/video-projeto.component';
+import { VisorProjetoComponent } from './visor-projeto/visor-projeto.component';
 
 /** Portfólio (lista com filtro) e página do projeto, carregados sob demanda. Conteúdo local em portfolio.conteudo.ts. */
 @NgModule({
-  declarations: [PortfolioPaginaComponent, ProjetoPaginaComponent, VideoProjetoComponent, GaleriaLightboxComponent],
+  declarations: [PortfolioPaginaComponent, ProjetoPaginaComponent, VideoProjetoComponent, VisorProjetoComponent],
   imports: [
     SharedModule,
     RouterModule.forChild([

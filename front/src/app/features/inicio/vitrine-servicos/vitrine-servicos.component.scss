@@ -38,10 +38,29 @@
   line-height: 1.45;
 }
 
+.vitrine__coluna {
+  position: relative;
+  margin-top: var(--esp-3);
+}
+
+// Linhas de mesma altura: é o que deixa o indicador deslizar só com translateY.
 .vitrine__lista {
-  margin: var(--esp-3) 0 0;
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
+
+// Um só fundo para a lista inteira, que se move até o item ativo.
+.vitrine__indicador {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  background: var(--cor-destaque-suave);
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 .vitrine__item {
@@ -50,6 +69,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--esp-4);
+  padding: 0 var(--esp-4);
   border-top: var(--borda-largura) solid var(--cor-borda);
 }
 
@@ -72,54 +92,15 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: color var(--transicao);
-}
-
-.vitrine__item--ativo .vitrine__botao {
-  color: var(--cor-dourado-texto);
 }
 
 .vitrine__texto {
   display: none;
 }
 
-// Linha de progresso em cima do item ativo.
-.vitrine__trilho {
-  position: absolute;
-  top: calc(var(--borda-largura) * -1);
-  right: 0;
-  left: 0;
-  height: calc(var(--borda-largura) * 2);
-}
-
-.vitrine__item--ativo.vitrine__item--parado .vitrine__trilho {
-  background: var(--cor-destaque);
-}
-
-.vitrine__progresso {
-  display: block;
-  height: 100%;
-  background: var(--cor-destaque);
-  transform-origin: left;
-  animation: vitrine-progresso 5s linear forwards;
-}
-
-.vitrine__progresso--pausado {
-  animation-play-state: paused;
-}
-
-@keyframes vitrine-progresso {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .vitrine__foto {
+  .vitrine__foto,
+  .vitrine__indicador {
     transition: none;
   }
 }
@@ -140,13 +121,13 @@
     display: none;
   }
 
-  .vitrine__lista {
+  .vitrine__coluna {
     margin: 0;
   }
 
   .vitrine__item {
     display: block;
-    padding: var(--esp-4) 0 var(--esp-3);
+    padding: var(--esp-4) var(--esp-5) var(--esp-3);
   }
 
   .vitrine__titulo {
@@ -163,5 +144,11 @@
     margin: 0;
     color: var(--cor-texto-sec);
     font-size: var(--fs-small);
+    transition: color var(--transicao);
+  }
+
+  // Sobre o fundo de destaque o cinza não chega a 4,5:1: usa a cor do texto.
+  .vitrine__item--ativo .vitrine__texto {
+    color: var(--cor-texto);
   }
 }

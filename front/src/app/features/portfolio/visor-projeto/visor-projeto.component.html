@@ -1,0 +1,51 @@
+<div class="visor" role="group" aria-roledescription="carrossel" [attr.aria-label]="'Fotos do projeto ' + titulo">
+  <div class="visor__palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltarToque($event)">
+    <img
+      *ngFor="let f of fotos; let i = index"
+      class="visor__foto"
+      [class.visor__foto--ativa]="i === atual"
+      [src]="f.src"
+      [attr.srcset]="srcset(f.src) || null"
+      sizes="100vw"
+      [alt]="f.alt"
+      [attr.aria-hidden]="i === atual ? null : 'true'"
+      [attr.loading]="i === 0 ? null : 'lazy'"
+    />
+
+    <ng-container *ngIf="fotos.length > 1">
+      <button type="button" class="visor__seta visor__seta--ant legenda-vidro" aria-label="Foto anterior" (click)="ir(atual - 1)">
+        <app-icone nome="seta-esquerda"></app-icone>
+      </button>
+      <button type="button" class="visor__seta visor__seta--prox legenda-vidro" aria-label="Próxima foto" (click)="ir(atual + 1)">
+        <app-icone nome="seta-direita"></app-icone>
+      </button>
+    </ng-container>
+
+    <div class="visor__ficha legenda-vidro">
+      <div class="container visor__ficha-conteudo">
+        <div>
+          <p class="visor__ambiente">{{ ambiente }}</p>
+          <h1 class="visor__titulo">{{ titulo }}</h1>
+        </div>
+        <p *ngIf="fotos.length > 1" class="visor__contador" aria-live="polite">{{ atual + 1 }} / {{ fotos.length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="fotos.length > 1" class="container">
+    <ul #trilho class="miniaturas">
+      <li *ngFor="let f of fotos; let i = index" class="miniaturas__item">
+        <button
+          type="button"
+          class="miniatura"
+          [class.miniatura--ativa]="i === atual"
+          [attr.aria-label]="'Ver foto ' + (i + 1) + ' de ' + fotos.length + ': ' + f.alt"
+          [attr.aria-current]="i === atual ? 'true' : null"
+          (click)="ir(i)"
+        >
+          <img [src]="f.src" [attr.srcset]="srcset(f.src) || null" sizes="160px" alt="" loading="lazy" />
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
+import { ConfigService } from '@core/services/config.service';
 import { srcsetImagem } from '@core/utils/imagem.util';
-import { BLOCOS, INTRO, OFICINA } from './sobre.conteudo';
+import { CHAMADA, ETAPAS, HERO_SOBRE, INTRO, OFICINA } from './sobre.conteudo';
 
-/** Sobre: texto legível (~65 caracteres por linha) em blocos que alternam foto e texto, e a oficina em galeria. Conteúdo estático. */
+/** Sobre: foto de abertura, intro curta, as quatro etapas, números em faixa, a oficina e a chamada para o orçamento. */
 @Component({
   selector: 'app-sobre-pagina',
   templateUrl: './sobre-pagina.component.html',
@@ -11,8 +12,20 @@ import { BLOCOS, INTRO, OFICINA } from './sobre.conteudo';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SobrePaginaComponent {
+  readonly hero = HERO_SOBRE;
   readonly intro = INTRO;
-  readonly blocos = BLOCOS;
+  readonly etapas = ETAPAS;
   readonly oficina = OFICINA;
+  readonly chamada = CHAMADA;
   readonly srcset = srcsetImagem;
+  readonly numeros: { valor: string; rotulo: string }[];
+
+  constructor(config: ConfigService) {
+    const n = config.site.numeros;
+    this.numeros = [
+      { valor: n.anosExperiencia, rotulo: 'anos de experiência' },
+      { valor: n.projetosEntregues, rotulo: 'projetos entregues' },
+      { valor: n.garantia, rotulo: 'de garantia' },
+    ];
+  }
 }

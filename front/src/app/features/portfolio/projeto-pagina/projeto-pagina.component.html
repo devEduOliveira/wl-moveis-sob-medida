@@ -1,26 +1,19 @@
 <ng-container *ngIf="projeto$ | async as p; else naoEncontrado">
-  <app-secao>
-    <a app-botao variante="link" tamanho="p" routerLink="/portfolio" [queryParams]="{ ambiente: p.ambiente }">Voltar ao portfólio</a>
-    <header class="cabeca">
-      <app-badge-ambiente>{{ p.ambiente }}</app-badge-ambiente>
-      <h1 class="titulo">{{ p.titulo }}</h1>
-      <p class="descricao">{{ p.descricao }}</p>
-    </header>
-    <div class="midia">
-      <app-video-projeto *ngIf="p.video; else fotoPrincipal" [video]="p.video"></app-video-projeto>
-      <ng-template #fotoPrincipal>
-        <img class="midia__foto" [src]="p.capa.src" [attr.srcset]="srcset(p.capa.src) || null" sizes="(min-width: 1440px) 1344px, 92vw" [alt]="p.capa.alt" />
-      </ng-template>
-    </div>
-  </app-secao>
+  <app-visor-projeto [fotos]="p.fotos" [titulo]="p.titulo" [ambiente]="p.ambiente"></app-visor-projeto>
 
-  <app-secao *ngIf="p.fotos.length" variante="alternada" titulo="Galeria do projeto">
-    <app-galeria-lightbox [fotos]="p.fotos"></app-galeria-lightbox>
-  </app-secao>
+  <div class="container resumo">
+    <p class="resumo__texto">{{ p.descricao }}</p>
+    <a class="link-linha" routerLink="/portfolio" [queryParams]="{ ambiente: p.ambiente }">Voltar ao portfólio</a>
+  </div>
 
-  <app-secao *ngIf="p.antes && p.depois" titulo="Antes e depois">
+  <div *ngIf="p.video" class="container video">
+    <app-video-projeto [video]="p.video"></app-video-projeto>
+  </div>
+
+  <section *ngIf="p.antes && p.depois" class="container antes-depois" aria-labelledby="antes-depois-titulo">
+    <h2 id="antes-depois-titulo" class="rotulo-secao">Antes e depois</h2>
     <app-antes-depois [imagemAntes]="p.antes.src" [altAntes]="p.antes.alt" [imagemDepois]="p.depois.src" [altDepois]="p.depois.alt"></app-antes-depois>
-  </app-secao>
+  </section>
 </ng-container>
 
 <ng-template #naoEncontrado>

@@ -40,13 +40,14 @@
   <a class="link-linha" [routerLink]="rotaPortfolio">Mais projetos no portfólio</a>
 </app-secao>
 
-<app-secao variante="alternada" layout="centro" rotulo="Clientes" titulo="O que dizem os clientes">
+<app-secao variante="alternada" layout="centro" [discreta]="true" rotulo="Clientes" titulo="O que dizem os clientes">
   <app-carrossel-depoimentos [depoimentos]="depoimentos"></app-carrossel-depoimentos>
 </app-secao>
 
 <app-secao
   variante="destaque"
   [compacta]="true"
+  [parallax]="true"
   rotulo="Orçamento"
   titulo="Peça seu orçamento"
   texto="Conte o que você precisa e receba uma proposta sob medida."

@@ -42,6 +42,11 @@
   text-align: center;
 }
 
+.secao__conteudo--centro .secao__texto {
+  margin-right: auto;
+  margin-left: auto;
+}
+
 :host(.secao--compacta) .secao {
   padding-top: var(--esp-5);
   padding-bottom: var(--esp-5);
@@ -102,6 +107,46 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+// Parallax: a foto sobra acima e abaixo da seção, e essa folga é o quanto ela pode andar. Menor no celular.
+:host(.secao--parallax) .secao__fundo {
+  top: calc(var(--esp-5) * -1);
+  bottom: auto;
+  height: calc(100% + var(--esp-5) * 2);
+  will-change: transform;
+}
+
+@media (min-width: $bp-md) {
+  :host(.secao--parallax) .secao__fundo {
+    top: calc(var(--esp-7) * -1);
+    height: calc(100% + var(--esp-7) * 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.secao--parallax) .secao__fundo {
+    top: 0;
+    height: 100%;
+    will-change: auto;
+  }
+}
+
+:host(.secao--discreta) .secao {
+  padding-top: var(--esp-6);
+  padding-bottom: var(--esp-6);
+}
+
+:host(.secao--discreta) .secao__cabecalho {
+  margin-bottom: var(--esp-5);
+}
+
+:host(.secao--discreta) .rotulo-secao {
+  margin-bottom: var(--esp-2);
+}
+
+:host(.secao--discreta) .secao__titulo {
+  font-size: var(--fs-subtitulo);
 }
 
 .secao__veu {

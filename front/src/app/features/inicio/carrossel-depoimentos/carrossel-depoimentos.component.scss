@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: var(--container-texto);
+  max-width: var(--container-depoimento);
   margin: 0 auto;
   text-align: center;
   visibility: hidden;
@@ -26,19 +26,19 @@
 }
 
 .depoimento__aspas {
-  width: var(--esp-7);
-  height: var(--esp-6);
-  margin-bottom: var(--esp-5);
+  width: var(--esp-6);
+  height: var(--esp-5);
+  margin-bottom: var(--esp-3);
   fill: none;
   stroke: var(--cor-destaque);
   stroke-width: 1;
 }
 
 .depoimento__texto {
-  margin: 0 0 var(--esp-5);
+  margin: 0 0 var(--esp-4);
   font-family: var(--fonte-titulo);
-  font-size: var(--fs-subtitulo);
-  line-height: 1.35;
+  font-size: var(--fs-depoimento);
+  line-height: 1.45;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -61,7 +61,7 @@
 .pontos {
   display: flex;
   justify-content: center;
-  margin-top: var(--esp-5);
+  margin-top: var(--esp-3);
 }
 
 .ponto {

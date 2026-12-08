@@ -1,9 +1,9 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
 import { SERVICOS } from '../inicio-pagina/inicio.conteudo';
 import { InicioModule } from '../inicio.module';
-import { VitrineServicosComponent } from './vitrine-servicos.component';
+import { TEMPO_AMBIENTE, VitrineServicosComponent } from './vitrine-servicos.component';
 
 describe('VitrineServicosComponent', () => {
   let f: ComponentFixture<VitrineServicosComponent>;
@@ -25,48 +25,68 @@ describe('VitrineServicosComponent', () => {
     itens()
       .map((li, i) => (li.classList.contains('vitrine__item--ativo') ? i : -1))
       .filter((i) => i >= 0);
-  const barra = () => el.querySelector<HTMLElement>('.vitrine__progresso');
   const disparar = (alvo: Element, tipo: string) => {
     alvo.dispatchEvent(new Event(tipo, { bubbles: true }));
     f.detectChanges();
   };
-  const terminarBarra = () => disparar(barra() as HTMLElement, 'animationend');
+  const passar = (ms = TEMPO_AMBIENTE) => {
+    tick(ms);
+    f.detectChanges();
+  };
+  const indicador = () => el.querySelector<HTMLElement>('.vitrine__indicador') as HTMLElement;
 
-  it('mostra uma foto por ambiente, com a primeira ativa e a barra de progresso nela', () => {
+  it('mostra uma foto por ambiente, um só indicador no primeiro item e nenhuma marca de tempo', fakeAsync(() => {
     montar();
     expect(el.querySelectorAll('.vitrine__foto').length).toBe(SERVICOS.length);
     expect(el.querySelectorAll('.vitrine__foto--ativa').length).toBe(1);
     expect(ativos()).toEqual([0]);
-    expect(itens()[0].querySelector('.vitrine__progresso')).not.toBeNull();
-  });
+    expect(el.querySelectorAll('.vitrine__indicador').length).toBe(1);
+    expect(indicador().style.transform).toBe('translateY(0%)');
+    expect(el.querySelector('.vitrine__progresso, .vitrine__trilho, progress')).toBeNull();
+    f.destroy();
+  }));
 
-  it('quando a barra termina, passa ao próximo e volta ao começo no fim', () => {
+  it('troca sozinho, movendo o indicador, e volta ao começo no fim', fakeAsync(() => {
     montar();
     SERVICOS.forEach((_, i) => {
-      terminarBarra();
-      expect(ativos()).toEqual([(i + 1) % SERVICOS.length]);
+      passar();
+      const esperado = (i + 1) % SERVICOS.length;
+      expect(ativos()).toEqual([esperado]);
+      expect(indicador().style.transform).toBe(`translateY(${esperado * 100}%)`);
     });
+    f.destroy();
+  }));
+
+  it('o indicador cobre exatamente o item ativo', () => {
+    montar(false);
+    document.body.appendChild(el);
+    const alturas = itens().map((li) => li.getBoundingClientRect().height);
+    // O último tem a borda de baixo (1px a mais).
+    expect(Math.max(...alturas) - Math.min(...alturas)).toBeLessThanOrEqual(1);
+    expect(Math.abs(indicador().getBoundingClientRect().height - alturas[0])).toBeLessThanOrEqual(1);
+    el.remove();
   });
 
-  it('passar o mouse mostra o ambiente e pausa; tirar o mouse retoma', () => {
+  it('passar o mouse mostra o ambiente e pausa; tirar o mouse retoma', fakeAsync(() => {
     montar();
     disparar(itens()[3], 'mouseenter');
     expect(ativos()).toEqual([3]);
-    expect(barra()?.classList).toContain('vitrine__progresso--pausado');
-    terminarBarra();
+    passar(TEMPO_AMBIENTE * 3);
     expect(ativos()).toEqual([3]);
     disparar(el.querySelector('.vitrine__lista') as Element, 'mouseleave');
-    terminarBarra();
+    passar();
     expect(ativos()).toEqual([4]);
-  });
+    f.destroy();
+  }));
 
-  it('clicar escolhe o ambiente e encerra a troca automática', () => {
+  it('clicar escolhe o ambiente e encerra a troca automática', fakeAsync(() => {
     montar();
     (itens()[2].querySelector('button') as HTMLButtonElement).click();
     f.detectChanges();
+    passar(TEMPO_AMBIENTE * 3);
     expect(ativos()).toEqual([2]);
-    expect(barra()).toBeNull();
-  });
+    f.destroy();
+  }));
 
   it('deslizar a foto troca de ambiente; deslize vertical não', () => {
     montar();
@@ -84,10 +104,9 @@ describe('VitrineServicosComponent', () => {
     expect(c.ativo).toBe(SERVICOS.length - 1);
   });
 
-  it('com "reduzir movimento" não há barra nem troca automática', () => {
+  it('com "reduzir movimento" não troca sozinho', fakeAsync(() => {
     montar(false);
-    expect(barra()).toBeNull();
-    c.avancar();
+    passar(TEMPO_AMBIENTE * 3);
     expect(c.ativo).toBe(0);
-  });
+  }));
 });

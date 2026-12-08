@@ -17,6 +17,7 @@ $bp-xl: 1280px;
 // Cores por tema. Cada chave vira `--cor-<chave>`, e todos os temas precisam ter as mesmas chaves (conferido em `conferir-temas`).
 //   destaque       só fundo, borda e detalhe: nunca cor de texto sobre fundo claro (não passa AA)
 //   detalhe-escuro detalhe dourado sobre fundo ESCURO (ícones, contraste de não-texto >= 3:1 contra a marca). Nunca para texto.
+//   destaque-suave fundo do item ativo numa lista (texto normal por cima, com AA)
 //   erro           vermelho com contraste AA sobre o fundo do tema
 //   overlay(-forte) véu sobre fotos
 //   dourado-texto  dourado para TEXTO pequeno (rótulos) sobre o fundo da página
@@ -35,6 +36,7 @@ $temas: (
     marca: #3b2a20,
     destaque: #b08d57,
     destaque-hover: #967544,
+    destaque-suave: #e0cfae,
     detalhe-escuro: #b08d57,
     borda: #d9d0c3,
     erro: #9b2c1f,
@@ -58,6 +60,7 @@ $temas: (
     marca: #4a3426,
     destaque: #c9a46a,
     destaque-hover: #b08356,
+    destaque-suave: #3d3122,
     detalhe-escuro: #c9a46a,
     borda: #4a3426,
     erro: #e07a6a,
@@ -164,6 +167,7 @@ $tema-padrao: claro;
     --fs-display: clamp(2.75rem, 1.4rem + 5.6vw, 6.25rem);
     --fs-titulo: clamp(2.25rem, 1.5rem + 3vw, 4rem);
     --fs-subtitulo: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+    --fs-depoimento: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
     --fs-rotulo: 0.75rem;
     --fs-controle: 0.8125rem;
     --espacejado: 0.18em; // letter-spacing de rótulos, menu e botões
@@ -182,6 +186,7 @@ $tema-padrao: claro;
     // Container
     --container-max: 84rem;
     --container-texto: 40rem;
+    --container-depoimento: 45rem; // 720px
     // Texto corrido de leitura (página Sobre): ~65 caracteres por linha.
     --medida-texto: 65ch;
     --card-min: 16rem;

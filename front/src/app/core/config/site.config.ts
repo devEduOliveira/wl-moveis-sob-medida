@@ -11,4 +11,10 @@ export const SITE_CONFIG = {
   instagram: 'https://www.instagram.com/exemplo-wl-moveis',
   horario: 'Segunda a sexta, das 8h às 18h. Sábado, das 8h às 12h.',
   urlSite: 'https://wl-moveis-sob-medida.vercel.app',
+  // TROCAR: números de EXEMPLO da faixa da página Sobre. Confirme os reais (principalmente a garantia) antes de publicar.
+  numeros: {
+    anosExperiencia: '10+',
+    projetosEntregues: '200+',
+    garantia: '5 anos',
+  },
 } as const;

@@ -14,11 +14,15 @@ export type NomeIcone =
   | 'check'
   | 'lixeira'
   | 'sol'
-  | 'lua';
+  | 'lua'
+  | 'regua'
+  | 'cubo'
+  | 'serra'
+  | 'ferramenta';
 
 /**
  * Ícone SVG de traço (24x24), decorativo (`aria-hidden`): quem usa deve ter um texto ao lado ou `aria-label` no botão/link.
- * Herda a cor do texto (`currentColor`) e o tamanho de `--icone-tamanho` (padrão 1.5rem).
+ * Herda a cor do texto (`currentColor`), o tamanho de `--icone-tamanho` (padrão 1.5rem) e o traço de `--icone-traco`.
  */
 @Component({
   selector: 'app-icone',

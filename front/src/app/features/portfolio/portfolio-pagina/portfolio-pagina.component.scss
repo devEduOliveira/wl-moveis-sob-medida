@@ -8,7 +8,7 @@
   padding-bottom: var(--esp-secao);
 }
 
-// Topo curto, para o antes e depois aparecer já na primeira tela.
+// Topo curto, para a grade aparecer já na primeira tela.
 .topo {
   padding-top: var(--esp-6);
 }
@@ -25,8 +25,8 @@
 }
 
 .antes-depois {
-  margin-top: var(--esp-6);
-  // Mais baixo que na home: a grade de projetos precisa aparecer logo.
+  margin-top: var(--esp-8);
+  // Mais baixo que na home: aqui é um complemento da grade.
   --prop-par: 4 / 3;
   --prop-par-md: 2 / 1;
   --prop-par-lg: 3 / 1;
@@ -37,7 +37,7 @@
 }
 
 .projetos {
-  margin-top: var(--esp-7);
+  margin-top: var(--esp-5);
 }
 
 // Filtros fixos no topo enquanto o grid passa.

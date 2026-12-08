@@ -27,11 +27,22 @@ export class SecaoComponent {
   @Input() layout: 'topo' | 'lado' | 'centro' = 'topo';
   /** Metade da altura: menos respiro em cima e embaixo. */
   @Input() compacta = false;
+  /** Título menor e menos respiro vertical (ex.: depoimentos). */
+  @Input() discreta = false;
+  /** A foto de fundo se move um pouco enquanto a página rola. */
+  @Input() parallax = false;
   /** Foto de fundo decorativa (caminho `assets/img/<nome>-960.webp`). */
   @Input() imagem = '';
 
   @HostBinding('class') get classe(): string {
-    return 'secao--' + this.variante + (this.imagem ? ' secao--com-imagem' : '') + (this.compacta ? ' secao--compacta' : '');
+    return (
+      'secao--' +
+      this.variante +
+      (this.imagem ? ' secao--com-imagem' : '') +
+      (this.compacta ? ' secao--compacta' : '') +
+      (this.discreta ? ' secao--discreta' : '') +
+      (this.parallax ? ' secao--parallax' : '')
+    );
   }
 
   get srcset(): string {

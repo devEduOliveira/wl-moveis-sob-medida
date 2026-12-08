@@ -10,8 +10,8 @@ import { AMBIENTES, LEGENDA_COMPARACAO, PROJETOS } from '../portfolio.conteudo';
 import { ambienteValido, filtrarProjetos } from '../portfolio.utils';
 
 /**
- * Portfólio: topo curto, carrossel de antes e depois logo abaixo e, depois, os chips (fixos ao rolar) com a grade compacta
- * de projetos: 2 colunas no celular e no tablet, 3 no desktop e 4 a partir de 1600px.
+ * Portfólio: topo curto, os chips (fixos ao rolar) com a grade compacta de projetos (2 colunas no celular e no tablet,
+ * 3 no desktop e 4 a partir de 1600px) e, embaixo da grade, o carrossel de antes e depois.
  * O filtro vive na URL (?ambiente=): os serviços da home abrem esta página já filtrada. Valor inválido = mostra todos.
  */
 @Component({

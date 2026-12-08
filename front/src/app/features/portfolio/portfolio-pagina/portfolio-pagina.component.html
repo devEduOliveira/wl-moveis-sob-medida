@@ -3,14 +3,9 @@
     <p class="rotulo-secao">Portfólio</p>
     <div class="topo__linha">
       <h1 class="titulo">Projetos sob medida</h1>
-      <p class="intro">Veja o antes e depois e escolha um ambiente.</p>
+      <p class="intro">Escolha um ambiente.</p>
     </div>
   </header>
-
-  <section *ngIf="comparacoes.length" class="container antes-depois" aria-labelledby="antes-depois-titulo">
-    <h2 id="antes-depois-titulo" class="rotulo-secao antes-depois__titulo">Antes e depois</h2>
-    <app-carrossel-antes-depois [projetos]="comparacoes" [aviso]="legendaComparacao"></app-carrossel-antes-depois>
-  </section>
 
   <section #projetosRaiz class="projetos" aria-labelledby="projetos-titulo" *ngIf="{ ambiente: ambiente$ | async, projetos: projetos$ | async } as v">
     <div class="barra">
@@ -47,5 +42,10 @@
         <app-estado-vazio mensagem="Ainda não temos projetos concluídos neste ambiente."></app-estado-vazio>
       </ng-template>
     </div>
+  </section>
+
+  <section *ngIf="comparacoes.length" class="container antes-depois" aria-labelledby="antes-depois-titulo">
+    <h2 id="antes-depois-titulo" class="rotulo-secao antes-depois__titulo">Antes e depois</h2>
+    <app-carrossel-antes-depois [projetos]="comparacoes" [aviso]="legendaComparacao"></app-carrossel-antes-depois>
   </section>
 </div>

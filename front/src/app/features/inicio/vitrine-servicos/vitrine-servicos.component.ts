@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Inject, Input, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, Input, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 
 import { srcsetImagem } from '@core/utils/imagem.util';
 import { ItemServico, ROTA_PORTFOLIO } from '../inicio-pagina/inicio.conteudo';
@@ -7,10 +7,13 @@ import { ItemServico, ROTA_PORTFOLIO } from '../inicio-pagina/inicio.conteudo';
 /** Deslize horizontal mínimo (px) sobre a foto para trocar de ambiente. */
 const DESLIZE_MINIMO = 40;
 
+/** Tempo (ms) que cada ambiente fica em destaque na troca automática. */
+export const TEMPO_AMBIENTE = 5000;
+
 /**
- * Ambientes com uma foto grande que troca sozinha (crossfade). O tempo é a própria barra de progresso do item ativo:
- * quando a animação CSS dela termina, passa ao próximo. Passar o mouse ou focar pausa; clicar ou deslizar na foto
- * escolhe o ambiente e encerra a troca automática. Com "reduzir movimento" não há barra nem troca.
+ * Ambientes com uma foto grande que troca sozinha (crossfade). Um único indicador de fundo desliza até o item ativo
+ * (as linhas da lista têm a mesma altura, então basta mover em múltiplos dela). Passar o mouse ou focar pausa; clicar
+ * ou deslizar na foto escolhe o ambiente e encerra a troca automática. Com "reduzir movimento" não troca sozinho.
  */
 @Component({
   selector: 'app-vitrine-servicos',
@@ -18,7 +21,7 @@ const DESLIZE_MINIMO = 40;
   styleUrls: ['./vitrine-servicos.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VitrineServicosComponent {
+export class VitrineServicosComponent implements OnInit, OnDestroy {
   @Input() servicos: ItemServico[] = [];
 
   readonly rota = ROTA_PORTFOLIO;
@@ -32,23 +35,29 @@ export class VitrineServicosComponent {
   automatico: boolean;
 
   private toque: { x: number; y: number } | null = null;
+  private timer: ReturnType<typeof setTimeout> | null = null;
 
-  constructor(@Inject(PLATFORM_ID) plataforma: object) {
+  constructor(private readonly zona: NgZone, private readonly cdr: ChangeDetectorRef, @Inject(PLATFORM_ID) plataforma: object) {
     this.automatico = isPlatformBrowser(plataforma) && !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
-  /** A barra corre só enquanto há troca automática pela frente. */
-  get correndo(): boolean {
-    return this.automatico && !this.escolhido;
+  ngOnInit(): void {
+    this.agendar();
+  }
+
+  ngOnDestroy(): void {
+    this.parar();
   }
 
   apontar(indice: number): void {
     this.apontando = true;
     this.ativo = indice;
+    this.parar();
   }
 
   soltar(): void {
     this.apontando = false;
+    this.agendar();
   }
 
   aoPerderFoco(evento: FocusEvent, lista: HTMLElement): void {
@@ -60,12 +69,7 @@ export class VitrineServicosComponent {
   escolher(indice: number): void {
     this.escolhido = true;
     this.ativo = this.circular(indice);
-  }
-
-  avancar(): void {
-    if (this.correndo && !this.apontando) {
-      this.ativo = this.circular(this.ativo + 1);
-    }
+    this.parar();
   }
 
   aoTocar(e: TouchEvent): void {
@@ -84,6 +88,32 @@ export class VitrineServicosComponent {
     // Deslize vertical é rolagem da página, não troca de foto.
     if (Math.abs(dx) >= DESLIZE_MINIMO && Math.abs(dx) > Math.abs(dy)) {
       this.escolher(this.ativo + (dx < 0 ? 1 : -1));
+    }
+  }
+
+  private agendar(): void {
+    this.parar();
+    if (!this.automatico || this.escolhido || this.apontando || this.servicos.length < 2) {
+      return;
+    }
+    // Fora da zona do Angular: um timer sempre pendente impediria o prerender e os testes de estabilizarem.
+    this.zona.runOutsideAngular(() => {
+      this.timer = setTimeout(
+        () =>
+          this.zona.run(() => {
+            this.ativo = this.circular(this.ativo + 1);
+            this.cdr.markForCheck();
+            this.agendar();
+          }),
+        TEMPO_AMBIENTE
+      );
+    });
+  }
+
+  private parar(): void {
+    if (this.timer !== null) {
+      clearTimeout(this.timer);
+      this.timer = null;
     }
   }
 

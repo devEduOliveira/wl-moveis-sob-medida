@@ -60,8 +60,8 @@ describe('Portfólio e página do projeto', () => {
   function player(): Element | null {
     return el().querySelector('video, iframe');
   }
-  function fotos(): HTMLImageElement[] {
-    return Array.from(el().querySelectorAll('img')).filter((i) => !!i.closest('button')) as HTMLImageElement[];
+  function miniaturas(): HTMLButtonElement[] {
+    return Array.from(el().querySelectorAll('button.miniatura')) as HTMLButtonElement[];
   }
 
   it('CA-1: lista os projetos em cards e cada card tem link para /portfolio/<slug>', fakeAsync(() => {
@@ -123,55 +123,30 @@ describe('Portfólio e página do projeto', () => {
       ir(hrefsDetalhe()[0]);
     }
 
-    it('CA-5: sem vídeo real, todo projeto mostra só a foto principal antes da galeria', fakeAsync(() => {
+    it('CA-5: todo projeto abre no visor da foto grande, sem vídeo de exemplo e sem a seção "Galeria do projeto"', fakeAsync(() => {
       ir('/portfolio');
       hrefsDetalhe().forEach((h) => {
         ir(h);
         expect(player()).toBeNull();
         expect(el().querySelector('app-video-projeto')).toBeNull();
-        const principais = el().querySelectorAll('img.midia__foto');
-        expect(principais.length).toBe(1);
-        // eslint-disable-next-line no-bitwise
-        expect(principais[0].compareDocumentPosition(fotos()[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(el().querySelector('app-visor-projeto h1')).not.toBeNull();
+        expect(el().querySelectorAll('img.visor__foto--ativa').length).toBe(1);
+        expect(miniaturas().length).toBe(el().querySelectorAll('img.visor__foto').length);
+        expect(el().textContent).not.toContain('Galeria do projeto');
         expect(el().textContent).not.toContain('vídeo gerado a partir de fotos reais');
       });
     }));
 
-    it('CA-8: clicar numa foto abre o lightbox e Esc fecha devolvendo o foco', fakeAsync(() => {
+    it('CA-8: miniatura e setas do teclado trocam a foto grande', fakeAsync(() => {
       abrirPrimeiro();
-      expect(el().querySelector('[role="dialog"]')).toBeNull();
-      const botao = fotos()[0].closest('button') as HTMLButtonElement;
-      botao.focus();
-      botao.click();
+      const grande = () => (el().querySelector('img.visor__foto--ativa') as HTMLImageElement).getAttribute('src');
+      const primeira = grande();
+      miniaturas()[1].click();
       f.detectChanges();
-      tick(50);
+      expect(grande()).not.toBe(primeira);
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
       f.detectChanges();
-      expect(el().querySelector('[role="dialog"]')).not.toBeNull();
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      el().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      (document.activeElement || document.body).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      tick(50);
-      f.detectChanges();
-      expect(el().querySelector('[role="dialog"]')).toBeNull();
-      expect(document.activeElement).toBe(botao);
-    }));
-
-    it('CA-8: setas navegam entre as fotos no lightbox', fakeAsync(() => {
-      abrirPrimeiro();
-      expect(fotos().length).toBeGreaterThan(1);
-      (fotos()[0].closest('button') as HTMLButtonElement).click();
-      f.detectChanges();
-      tick(50);
-      f.detectChanges();
-      const dialogo = el().querySelector('[role="dialog"]') as HTMLElement;
-      const antes = (dialogo.querySelector('img') as HTMLImageElement).getAttribute('src');
-      (document.activeElement || dialogo).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-      f.detectChanges();
-      const depois = (dialogo.querySelector('img') as HTMLImageElement).getAttribute('src');
-      expect(depois).not.toBe(antes);
-      (document.activeElement || dialogo).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
-      f.detectChanges();
-      expect((dialogo.querySelector('img') as HTMLImageElement).getAttribute('src')).toBe(antes);
+      expect(grande()).toBe(primeira);
     }));
 
     it('CA-9: há projeto com slider e projeto sem slider (sem renderizar o slider)', fakeAsync(() => {
@@ -206,17 +181,18 @@ describe('Portfólio e página do projeto', () => {
       imgs.forEach((i) => expect((i.getAttribute('alt') || '').trim().length).toBeGreaterThan(0));
     }));
 
-    it('CA-11: imagens da galeria têm loading="lazy"', fakeAsync(() => {
+    it('CA-11: as miniaturas têm loading="lazy"', fakeAsync(() => {
       abrirPrimeiro();
-      expect(fotos().length).toBeGreaterThan(0);
-      fotos().forEach((i) => expect(i.getAttribute('loading')).toBe('lazy'));
+      expect(miniaturas().length).toBeGreaterThan(1);
+      miniaturas().forEach((m) => expect((m.querySelector('img') as HTMLImageElement).getAttribute('loading')).toBe('lazy'));
     }));
 
-    it('CA-12: toda img do detalhe tem alt não vazio', fakeAsync(() => {
+    it('CA-12: toda foto do detalhe tem alt não vazio e toda miniatura tem o rótulo no botão', fakeAsync(() => {
       abrirPrimeiro();
-      const imgs = Array.from(el().querySelectorAll('img'));
+      const imgs = Array.from(el().querySelectorAll('img')).filter((i) => !i.closest('button.miniatura'));
       expect(imgs.length).toBeGreaterThan(0);
       imgs.forEach((i) => expect((i.getAttribute('alt') || '').trim().length).toBeGreaterThan(0));
+      miniaturas().forEach((m) => expect((m.getAttribute('aria-label') || '').trim().length).toBeGreaterThan(0));
     }));
   });
 
