@@ -3,7 +3,7 @@
 :host {
   display: block;
   background: var(--cor-marca);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
 }
 
 .rodape {
@@ -65,7 +65,7 @@
   align-items: flex-start;
   gap: var(--esp-3);
   min-height: var(--alvo-p);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   text-decoration: none;
 }
 
@@ -93,7 +93,7 @@ a.rodape__item:hover span {
 }
 
 :host ::ng-deep a {
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
 }
 
 :host ::ng-deep :focus-visible {

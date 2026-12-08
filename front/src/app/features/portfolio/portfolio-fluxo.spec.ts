@@ -116,36 +116,18 @@ describe('Portfólio e página do projeto', () => {
       ir(hrefsDetalhe()[0]);
     }
 
-    it('CA-5: mostra o vídeo (video ou iframe do YouTube/Cloudinary) antes da galeria de fotos', fakeAsync(() => {
-      abrirPrimeiro();
-      const p = player() as Element;
-      expect(p).not.toBeNull();
-      const src = p.getAttribute('src') || p.getAttribute('data-src') || '';
-      expect(src).toMatch(/youtube(-nocookie)?\.com|res\.cloudinary\.com/);
-      const foto = fotos()[0];
-      expect(foto).toBeDefined();
-      // eslint-disable-next-line no-bitwise
-      expect(p.compareDocumentPosition(foto) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    }));
-
-    it('CA-6: o vídeo tem autoplay, muted, loop, playsinline e poster', fakeAsync(() => {
-      abrirPrimeiro();
-      const p = player() as HTMLElement;
-      if (p.tagName === 'VIDEO') {
-        ['autoplay', 'muted', 'loop', 'playsinline'].forEach((a) => expect(p.hasAttribute(a)).toBe(true));
-        expect((p.getAttribute('poster') || '').length).toBeGreaterThan(0);
-      } else {
-        const src = p.getAttribute('src') || '';
-        expect(src).toContain('autoplay=1');
-        expect(src).toContain('mute=1');
-        expect(src).toContain('loop=1');
-        expect(src).toContain('playsinline=1');
-      }
-    }));
-
-    it('CA-7: mostra a legenda "vídeo gerado a partir de fotos reais"', fakeAsync(() => {
-      abrirPrimeiro();
-      expect(el().textContent).toContain('vídeo gerado a partir de fotos reais');
+    it('CA-5: sem vídeo real, todo projeto mostra só a foto principal antes da galeria', fakeAsync(() => {
+      ir('/portfolio');
+      hrefsDetalhe().forEach((h) => {
+        ir(h);
+        expect(player()).toBeNull();
+        expect(el().querySelector('app-video-projeto')).toBeNull();
+        const principais = el().querySelectorAll('img.midia__foto');
+        expect(principais.length).toBe(1);
+        // eslint-disable-next-line no-bitwise
+        expect(principais[0].compareDocumentPosition(fotos()[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(el().textContent).not.toContain('vídeo gerado a partir de fotos reais');
+      });
     }));
 
     it('CA-8: clicar numa foto abre o lightbox e Esc fecha devolvendo o foco', fakeAsync(() => {

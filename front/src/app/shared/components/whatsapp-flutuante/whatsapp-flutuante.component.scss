@@ -14,7 +14,7 @@
   height: calc(var(--alvo-m) + var(--esp-1));
   border-radius: 0;
   background: var(--cor-destaque);
-  color: var(--cor-texto);
+  color: var(--cor-sobre-destaque);
   box-shadow: var(--sombra-sutil);
   transition: background-color var(--transicao);
 }

@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 # O site mora em front/: todo `run` acontece lá. Os `uses` ignoram isso, por isso o .nvmrc e o lock levam o caminho completo.
 defaults:
@@ -26,9 +27,9 @@ jobs:
       - run: npm run test:ci -- --browsers=ChromeHeadless
 
   deploy:
-    # Só roda se o job `build` inteiro passar: prettier, build, prerender e testes.
+    # Só manual (Actions > CI > Run workflow, na main) e só se o job `build` inteiro passar: prettier, build, prerender e testes.
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}

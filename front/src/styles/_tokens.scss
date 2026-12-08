@@ -24,6 +24,8 @@ $bp-xl: 1280px;
 //   fundo-vidro    header sólido ao rolar
 //   fundo-sec      texto secundário sobre superfície escura
 //   linha-clara    linhas finas sobre superfície escura
+//   sobre-escuro   texto e traços sobre superfície escura (marca, véus de foto): claro nos DOIS temas
+//   sobre-destaque texto e ícones sobre o dourado: escuro nos DOIS temas
 $temas: (
   claro: (
     fundo: #f7f4ef,
@@ -45,6 +47,8 @@ $temas: (
     fundo-vidro: rgba(247, 244, 239, 0.94),
     fundo-sec: rgba(247, 244, 239, 0.74),
     linha-clara: rgba(247, 244, 239, 0.2),
+    sobre-escuro: #f7f4ef,
+    sobre-destaque: #1e1a17,
   ),
   escuro: (
     fundo: #14110f,
@@ -66,6 +70,8 @@ $temas: (
     fundo-vidro: rgba(20, 17, 15, 0.94),
     fundo-sec: rgba(247, 244, 239, 0.74),
     linha-clara: rgba(247, 244, 239, 0.2),
+    sobre-escuro: #ede4d6,
+    sobre-destaque: #14110f,
   ),
 );
 

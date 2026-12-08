@@ -5,6 +5,13 @@
     <title>WL Móveis sob Medida</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tema salvo aplicado antes do primeiro desenho. A chave e os nomes são os do ThemeService. -->
+    <script>
+      try {
+        var tema = localStorage.getItem('wl-tema');
+        if (tema === 'claro' || tema === 'escuro') document.documentElement.setAttribute('data-tema', tema);
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />

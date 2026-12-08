@@ -37,7 +37,7 @@
   align-items: center;
   padding: var(--esp-4) 0;
   background: var(--cor-marca);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
 }
 
 .lightbox__figura {
@@ -60,10 +60,10 @@
 .lightbox__btn {
   min-width: var(--alvo-m);
   min-height: var(--alvo-m);
-  border: var(--borda-largura) solid var(--cor-fundo);
+  border: var(--borda-largura) solid var(--cor-sobre-escuro);
   border-radius: var(--raio);
   background: transparent;
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   font-size: var(--fs-h4);
   cursor: pointer;
 }

@@ -181,10 +181,10 @@ describe('Design system', () => {
       expect(achados).toEqual([]);
     });
 
-    it('CA-5: o CSS do botão primário usa background --cor-destaque e color --cor-texto', () => {
+    it('CA-5: o CSS do botão primário usa background --cor-destaque e color --cor-sobre-destaque', () => {
       const corpo = blocos(todoScss(), /primari/).join('\n');
       expect(corpo).toMatch(/background(-color)?\s*:\s*(var\(--cor-destaque\)|\$cor-destaque)\s*[;}]?/);
-      expect(corpo).toMatch(/(^|[^-\w])color\s*:\s*(var\(--cor-texto\)|\$cor-texto)\s*[;}]?/);
+      expect(corpo).toMatch(/(^|[^-\w])color\s*:\s*(var\(--cor-sobre-destaque\)|\$cor-sobre-destaque)\s*[;}]?/);
     });
 
     it('CA-5: renderizado, o botão primário M tem fundo #B08D57 e texto #1E1A17', async () => {

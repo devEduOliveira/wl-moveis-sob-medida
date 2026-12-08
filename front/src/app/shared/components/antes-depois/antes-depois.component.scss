@@ -16,7 +16,7 @@
   aspect-ratio: var(--prop-comparacao, 16 / 10);
   overflow: hidden;
   --divider-width: var(--borda-largura);
-  --divider-color: var(--cor-fundo);
+  --divider-color: var(--cor-sobre-escuro);
 }
 
 .comparador:focus-visible {
@@ -39,9 +39,9 @@
   justify-content: center;
   width: var(--alvo-m);
   height: var(--alvo-m);
-  border: var(--borda-largura) solid var(--cor-fundo);
+  border: var(--borda-largura) solid var(--cor-sobre-escuro);
   background: var(--cor-destaque);
-  color: var(--cor-texto);
+  color: var(--cor-sobre-destaque);
   cursor: ew-resize;
 }
 
@@ -55,7 +55,7 @@
   bottom: var(--esp-4);
   padding: var(--esp-1) var(--esp-3);
   background: var(--cor-overlay-forte);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   font-size: var(--fs-rotulo);
   font-weight: var(--peso-semi);
   letter-spacing: var(--espacejado);

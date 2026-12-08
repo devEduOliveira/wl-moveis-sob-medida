@@ -14,7 +14,8 @@ export interface Projeto {
   ambiente: Ambiente;
   descricao: string;
   capa: Imagem;
-  video: VideoProjeto;
+  /** Só com vídeo real do projeto: sem ele a página mostra a foto principal (`capa`). */
+  video?: VideoProjeto;
   fotos: Imagem[];
   antes?: Imagem;
   depois?: Imagem;

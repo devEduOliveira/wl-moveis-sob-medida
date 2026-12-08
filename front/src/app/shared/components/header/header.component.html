@@ -28,6 +28,9 @@
         </ng-container>
       </div>
       <div class="cabecalho__acoes">
+        <button type="button" class="cabecalho__tema" data-teste="alternar-tema" [attr.aria-label]="rotuloTema" [title]="rotuloTema" (click)="alternarTema()">
+          <app-icone [nome]="temaEscuro ? 'sol' : 'lua'"></app-icone>
+        </button>
         <a
           *ngIf="whatsappHref"
           class="cabecalho__whatsapp"

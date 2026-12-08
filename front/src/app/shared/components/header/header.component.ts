@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Inject, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
 
+import { ThemeService } from '@core/services/theme.service';
 import { linkWhatsapp } from '@core/utils/contato.util';
 
 export interface ItemMenu {
@@ -40,7 +41,20 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   @ViewChild('botao') private botao?: ElementRef<HTMLButtonElement>;
 
-  constructor(private readonly cdr: ChangeDetectorRef, @Inject(DOCUMENT) private readonly documento: Document) {}
+  constructor(private readonly cdr: ChangeDetectorRef, private readonly temas: ThemeService, @Inject(DOCUMENT) private readonly documento: Document) {}
+
+  get temaEscuro(): boolean {
+    return this.temas.tema === 'escuro';
+  }
+
+  /** Diz o que o clique faz (o ícone é o mesmo recado: lua leva ao escuro, sol volta ao claro). */
+  get rotuloTema(): string {
+    return this.temaEscuro ? 'Ativar tema claro' : 'Ativar tema escuro';
+  }
+
+  alternarTema(): void {
+    this.temas.alternar();
+  }
 
   /** Sigla em destaque ("WL"), quando a marca começa por ela. */
   get destaque(): string {

@@ -25,7 +25,7 @@
 }
 
 .cabecalho--transparente {
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   --cor-foco: var(--cor-foco-inverso);
 }
 
@@ -34,7 +34,7 @@
 }
 
 .cabecalho--aberto {
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   --cor-foco: var(--cor-foco-inverso);
 }
 
@@ -129,13 +129,13 @@
 
 .cabecalho__barras--aberto::before {
   top: 0;
-  background: var(--cor-fundo);
+  background: var(--cor-sobre-escuro);
   transform: rotate(45deg);
 }
 
 .cabecalho__barras--aberto::after {
   top: 0;
-  background: var(--cor-fundo);
+  background: var(--cor-sobre-escuro);
   transform: rotate(-45deg);
 }
 
@@ -154,7 +154,7 @@
   padding: var(--esp-6) var(--margem-pagina);
   overflow-y: auto;
   background: var(--cor-marca);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   --cor-foco: var(--cor-foco-inverso);
 }
 
@@ -209,6 +209,24 @@
   opacity: 0.7;
 }
 
+.cabecalho__tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity var(--transicao);
+}
+
+.cabecalho__tema:hover {
+  opacity: 0.7;
+}
+
 @media (min-width: $bp-lg) {
   .cabecalho__hamburguer {
     display: none;
@@ -257,7 +275,7 @@
 
   .cabecalho__acoes {
     flex-wrap: nowrap;
-    gap: var(--esp-3);
+    gap: var(--esp-1);
   }
 
   .cabecalho__whatsapp-texto {
@@ -266,6 +284,10 @@
 }
 
 @media (min-width: $bp-xl) {
+  .cabecalho__acoes {
+    gap: var(--esp-3);
+  }
+
   .cabecalho__links {
     gap: var(--esp-6);
   }

@@ -20,7 +20,13 @@
   font-size: var(--fs-h4);
 }
 
-// A foto/vídeo ocupa a largura toda do container.
+// A foto (ou o vídeo) ocupa a largura toda do container.
 .midia {
   width: 100%;
+}
+
+.midia__foto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }

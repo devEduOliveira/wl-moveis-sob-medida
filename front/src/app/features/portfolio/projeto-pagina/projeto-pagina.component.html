@@ -7,7 +7,10 @@
       <p class="descricao">{{ p.descricao }}</p>
     </header>
     <div class="midia">
-      <app-video-projeto [video]="p.video"></app-video-projeto>
+      <app-video-projeto *ngIf="p.video; else fotoPrincipal" [video]="p.video"></app-video-projeto>
+      <ng-template #fotoPrincipal>
+        <img class="midia__foto" [src]="p.capa.src" [attr.srcset]="srcset(p.capa.src) || null" sizes="(min-width: 1440px) 1344px, 92vw" [alt]="p.capa.alt" />
+      </ng-template>
     </div>
   </app-secao>
 

@@ -67,7 +67,7 @@
   padding: var(--esp-4) 0 var(--esp-5);
   overflow: hidden;
   background: var(--cor-marca);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   --cor-foco: var(--cor-foco-inverso);
 }
 
@@ -86,7 +86,7 @@
   padding: 0 var(--esp-4);
   border: 0;
   background: transparent;
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   font-size: var(--fs-rotulo);
   font-weight: var(--peso-semi);
   letter-spacing: var(--espacejado-curto);
@@ -97,7 +97,7 @@
 
 .segmento--ativo {
   background: var(--cor-destaque);
-  color: var(--cor-texto);
+  color: var(--cor-sobre-destaque);
 }
 
 // Palco: peça grande e a ficha ao lado (embaixo no celular).

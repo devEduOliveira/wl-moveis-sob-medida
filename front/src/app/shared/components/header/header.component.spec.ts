@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
+import { CHAVE_TEMA } from '@core/services/theme.service';
+import { IconeComponent } from '../icone/icone.component';
 import { HeaderComponent } from './header.component';
 
 describe('HeaderComponent', () => {
-  beforeEach(() => TestBed.configureTestingModule({ declarations: [HeaderComponent], imports: [RouterTestingModule] }));
+  beforeEach(() => TestBed.configureTestingModule({ declarations: [HeaderComponent, IconeComponent], imports: [RouterTestingModule] }));
 
   function criar() {
     const f = TestBed.createComponent(HeaderComponent);
@@ -68,5 +70,27 @@ describe('HeaderComponent', () => {
     const { botao } = criar();
     botao.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(botao.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('o botão de tema alterna claro/escuro, salva a escolha e diz no aria-label o que o clique faz', () => {
+    const html = document.documentElement;
+    localStorage.removeItem(CHAVE_TEMA);
+    const { f } = criar();
+    const tema = (f.nativeElement as HTMLElement).querySelector('[data-teste="alternar-tema"]') as HTMLButtonElement;
+    expect(tema.closest('nav')).not.toBeNull();
+    expect(tema.getAttribute('aria-label')).toBe('Ativar tema escuro');
+
+    tema.click();
+    f.detectChanges();
+    expect(html.dataset['tema']).toBe('escuro');
+    expect(localStorage.getItem(CHAVE_TEMA)).toBe('escuro');
+    expect(tema.getAttribute('aria-label')).toBe('Ativar tema claro');
+
+    tema.click();
+    f.detectChanges();
+    expect(html.dataset['tema']).toBe('claro');
+
+    localStorage.removeItem(CHAVE_TEMA);
+    delete html.dataset['tema'];
   });
 });

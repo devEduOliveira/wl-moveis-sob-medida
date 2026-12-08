@@ -39,14 +39,14 @@
 .botao--primario {
   background: var(--cor-destaque);
   border-color: var(--cor-destaque);
-  color: var(--cor-texto);
+  color: var(--cor-sobre-destaque);
 }
 
 // Hover: inverte para marca/fundo (contraste ~12:1, AA). Escurecer o destaque com texto escuro ficaria abaixo de 4,5:1.
 .botao--primario:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--cor-marca);
   border-color: var(--cor-marca);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
 }
 
 .botao--secundario {

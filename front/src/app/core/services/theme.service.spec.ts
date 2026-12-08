@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { CHAVE_TEMA, ThemeService } from './theme.service';
+import { razaoContraste } from '../utils/contraste';
+import { CHAVE_TEMA, TEMAS, ThemeService } from './theme.service';
 
 describe('ThemeService', () => {
   const html = document.documentElement;
@@ -54,5 +55,13 @@ describe('ThemeService', () => {
     s.iniciar();
     s.definir('escuro');
     expect(html.dataset['tema']).toBe('escuro');
+  });
+
+  it('nos dois temas, o texto sobre superfície escura e sobre o dourado passa de 4,5:1', () => {
+    TEMAS.forEach((tema) => {
+      servico().definir(tema);
+      expect(razaoContraste(cor('--cor-sobre-escuro'), cor('--cor-marca'))).toBeGreaterThanOrEqual(4.5);
+      expect(razaoContraste(cor('--cor-sobre-destaque'), cor('--cor-destaque'))).toBeGreaterThanOrEqual(4.5);
+    });
   });
 });

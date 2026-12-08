@@ -78,6 +78,12 @@ textarea {
   font-size: var(--fs-corpo);
 }
 
+// O cinza padrão do navegador não chega a 4,5:1 em nenhum dos temas.
+::placeholder {
+  color: var(--cor-texto-sec);
+  opacity: 1;
+}
+
 :focus-visible {
   outline: var(--foco-largura) solid var(--cor-foco);
   outline-offset: var(--foco-offset);

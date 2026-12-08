@@ -12,7 +12,9 @@ export type NomeIcone =
   | 'fechar'
   | 'upload'
   | 'check'
-  | 'lixeira';
+  | 'lixeira'
+  | 'sol'
+  | 'lua';
 
 /**
  * Ícone SVG de traço (24x24), decorativo (`aria-hidden`): quem usa deve ter um texto ao lado ou `aria-label` no botão/link.

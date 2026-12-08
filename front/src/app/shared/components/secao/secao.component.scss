@@ -48,7 +48,7 @@
 
 :host(.secao--destaque) {
   background: var(--cor-marca);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   --cor-foco: var(--cor-foco-inverso);
   --cor-rotulo: var(--cor-dourado-claro);
   --cor-secundaria: var(--cor-fundo-sec);
@@ -56,13 +56,13 @@
 
 // Botão secundário sobre o fundo escuro: contorno e texto claros (o padrão, escuro, sumiria).
 :host(.secao--destaque) ::ng-deep .botao--secundario {
-  border-color: var(--cor-fundo);
-  color: var(--cor-fundo);
+  border-color: var(--cor-sobre-escuro);
+  color: var(--cor-sobre-escuro);
 }
 
 :host(.secao--destaque) ::ng-deep .botao--secundario:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--cor-fundo);
-  color: var(--cor-texto);
+  background: var(--cor-sobre-escuro);
+  color: var(--cor-marca);
 }
 
 :host(.secao--com-imagem) .secao {
@@ -88,6 +88,11 @@
   .secao__veu {
     background: var(--cor-marca);
     opacity: 0.82;
+  }
+
+  // Aqui o véu deixa a foto aparecer atrás do rótulo e o dourado não chega a 4,5:1.
+  :host(.secao--destaque.secao--com-imagem) {
+    --cor-rotulo: var(--cor-sobre-escuro);
   }
 }
 

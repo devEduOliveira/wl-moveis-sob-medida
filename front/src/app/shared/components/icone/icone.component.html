@@ -47,6 +47,11 @@
     <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path>
   </ng-container>
   <ng-container *ngSwitchCase="'check'"><path d="m5 12.5 4.5 4.5L19 7.5"></path></ng-container>
+  <ng-container *ngSwitchCase="'sol'">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </ng-container>
+  <ng-container *ngSwitchCase="'lua'"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"></path></ng-container>
   <ng-container *ngSwitchCase="'lixeira'">
     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M9 7V4h6v3"></path>
   </ng-container>

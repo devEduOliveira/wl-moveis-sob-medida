@@ -95,7 +95,7 @@
   width: 100%;
   overflow: hidden;
   background: var(--cor-fundo-alt);
-  color: var(--cor-fundo);
+  color: var(--cor-sobre-escuro);
   text-decoration: none;
 }
 
@@ -121,7 +121,8 @@
   justify-content: flex-end;
   gap: var(--esp-2);
   padding: var(--esp-5);
-  background: linear-gradient(to top, var(--cor-overlay-forte) 0%, var(--cor-overlay) 60%, transparent 100%);
+  // A faixa da base, onde ficam o ambiente e o nome, é a mais escura (4,5:1 sobre foto clara).
+  background: linear-gradient(to top, var(--cor-overlay-forte) calc(var(--esp-8) + var(--esp-5)), var(--cor-overlay) 60%, transparent 100%);
   opacity: 0;
   transition: opacity var(--transicao);
 }
@@ -152,13 +153,13 @@
 
 .tile:focus-visible {
   outline-offset: calc(var(--foco-offset) * -2);
-  outline-color: var(--cor-fundo);
+  outline-color: var(--cor-sobre-escuro);
 }
 
 // Sem mouse (celular): o nome e o ambiente ficam sempre à vista, num degradê só na base da foto.
 @media (hover: none) {
   .tile__overlay {
-    background: linear-gradient(to top, var(--cor-overlay-forte) 0%, transparent 55%);
+    background: linear-gradient(to top, var(--cor-overlay-forte) calc(var(--esp-8) + var(--esp-5)), transparent calc(var(--esp-8) * 2));
     opacity: 1;
   }
 }
