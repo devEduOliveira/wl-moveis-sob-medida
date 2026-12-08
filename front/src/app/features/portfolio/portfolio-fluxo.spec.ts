@@ -18,6 +18,13 @@ describe('Portfólio e página do projeto', () => {
   let router: Router;
   let zone: NgZone;
 
+  // Os pedaços sob demanda são carregados antes: o primeiro carregamento dentro de um fakeAsync deixaria o timer do webpack
+  // na fila, e o teste falharia ou passaria conforme a ordem sorteada.
+  beforeAll(async () => {
+    await import('./portfolio.module');
+    await import('img-comparison-slider');
+  });
+
   beforeEach(() => {
     TestBed.configureTestingModule({
       declarations: [RaizTesteComponent],
