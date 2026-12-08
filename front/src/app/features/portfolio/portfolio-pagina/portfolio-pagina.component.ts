@@ -7,11 +7,11 @@ import { map } from 'rxjs/operators';
 import { srcsetImagem } from '@core/utils/imagem.util';
 import { Ambiente, Projeto } from '../models/projeto.model';
 import { AMBIENTES, LEGENDA_COMPARACAO, PROJETOS } from '../portfolio.conteudo';
-import { ambienteValido, filtrarProjetos, proporcaoMosaico } from '../portfolio.utils';
+import { ambienteValido, filtrarProjetos } from '../portfolio.utils';
 
 /**
- * Portfólio: topo curto, carrossel de antes e depois logo abaixo e, depois, os chips (fixos ao rolar) com o grid de projetos:
- * o primeiro em largura total e os outros em 2 colunas de alturas alternadas.
+ * Portfólio: topo curto, carrossel de antes e depois logo abaixo e, depois, os chips (fixos ao rolar) com a grade compacta
+ * de projetos: 2 colunas no celular e no tablet, 3 no desktop e 4 a partir de 1600px.
  * O filtro vive na URL (?ambiente=): os serviços da home abrem esta página já filtrada. Valor inválido = mostra todos.
  */
 @Component({
@@ -28,7 +28,6 @@ export class PortfolioPaginaComponent {
   readonly ambiente$: Observable<Ambiente | null>;
   readonly projetos$: Observable<Projeto[]>;
   readonly srcset = srcsetImagem;
-  readonly proporcao = proporcaoMosaico;
 
   @ViewChild('projetosRaiz') private projetosRaiz?: ElementRef<HTMLElement>;
 

@@ -1,9 +1,9 @@
-// Mostruário (somente MDF): carrosséis de padrões e de puxadores, ferragens por categoria.
+// Mostruário (somente MDF): carrosséis de padrões e de puxadores.
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
 import { luminanciaHex } from './app/features/mostruario/amostra-mdf/amostra-mdf.component';
-import { FERRAGENS, GRUPOS_MDF, PADROES_MDF, PUXADORES } from './app/features/mostruario/mostruario.conteudo';
+import { GRUPOS_MDF, PADROES_MDF, PUXADORES } from './app/features/mostruario/mostruario.conteudo';
 import { MostruarioModule } from './app/features/mostruario/mostruario.module';
 import { agruparPadroes, MostruarioPaginaComponent } from './app/features/mostruario/mostruario-pagina/mostruario-pagina.component';
 
@@ -31,25 +31,16 @@ describe('Mostruário: conteúdo', () => {
     FABRICANTES.forEach((f) => expect(PADROES_MDF.some((p) => p.fabricante === f)).toBe(true));
   });
 
-  it('tem pelo menos 15 puxadores, cobrindo perfil, cava, gola, ponto, alça, embutido e tic-tac, com material e acabamento', () => {
+  it('tem pelo menos 15 puxadores (alça, botão, embutido e perfil), cada um com foto própria, material e acabamento', () => {
     expect(PUXADORES.length).toBeGreaterThanOrEqual(15);
-    ['perfil', 'cava', 'gola', 'ponto', 'alca', 'embutido', 'tic-tac'].forEach((t) => expect(PUXADORES.some((p) => p.tipo === t)).toBe(true));
+    ['alca', 'botao', 'embutido', 'perfil'].forEach((t) => expect(PUXADORES.some((p) => p.tipo === t)).toBe(true));
     PUXADORES.forEach((p) => {
       expect(p.material.trim()).not.toBe('');
       expect(p.acabamento.trim()).not.toBe('');
+      expect(p.foto.src).toMatch(/^assets\/img\/puxador-[a-z-]+-960\.webp$/);
+      expect(p.foto.alt.trim().length).toBeGreaterThan(10);
     });
-  });
-
-  it('as ferragens trazem as categorias e variações pedidas, cada uma com descrição de uma linha', () => {
-    const nomes = (id: string) => (FERRAGENS.find((c) => c.id === id) as { itens: { nome: string }[] }).itens.map((i) => i.nome);
-    expect(FERRAGENS.map((c) => c.titulo)).toEqual(['Dobradiças', 'Corrediças', 'Outros']);
-    expect(nomes('dobradicas').length).toBe(7);
-    expect(nomes('corredicas').length).toBe(6);
-    expect(nomes('outros').length).toBe(5);
-    ['Dobradiça reta', 'Dobradiça curva', 'Dobradiça supercurva', 'Dobradiça 165°'].forEach((n) => expect(nomes('dobradicas')).toContain(n));
-    expect(nomes('corredicas')).toContain('Tandembox');
-    expect(nomes('outros')).toContain('Pistão a gás');
-    FERRAGENS.forEach((c) => c.itens.forEach((i) => expect(i.descricao.trim().length).toBeGreaterThan(10)));
+    expect(new Set(PUXADORES.map((p) => p.foto.src)).size).toBe(PUXADORES.length);
   });
 
   it('agruparPadroes separa pelo grupo e mantém a ordem', () => {
@@ -81,15 +72,16 @@ describe('Mostruário: página', () => {
 
   const palco = (el: HTMLElement) => (el.querySelector('[data-teste=carrossel-palco]') as HTMLElement).textContent || '';
 
-  it('mostra um h1 e as três abas, começando em MDF / Unicolores com um carrossel só', () => {
+  it('mostra um h1 e as duas abas (sem Ferragens), começando em MDF / Unicolores com um carrossel só', () => {
     const { el } = montar();
     expect(el.querySelectorAll('h1').length).toBe(1);
     const abas = Array.from(el.querySelectorAll('[role=tab]'));
-    expect(abas.map((a) => (a.textContent || '').trim())).toEqual(['MDF', 'Puxadores', 'Ferragens']);
-    expect(abas.map((a) => a.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
+    expect(abas.map((a) => (a.textContent || '').trim())).toEqual(['MDF', 'Puxadores']);
+    expect(abas.map((a) => a.getAttribute('aria-selected'))).toEqual(['true', 'false']);
     expect(Array.from(el.querySelectorAll('.segmento')).map((b) => (b.textContent || '').trim())).toEqual(['Unicolores', 'Madeirados', 'Especiais']);
     expect(el.querySelectorAll('app-carrossel-foco').length).toBe(1);
     expect(el.querySelector('[data-teste=grupo-unicolores]')).not.toBeNull();
+    expect(el.textContent || '').not.toContain('Ferragens');
   });
 
   it('afirma que a marcenaria trabalha só com MDF', () => {
@@ -129,12 +121,14 @@ describe('Mostruário: página', () => {
     expect(el.querySelector('[data-teste=carrossel-palco]')).not.toBeNull();
   });
 
-  it('a aba Ferragens lista as três categorias, sem carrossel', () => {
+  it('MDF e puxadores usam a mesma peça e a mesma ficha no palco', () => {
     const { el, clicar } = montar();
-    clicar('[role=tab]', 'Ferragens');
-    expect(el.querySelectorAll('app-carrossel-foco').length).toBe(0);
-    expect(el.querySelectorAll('[data-teste^="ferragens-"]').length).toBe(3);
-    expect(el.querySelectorAll('.ferragem').length).toBe(FERRAGENS.reduce((total, c) => total + c.itens.length, 0));
+    const classes = () => Array.from((el.querySelector('[data-teste=carrossel-palco]') as HTMLElement).children).map((c) => c.classList[0]);
+    const doMdf = classes();
+    clicar('[role=tab]', 'Puxadores');
+    expect(doMdf).toEqual(['palco__peca', 'ficha']);
+    expect(classes()).toEqual(doMdf);
+    expect(el.querySelector('[data-teste=carrossel-palco] img')?.getAttribute('src')).toContain('assets/img/puxador-');
   });
 
   it('as setas do teclado trocam de aba', () => {
@@ -142,6 +136,6 @@ describe('Mostruário: página', () => {
     const lista = el.querySelector('[role=tablist]') as HTMLElement;
     lista.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
     f.detectChanges();
-    expect((el.querySelector('[role=tab][aria-selected=true]') as HTMLElement).textContent?.trim()).toBe('Ferragens');
+    expect((el.querySelector('[role=tab][aria-selected=true]') as HTMLElement).textContent?.trim()).toBe('Puxadores');
   });
 });

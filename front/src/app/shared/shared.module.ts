@@ -10,10 +10,10 @@ import { BlocoContatoComponent } from './components/bloco-contato/bloco-contato.
 import { BotaoComponent } from './components/botao/botao.component';
 import { CarrosselFocoComponent } from './components/carrossel-foco/carrossel-foco.component';
 import { CampoComponent } from './components/campo/campo.component';
+import { CarrosselAntesDepoisComponent } from './components/carrossel-antes-depois/carrossel-antes-depois.component';
 import { CardDepoimentoComponent } from './components/card-depoimento/card-depoimento.component';
 import { CardMaterialComponent } from './components/card-material/card-material.component';
 import { CardProjetoComponent } from './components/card-projeto/card-projeto.component';
-import { CardServicoComponent } from './components/card-servico/card-servico.component';
 import { ChipFiltroComponent } from './components/chip-filtro/chip-filtro.component';
 import { EstadoVazioComponent } from './components/estado-vazio/estado-vazio.component';
 import { EstrelasComponent } from './components/estrelas/estrelas.component';
@@ -33,8 +33,8 @@ const DECLARACOES = [
   BotaoComponent,
   CampoComponent,
   CarrosselFocoComponent,
+  CarrosselAntesDepoisComponent,
   CardProjetoComponent,
-  CardServicoComponent,
   CardMaterialComponent,
   CardDepoimentoComponent,
   BadgeAmbienteComponent,

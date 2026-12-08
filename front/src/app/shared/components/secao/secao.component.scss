@@ -36,6 +36,33 @@
   min-width: 0;
 }
 
+.secao__conteudo--centro .secao__cabecalho {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+:host(.secao--compacta) .secao {
+  padding-top: var(--esp-5);
+  padding-bottom: var(--esp-5);
+}
+
+:host(.secao--compacta) .secao__cabecalho {
+  margin-bottom: var(--esp-4);
+}
+
+:host(.secao--compacta) .rotulo-secao {
+  margin-bottom: var(--esp-2);
+}
+
+:host(.secao--compacta) .secao__titulo {
+  font-size: var(--fs-subtitulo);
+}
+
+:host(.secao--compacta) .secao__texto {
+  margin-top: var(--esp-2);
+}
+
 :host(.secao--padrao) {
   background: var(--cor-fundo);
   color: var(--cor-texto);
@@ -93,6 +120,24 @@
   // Aqui o véu deixa a foto aparecer atrás do rótulo e o dourado não chega a 4,5:1.
   :host(.secao--destaque.secao--com-imagem) {
     --cor-rotulo: var(--cor-sobre-escuro);
+  }
+}
+
+@media (min-width: $bp-md) {
+  :host(.secao--compacta) .secao {
+    padding-top: var(--esp-6);
+    padding-bottom: var(--esp-6);
+  }
+
+  :host(.secao--compacta) .secao__titulo {
+    font-size: var(--fs-titulo);
+  }
+}
+
+// Faixa baixa: o rótulo sobe para uma parte mais clara da foto; o véu um pouco mais fechado segura os 4,5:1.
+@media (min-width: $bp-lg) {
+  :host(.secao--compacta) .secao__veu {
+    opacity: 0.95;
   }
 }
 

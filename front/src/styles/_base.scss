@@ -112,7 +112,7 @@ app-secao.secao--alternada + app-secao.secao--alternada > .secao {
   padding-top: 0;
 }
 
-// Rótulo de seção: "01 — PORTFÓLIO". A cor muda sozinha sobre fundo escuro via --cor-rotulo.
+// Rótulo de seção (só o texto, sem numeração). A cor muda sozinha sobre fundo escuro via --cor-rotulo.
 .rotulo-secao {
   margin: 0 0 var(--esp-4);
   color: var(--cor-rotulo, var(--cor-dourado-texto));
@@ -122,6 +122,20 @@ app-secao.secao--alternada + app-secao.secao--alternada > .secao {
   letter-spacing: var(--espacejado);
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+// Legenda sobre foto: faixa desfocada e semitransparente. O brightness segura 4,5:1 até sobre foto branca.
+.legenda-vidro {
+  background: var(--cor-overlay);
+  color: var(--cor-sobre-escuro);
+  -webkit-backdrop-filter: blur(var(--esp-3)) brightness(0.6);
+  backdrop-filter: blur(var(--esp-3)) brightness(0.6);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .legenda-vidro {
+    background: var(--cor-overlay-forte);
+  }
 }
 
 // Link editorial: maiúsculas pequenas sobre uma linha dourada.

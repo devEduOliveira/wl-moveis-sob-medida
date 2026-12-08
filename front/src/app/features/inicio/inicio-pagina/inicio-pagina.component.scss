@@ -93,96 +93,105 @@
   color: var(--cor-marca);
 }
 
-// Projetos: três fotos na mesma proporção, em tamanhos diferentes e desencontradas.
-.projetos {
+// Mural: seis fotos de formatos diferentes que se encaixam sem sobra. As áreas fecham o retângulo nos dois tamanhos.
+.mural {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--esp-7);
-  align-items: start;
-  margin: 0 0 var(--esp-6);
+  grid-template-areas:
+    'a b'
+    'a b'
+    'a d'
+    'c d'
+    'c d'
+    'e f'
+    'e f'
+    'e f';
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(8, 22vw);
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-5);
   padding: 0;
   list-style: none;
 }
 
-.projeto {
+.mural__item {
   min-width: 0;
+  min-height: 0;
 }
 
-.projeto__link {
+.mural__item:nth-child(1) {
+  grid-area: a;
+}
+
+.mural__item:nth-child(2) {
+  grid-area: b;
+}
+
+.mural__item:nth-child(3) {
+  grid-area: c;
+}
+
+.mural__item:nth-child(4) {
+  grid-area: d;
+}
+
+.mural__item:nth-child(5) {
+  grid-area: e;
+}
+
+.mural__item:nth-child(6) {
+  grid-area: f;
+}
+
+.mural__link {
+  position: relative;
   display: block;
-  color: inherit;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cor-fundo-alt);
   text-decoration: none;
 }
 
-.projeto__moldura {
-  display: block;
-  overflow: hidden;
-  background: var(--cor-fundo-alt);
+.mural__link:focus-visible {
+  outline-color: var(--cor-sobre-escuro);
+  outline-offset: calc(var(--foco-offset) * -2);
 }
 
-.projeto__foto {
-  display: block;
+.mural__foto {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s ease;
 }
 
-.projeto__link:hover .projeto__foto,
-.projeto__link:focus-visible .projeto__foto {
-  transform: scale(1.03);
+.mural__link:hover .mural__foto,
+.mural__link:focus-visible .mural__foto {
+  transform: scale(1.05);
 }
 
-.projeto__ambiente {
+.mural__legenda {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: block;
-  margin-top: var(--esp-4);
-  color: var(--cor-dourado-texto);
+  padding: var(--esp-2) var(--esp-3);
+}
+
+.mural__titulo {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-small);
+  line-height: 1.25;
+}
+
+.mural__ambiente {
+  display: block;
   font-size: var(--fs-rotulo);
   font-weight: var(--peso-semi);
-  letter-spacing: var(--espacejado);
+  letter-spacing: var(--espacejado-curto);
   text-transform: uppercase;
-}
-
-.projeto__titulo {
-  display: block;
-  margin-top: var(--esp-1);
-  font-family: var(--fonte-titulo);
-  font-size: var(--fs-subtitulo);
-}
-
-.projeto__texto {
-  display: block;
-  color: var(--cor-texto-sec);
-  font-size: var(--fs-small);
-}
-
-// Serviços: índice em linhas finas. No desktop, uma foto grande à esquerda acompanha a linha sob o mouse ou o foco.
-.servicos {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.servicos__item {
-  min-width: 0;
-  border-top: var(--borda-largura) solid var(--cor-borda);
-}
-
-.servicos__item:last-child {
-  border-bottom: var(--borda-largura) solid var(--cor-borda);
-}
-
-.legenda--comparacao {
-  margin: var(--esp-3) 0 var(--esp-4);
-}
-
-// Depoimentos: o primeiro grande, os outros dois menores ao lado.
-.depoimentos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--esp-6);
 }
 
 .contato__cabecalho {
@@ -202,34 +211,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projeto__foto {
+  .mural__foto {
     transition: none;
   }
 
-  .projeto__link:hover .projeto__foto,
-  .projeto__link:focus-visible .projeto__foto {
+  .mural__link:hover .mural__foto,
+  .mural__link:focus-visible .mural__foto {
     transform: none;
   }
 }
 
 @media (min-width: $bp-md) {
-  .projetos {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--esp-5);
-    row-gap: var(--esp-8);
+  .mural {
+    grid-template-areas:
+      'a a b c'
+      'a a b d'
+      'e e f f';
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, clamp(10rem, 22vw, 19rem));
   }
 
-  .projeto:nth-child(1) {
-    grid-column: 1 / span 7;
+  .mural__legenda {
+    padding: var(--esp-3) var(--esp-4);
   }
 
-  .projeto:nth-child(2) {
-    grid-column: 9 / span 4;
-    margin-top: var(--esp-8);
-  }
-
-  .projeto:nth-child(3) {
-    grid-column: 4 / span 8;
+  .mural__titulo {
+    font-size: var(--fs-h4);
   }
 }
 
@@ -238,51 +245,5 @@
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
     gap: var(--esp-7);
     align-items: end;
-  }
-
-  .servicos {
-    padding-left: 50%;
-  }
-
-  .servicos__item ::ng-deep .servico {
-    display: block;
-  }
-
-  .servicos__item ::ng-deep .servico__imagem {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 44%;
-    height: 100%;
-    aspect-ratio: auto;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--transicao);
-  }
-
-  // A primeira foto fica sempre por baixo: sem mouse sobre a lista, é ela que aparece.
-  .servicos__item:first-child ::ng-deep .servico__imagem {
-    opacity: 1;
-  }
-
-  .servicos__item:hover ::ng-deep .servico__imagem,
-  .servicos__item:focus-within ::ng-deep .servico__imagem {
-    z-index: 1;
-    opacity: 1;
-  }
-
-  .depoimentos {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--esp-8);
-  }
-
-  .depoimentos__item:first-child {
-    grid-row: 1 / span 2;
-  }
-
-  .depoimentos__item:first-child ::ng-deep .depoimento__texto {
-    font-size: var(--fs-titulo);
-    line-height: 1.2;
   }
 }

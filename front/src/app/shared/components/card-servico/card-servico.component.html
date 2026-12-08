@@ -1,8 +1,0 @@
-<article class="servico">
-  <img class="servico__imagem" [src]="imagem" [attr.srcset]="srcset || null" [attr.sizes]="srcset ? sizes : null" [alt]="alt" loading="lazy" />
-  <div class="servico__corpo">
-    <h3 class="servico__titulo">{{ titulo }}</h3>
-    <p class="servico__texto">{{ descricao }}</p>
-    <a class="servico__link link-linha" [routerLink]="rota" [queryParams]="queryParams" [attr.aria-label]="'Ver projetos de ' + titulo">Ver projetos</a>
-  </div>
-</article>

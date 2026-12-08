@@ -1,0 +1,38 @@
+<div class="vitrine">
+  <div class="vitrine__palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltarToque($event)">
+    <img
+      *ngFor="let s of servicos; let i = index"
+      class="vitrine__foto"
+      [class.vitrine__foto--ativa]="i === ativo"
+      [src]="s.imagem"
+      [attr.srcset]="srcset(s.imagem) || null"
+      sizes="(min-width: 1024px) 45vw, 100vw"
+      [alt]="s.alt"
+      [attr.aria-hidden]="i === ativo ? null : 'true'"
+      loading="lazy"
+    />
+    <p class="vitrine__resumo legenda-vidro" aria-hidden="true">{{ servicos[ativo]?.descricao }}</p>
+  </div>
+
+  <ul #lista class="vitrine__lista" (mouseleave)="soltar()" (focusout)="aoPerderFoco($event, lista)">
+    <li
+      *ngFor="let s of servicos; let i = index"
+      class="vitrine__item"
+      [class.vitrine__item--ativo]="i === ativo"
+      [class.vitrine__item--parado]="!correndo"
+      (mouseenter)="apontar(i)"
+      (focusin)="apontar(i)"
+    >
+      <h3 class="vitrine__titulo">
+        <button type="button" class="vitrine__botao" [attr.aria-pressed]="i === ativo" (click)="escolher(i)">{{ s.titulo }}</button>
+      </h3>
+      <p class="vitrine__texto">{{ s.descricao }}</p>
+      <a class="servico__link link-linha" [routerLink]="rota" [queryParams]="{ ambiente: s.ambiente }" [attr.aria-label]="'Ver projetos de ' + s.titulo"
+        >Ver projetos</a
+      >
+      <span class="vitrine__trilho" aria-hidden="true">
+        <span *ngIf="i === ativo && correndo" class="vitrine__progresso" [class.vitrine__progresso--pausado]="apontando" (animationend)="avancar()"></span>
+      </span>
+    </li>
+  </ul>
+</div>

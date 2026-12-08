@@ -1,0 +1,97 @@
+:host {
+  display: block;
+}
+
+// Todos na mesma célula: a altura é a do maior e nada pula na troca.
+.depoimentos__pilha {
+  display: grid;
+}
+
+.depoimento {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--container-texto);
+  margin: 0 auto;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+
+.depoimento--ativo {
+  visibility: visible;
+  opacity: 1;
+}
+
+.depoimento__aspas {
+  width: var(--esp-7);
+  height: var(--esp-6);
+  margin-bottom: var(--esp-5);
+  fill: none;
+  stroke: var(--cor-destaque);
+  stroke-width: 1;
+}
+
+.depoimento__texto {
+  margin: 0 0 var(--esp-5);
+  font-family: var(--fonte-titulo);
+  font-size: var(--fs-subtitulo);
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.depoimento__nota {
+  margin-bottom: var(--esp-3);
+  --estrela-tamanho: var(--esp-4);
+}
+
+.depoimento__autor {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-small);
+}
+
+.depoimento__detalhe {
+  color: var(--cor-texto-sec);
+}
+
+.pontos {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--esp-5);
+}
+
+.ponto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--alvo-m);
+  height: var(--alvo-m);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ponto::before {
+  content: '';
+  width: var(--esp-2);
+  height: var(--esp-2);
+  border: var(--borda-largura) solid var(--cor-texto-sec);
+  border-radius: 50%;
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.ponto--ativo::before {
+  border-color: var(--cor-dourado-texto);
+  background: var(--cor-dourado-texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depoimento {
+    transition: none;
+  }
+}

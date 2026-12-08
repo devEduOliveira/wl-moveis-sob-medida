@@ -1,5 +1,5 @@
 import { PROJETOS } from './portfolio.conteudo';
-import { ambienteValido, buscarProjeto, filtrarProjetos, proporcaoMosaico, PROPORCOES_MOSAICO } from './portfolio.utils';
+import { ambienteValido, buscarProjeto, filtrarProjetos } from './portfolio.utils';
 
 describe('portfolio.utils', () => {
   it('ambienteValido aceita só os cinco ambientes', () => {
@@ -19,23 +19,5 @@ describe('portfolio.utils', () => {
     expect((buscarProjeto('quarto-casal') as { titulo: string }).titulo).toBe('Quarto de casal');
     expect(buscarProjeto('nada')).toBeNull();
     expect(buscarProjeto(null)).toBeNull();
-  });
-});
-
-describe('proporcaoMosaico', () => {
-  it('repete as proporções em ciclo, sem índice negativo quebrar', () => {
-    expect(proporcaoMosaico(0)).toBe(PROPORCOES_MOSAICO[0]);
-    expect(proporcaoMosaico(PROPORCOES_MOSAICO.length)).toBe(PROPORCOES_MOSAICO[0]);
-    expect(proporcaoMosaico(1)).toBe(PROPORCOES_MOSAICO[1]);
-    expect(proporcaoMosaico(-1)).toBe(PROPORCOES_MOSAICO[PROPORCOES_MOSAICO.length - 1]);
-  });
-
-  it('tem fotos altas e baixas (variedade de proporção)', () => {
-    const razoes = PROPORCOES_MOSAICO.map((p) => {
-      const [l, a] = p.split('/').map((n) => parseFloat(n));
-      return l / a;
-    });
-    expect(razoes.some((r) => r < 1)).toBe(true);
-    expect(razoes.some((r) => r > 1)).toBe(true);
   });
 });

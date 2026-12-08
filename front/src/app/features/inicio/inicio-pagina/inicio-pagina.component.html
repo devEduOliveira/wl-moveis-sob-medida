@@ -16,71 +16,38 @@
   </div>
 </section>
 
-<app-secao rotulo="01 — Portfólio" titulo="Projetos recentes">
-  <ul class="projetos" aria-label="Projetos do portfólio">
-    <li *ngFor="let p of portfolio" class="projeto" appRevelar>
-      <a class="projeto__link" [routerLink]="p.rota" [attr.aria-label]="'Ver projeto ' + p.titulo">
-        <span class="projeto__moldura">
-          <img
-            class="projeto__foto"
-            [src]="p.imagem"
-            [attr.srcset]="srcset(p.imagem) || null"
-            sizes="(min-width: 768px) 60vw, 100vw"
-            [alt]="p.alt"
-            loading="lazy"
-          />
+<app-secao rotulo="Portfólio" titulo="Projetos recentes">
+  <ul class="mural" aria-label="Projetos do portfólio">
+    <li *ngFor="let p of portfolio" class="mural__item" appRevelar>
+      <a class="mural__link" [routerLink]="p.rota" [attr.aria-label]="'Ver projeto ' + p.titulo + ', ' + p.ambiente">
+        <img class="mural__foto" [src]="p.imagem" [attr.srcset]="srcset(p.imagem) || null" sizes="(min-width: 768px) 50vw, 60vw" [alt]="p.alt" loading="lazy" />
+        <span class="mural__legenda legenda-vidro">
+          <span class="mural__titulo">{{ p.titulo }}</span>
+          <span class="mural__ambiente">{{ p.ambiente }}</span>
         </span>
-        <span class="projeto__ambiente">{{ p.ambiente }}</span>
-        <span class="projeto__titulo">{{ p.titulo }}</span>
-        <span class="projeto__texto">{{ p.descricao }}</span>
       </a>
     </li>
   </ul>
   <a class="link-linha" [routerLink]="rotaPortfolio">Ver todos os projetos</a>
 </app-secao>
 
-<app-secao variante="alternada" rotulo="02 — Ambientes" titulo="Serviços sob medida">
-  <ul class="servicos">
-    <li *ngFor="let s of servicos" class="servicos__item">
-      <app-card-servico
-        [imagem]="s.imagem"
-        [alt]="s.alt"
-        [titulo]="s.titulo"
-        [descricao]="s.descricao"
-        [rota]="rotaPortfolio"
-        [queryParams]="{ ambiente: s.ambiente }"
-      ></app-card-servico>
-    </li>
-  </ul>
+<app-secao variante="alternada" rotulo="Ambientes" titulo="Serviços sob medida">
+  <app-vitrine-servicos [servicos]="servicos"></app-vitrine-servicos>
 </app-secao>
 
-<app-secao layout="lado" rotulo="03 — Transformação" titulo="Antes e depois" texto="Arraste a alça para comparar o mesmo tipo de ambiente.">
-  <app-antes-depois
-    [imagemAntes]="antesDepois.antes.src"
-    [altAntes]="antesDepois.antes.alt"
-    [imagemDepois]="antesDepois.depois.src"
-    [altDepois]="antesDepois.depois.alt"
-  ></app-antes-depois>
-  <p class="legenda legenda--comparacao">{{ antesDepois.legenda }}</p>
-  <a class="link-linha" [routerLink]="rotaPortfolio">Mais comparações no portfólio</a>
+<app-secao titulo="Antes e depois">
+  <app-carrossel-antes-depois [projetos]="comparacoes" [aviso]="legendaComparacao"></app-carrossel-antes-depois>
+  <a class="link-linha" [routerLink]="rotaPortfolio">Mais projetos no portfólio</a>
 </app-secao>
 
-<app-secao variante="alternada" rotulo="04 — Clientes" titulo="O que dizem os clientes">
-  <div class="depoimentos" appRevelar>
-    <app-card-depoimento
-      *ngFor="let d of depoimentos"
-      class="depoimentos__item"
-      [texto]="d.texto"
-      [autor]="d.autor"
-      [detalhe]="d.detalhe"
-      [nota]="d.nota"
-    ></app-card-depoimento>
-  </div>
+<app-secao variante="alternada" layout="centro" rotulo="Clientes" titulo="O que dizem os clientes">
+  <app-carrossel-depoimentos [depoimentos]="depoimentos"></app-carrossel-depoimentos>
 </app-secao>
 
 <app-secao
   variante="destaque"
-  rotulo="05 — Orçamento"
+  [compacta]="true"
+  rotulo="Orçamento"
   titulo="Peça seu orçamento"
   texto="Conte o que você precisa e receba uma proposta sob medida."
   [imagem]="oficina.src"
@@ -97,7 +64,7 @@
     [horario]="config.site.horario"
   >
     <header class="contato__cabecalho">
-      <p class="rotulo-secao">06 — Contato</p>
+      <p class="rotulo-secao">Contato</p>
       <h2 class="contato__titulo">Fale com a gente</h2>
       <p class="contato__texto">Tire dúvidas, combine uma visita ou venha conhecer a oficina.</p>
     </header>

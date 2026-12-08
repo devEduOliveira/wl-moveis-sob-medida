@@ -108,16 +108,17 @@
   align-items: end;
 }
 
+// Amostra de MDF e foto de puxador ocupam exatamente a mesma caixa (4:5): a ficha se alinha igual nas duas abas.
 .palco__peca {
   width: 100%;
-}
-
-.palco__peca--mdf {
   max-width: calc(var(--card-min) * 0.85);
 }
 
-.palco__peca--puxador {
-  max-width: calc(var(--card-min) * 1.5);
+.foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
 }
 
 .ficha {
@@ -150,58 +151,6 @@
   max-width: 40ch;
   margin: 0;
   color: var(--cor-fundo-sec);
-}
-
-// Ferragens: por categoria, sem caixas, só linhas finas.
-.ferragens-painel {
-  padding-top: var(--esp-7);
-}
-
-.categoria + .categoria {
-  margin-top: var(--esp-secao);
-}
-
-.categoria__titulo {
-  margin: 0 0 var(--esp-5);
-  font-size: var(--fs-subtitulo);
-}
-
-.ferragens {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  column-gap: var(--esp-6);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.ferragem {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  column-gap: var(--esp-4);
-  padding: var(--esp-5) 0;
-  border-top: var(--borda-largura) solid var(--cor-borda);
-}
-
-.ferragem__icone {
-  grid-row: 1 / -1;
-  width: var(--alvo-g);
-  height: var(--alvo-g);
-  color: var(--cor-dourado-texto);
-}
-
-.ferragem__nome {
-  margin: 0 0 var(--esp-1);
-  font-family: var(--fonte-texto);
-  font-size: var(--fs-corpo);
-  font-weight: var(--peso-semi);
-}
-
-.ferragem__texto {
-  margin: 0;
-  color: var(--cor-texto-sec);
-  font-size: var(--fs-small);
 }
 
 .fecho {
@@ -241,17 +190,16 @@
     justify-self: end;
   }
 
+  // Ao lado da peça, o texto assenta na base dela.
+  .ficha {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
   // A peça acompanha a altura da tela, para miniaturas, contador e setas caberem na primeira dobra.
-  .palco__peca--mdf {
+  .palco__peca {
     max-width: calc(clamp(16rem, 100vh - 35.5rem, 25rem) * 0.8);
-  }
-
-  .palco__peca--puxador {
-    max-width: calc(clamp(16rem, 100vh - 35.5rem, 25rem) * 1.4);
-  }
-
-  .ferragens {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -266,19 +214,5 @@
 
   .topo .rotulo-secao {
     grid-column: 1 / -1;
-  }
-
-  .categoria {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-    column-gap: var(--esp-6);
-  }
-
-  .categoria__titulo {
-    padding-top: var(--esp-5);
-  }
-
-  .categoria .ferragens {
-    border-bottom: var(--borda-largura) solid var(--cor-borda);
   }
 }

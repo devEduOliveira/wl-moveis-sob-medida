@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { PROJETOS } from '../portfolio.conteudo';
-import { PortfolioModule } from '../portfolio.module';
+import { PROJETOS } from '../../../features/portfolio/portfolio.conteudo';
+import { SharedModule } from '../../shared.module';
 import { CarrosselAntesDepoisComponent } from './carrossel-antes-depois.component';
 
 describe('CarrosselAntesDepoisComponent', () => {
   const pares = PROJETOS.filter((p) => p.antes && p.depois);
 
   function montar() {
-    TestBed.configureTestingModule({ imports: [PortfolioModule, RouterTestingModule] });
+    TestBed.configureTestingModule({ imports: [SharedModule, RouterTestingModule] });
     const f = TestBed.createComponent(CarrosselAntesDepoisComponent);
     f.componentInstance.projetos = pares;
     f.detectChanges();
@@ -28,6 +28,12 @@ describe('CarrosselAntesDepoisComponent', () => {
     expect(slides[0].textContent).toContain(pares[0].titulo);
     expect(slides[0].textContent).toContain(pares[0].ambiente);
     expect(slides[0].querySelector('a')?.getAttribute('href')).toBe('/portfolio/' + pares[0].slug);
+  });
+
+  it('a legenda fica sobre a foto, na faixa de vidro', () => {
+    const ficha = montar().el.querySelector('li.par .par__ficha') as HTMLElement;
+    expect(ficha.classList).toContain('legenda-vidro');
+    expect(getComputedStyle(ficha).position).toBe('absolute');
   });
 
   it('o divisor só é arrastado pela alça, para o resto da foto ficar livre para o deslize', () => {

@@ -1,0 +1,42 @@
+<div
+  #raiz
+  class="depoimentos"
+  role="group"
+  aria-roledescription="carrossel"
+  aria-label="Depoimentos de clientes"
+  (mouseenter)="pausar()"
+  (mouseleave)="retomar()"
+  (focusin)="pausar()"
+  (focusout)="aoPerderFoco($event, raiz)"
+>
+  <div class="depoimentos__pilha">
+    <figure
+      *ngFor="let d of depoimentos; let i = index"
+      class="depoimento"
+      [class.depoimento--ativo]="i === ativo"
+      [attr.aria-hidden]="i === ativo ? null : 'true'"
+    >
+      <svg class="depoimento__aspas" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+        <path d="M20 4C10 7 4 14 4 22a7 7 0 1 0 7-7M44 4c-10 3-16 10-16 18a7 7 0 1 0 7-7" />
+      </svg>
+      <blockquote class="depoimento__texto">{{ d.texto }}</blockquote>
+      <app-estrelas class="depoimento__nota" [nota]="d.nota"></app-estrelas>
+      <figcaption class="depoimento__autor">
+        <strong>{{ d.autor }}</strong>
+        <span class="depoimento__detalhe">{{ d.detalhe }}</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="pontos">
+    <button
+      *ngFor="let d of depoimentos; let i = index"
+      type="button"
+      class="ponto"
+      [class.ponto--ativo]="i === ativo"
+      [attr.aria-label]="'Ver depoimento ' + (i + 1) + ' de ' + depoimentos.length"
+      [attr.aria-current]="i === ativo ? 'true' : null"
+      (click)="ir(i)"
+    ></button>
+  </div>
+</div>

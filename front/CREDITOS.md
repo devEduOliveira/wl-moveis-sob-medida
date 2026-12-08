@@ -6,6 +6,7 @@ Todas as fotos do site vêm do [Unsplash](https://unsplash.com) e estão sob a [
 
 - Origem: o arquivo original de cada foto, baixado do CDN do Unsplash (`images.unsplash.com/photo-<id>`).
 - Em `src/assets/img/` ficam as versões em **WebP** (qualidade 76), nas larguras de **480, 960 e 1600 px** (o hero também tem **1920 px**) com o nome `<arquivo>-<largura>.webp`. O navegador escolhe a largura pelo `srcset` (veja `core/utils/imagem.util.ts`).
+- Os puxadores foram recortados em 4:5, o mesmo formato das amostras de MDF, e têm só as larguras de 480 e 960 px.
 - `antes` e `depois` foram recortadas em 16:10 (o formato da comparação). Os demais recortes são feitos pelo CSS (`object-fit: cover`).
 - O texto alternativo de cada foto fica em `shared/constants/fotos.constant.ts` .
 
@@ -13,7 +14,7 @@ Todas as fotos do site vêm do [Unsplash](https://unsplash.com) e estão sob a [
 
 - **Antes e depois**: são duas cozinhas diferentes (uma antiga e uma planejada), usadas como exemplo ilustrativo. A legenda do site diz isso. Troque por um par real de um projeto da WL assim que houver.
 - **Fotos de exemplo**: as fotos não são de projetos da WL. Troque pelas fotos reais da marcenaria quando chegarem.
-- **Mostruário**: não usa fotos. As amostras de MDF e os puxadores são ilustrações genéricas desenhadas em CSS/SVG (cor + textura), sem foto de catálogo de fabricante; os nomes dos padrões seguem os catálogos de Duratex, Arauco, Guararapes, Berneck e Eucatex. Troque pelas fotos reais da marcenaria quando houver.
+- **Mostruário**: as amostras de MDF são ilustrações genéricas desenhadas em CSS (cor + textura), sem foto de catálogo de fabricante; os nomes seguem os catálogos de Duratex, Arauco, Guararapes, Berneck e Eucatex. Os puxadores usam fotos de banco de imagens (tabela abaixo): servem para mostrar o estilo, não são produtos de um fornecedor nem peças da WL, e o material e o acabamento descritos no site são os que a foto aparenta. Confirme o que a marcenaria realmente oferece antes de publicar.
 - Fotógrafo e título foram lidos na página de cada foto no Unsplash (em dezembro de 2026). Confira a página antes de publicar.
 
 ## Fotos
@@ -50,3 +51,26 @@ Todas as fotos do site vêm do [Unsplash](https://unsplash.com) e estão sob a [
 | `oficina-3-*.webp`      | Sobre: oficina                                                  | Wooden woodworking tools on a workbench in a sunlit workshop   | HENG YIN                                     | [página](https://unsplash.com/photos/woodworking-tools-on-workshop-workbench-KKY0GrQPqVo)                        |
 | `oficina-4-*.webp`      | Sobre: história                                                 | a workbench filled with lots of tools                          | Yasamine June                                | [página](https://unsplash.com/photos/a-workbench-filled-with-lots-of-tools-2PMdixMFvvU)                          |
 | `oficina-5-*.webp`      | Sobre: equipe (acabamento)                                      | a man working on a chair in a workshop                         | Bailey Alexander                             | [página](https://unsplash.com/photos/a-man-working-on-a-chair-in-a-workshop-DAd_Wn6Mj78)                         |
+
+## Puxadores (mostruário)
+
+Todas do Unsplash, sob a Unsplash License, baixadas em dezembro de 2026. Autor e página vêm dos dados da busca do próprio Unsplash.
+
+| Arquivo (`assets/img/`)                 | Foto no Unsplash                                              | Fotógrafo                               | Página                                                                                             |
+| --------------------------------------- | ------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `puxador-alca-recartilhada-*.webp`      | a close up of a door handle on a white door                   | Rumman Amin (@rumanamin)                | [página](https://unsplash.com/photos/a-close-up-of-a-door-handle-on-a-white-door-H8S-OkUjbqQ)      |
+| `puxador-alca-longa-envelhecida-*.webp` | A close up of a door handle on a white door                   | Alex Tyson (@alextyson195)              | [página](https://unsplash.com/photos/a-close-up-of-a-door-handle-on-a-white-door-Qvja51W58eE)      |
+| `puxador-alca-quadrada-*.webp`          | A close up of a bathroom sink with gold handles               | Lisa Anna (@lisaanna195)                | [página](https://unsplash.com/photos/a-close-up-of-a-bathroom-sink-with-gold-handles-vwpEXq7mh9o)  |
+| `puxador-alca-reta-champanhe-*.webp`    | A book is sitting on top of a cabinet                         | Ruan Richard Rodrigues (@ricdeoliveira) | [página](https://unsplash.com/photos/a-book-is-sitting-on-top-of-a-cabinet-bN0-wFGPvnk)            |
+| `puxador-alca-gaveta-champanhe-*.webp`  | A close up of a drawer with two handles                       | Ruan Richard Rodrigues (@ricdeoliveira) | [página](https://unsplash.com/photos/a-close-up-of-a-drawer-with-two-handles-TOq9cx-Otsg)          |
+| `puxador-alca-couro-*.webp`             | A couple of brown rings on a white wall                       | Lisa Anna (@lisaanna195)                | [página](https://unsplash.com/photos/a-couple-of-brown-rings-on-a-white-wall-u8TQkU44Hho)          |
+| `puxador-botao-cobre-*.webp`            | A close up of a cabinet with a book on top of it              | Ruan Richard Rodrigues (@ricdeoliveira) | [página](https://unsplash.com/photos/a-close-up-of-a-cabinet-with-a-book-on-top-of-it-uEJgTiHNTg8) |
+| `puxador-botao-dourado-*.webp`          | white wooden door with gold door knob                         | Nicola Bushuven (@bushuven)             | [página](https://unsplash.com/photos/white-wooden-door-with-gold-door-knob-nWjZV7nDvGU)            |
+| `puxador-botao-niquel-*.webp`           | A close up of a button on a white surface                     | Gleb Paniotov (@paniotovvv)             | [página](https://unsplash.com/photos/a-close-up-of-a-button-on-a-white-surface-ReuGkaF0TeI)        |
+| `puxador-botao-concha-*.webp`           | a close up of a door handle on a wooden door                  | Daniel Prado (@stratoprado)             | [página](https://unsplash.com/photos/a-close-up-of-a-door-handle-on-a-wooden-door-fw2r661k-CU)     |
+| `puxador-embutido-argola-*.webp`        | closed overhead cupboard                                      | Florencia Potter (@florenciapotter)     | [página](https://unsplash.com/photos/closed-overhead-cupboard-ySbfvvq12jI)                         |
+| `puxador-embutido-madeira-*.webp`       | A carved teak drawer handle on a mid-century wooden sideboard | Barney Goodman (@bgoodpic)              | [página](https://unsplash.com/photos/teak-drawer-handle-on-sideboard-42RKDJR5MFQ)                  |
+| `puxador-embutido-metal-*.webp`         | brown wooden drawer chest                                     | MChe Lee (@mclee)                       | [página](https://unsplash.com/photos/brown-wooden-drawer-chest-ssUn0oG75Oc)                        |
+| `puxador-concha-ferro-*.webp`           | brown wooden drawer with silver door knob                     | Erik Mclean (@introspectivedsgn)        | [página](https://unsplash.com/photos/brown-wooden-drawer-with-silver-door-knob-3bvC7wzbFnI)        |
+| `puxador-perfil-slim-verde-*.webp`      | a group of electrical towers                                  | Mariane Deroy (@mariane_deroy)          | [página](https://unsplash.com/photos/a-group-of-electrical-towers-lzx83OE11no)                     |
+| `puxador-perfil-aba-dourada-*.webp`     | a close up of a white dresser with brass handles              | Eline Marrieth (@elinemarrieth)         | [página](https://unsplash.com/photos/a-close-up-of-a-white-dresser-with-brass-handles-1PISEieR0Bo) |

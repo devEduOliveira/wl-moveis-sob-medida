@@ -52,7 +52,8 @@
 
 .rotulo {
   position: absolute;
-  bottom: var(--esp-4);
+  top: var(--rotulo-topo, auto);
+  bottom: var(--rotulo-base, var(--esp-4));
   padding: var(--esp-1) var(--esp-3);
   background: var(--cor-overlay-forte);
   color: var(--cor-sobre-escuro);

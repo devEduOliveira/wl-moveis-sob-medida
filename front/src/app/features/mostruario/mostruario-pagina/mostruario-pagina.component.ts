@@ -1,19 +1,22 @@
 import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 
-import { AVISO_AMOSTRAS, FERRAGENS, GRUPOS_MDF, PADROES_MDF, PUXADORES } from '../mostruario.conteudo';
+import { srcsetImagem } from '@core/utils/imagem.util';
+import { AVISO_AMOSTRAS, AVISO_PUXADORES, GRUPOS_MDF, PADROES_MDF, PUXADORES } from '../mostruario.conteudo';
 import { GrupoMdf, GrupoPadroes, PadraoMdf } from '../mostruario.models';
 
 export interface GrupoComPadroes extends GrupoPadroes {
   padroes: PadraoMdf[];
 }
 
-export type AbaMostruario = 'mdf' | 'puxadores' | 'ferragens';
+export type AbaMostruario = 'mdf' | 'puxadores';
+
+/** As fotos dos puxadores só existem nestas larguras. */
+const LARGURAS_PUXADOR = [480, 960];
 
 export const ABAS: { id: AbaMostruario; rotulo: string }[] = [
   { id: 'mdf', rotulo: 'MDF' },
   { id: 'puxadores', rotulo: 'Puxadores' },
-  { id: 'ferragens', rotulo: 'Ferragens' },
 ];
 
 /** Padrões de MDF de cada grupo, na ordem do catálogo. */
@@ -22,8 +25,8 @@ export function agruparPadroes(grupos: GrupoPadroes[], padroes: PadraoMdf[]): Gr
 }
 
 /**
- * Mostruário em abas fixas (MDF, Puxadores, Ferragens). MDF tem um seletor segmentado de famílias; MDF e puxadores usam o
- * carrossel com foco numa faixa de ponta a ponta; as ferragens são uma lista por categoria, separada por linhas finas.
+ * Mostruário em abas fixas (MDF e Puxadores). As duas usam o mesmo carrossel com foco, numa faixa de ponta a ponta,
+ * com peça e ficha do mesmo tamanho; o MDF tem ainda um seletor segmentado de famílias.
  */
 @Component({
   selector: 'app-mostruario-pagina',
@@ -33,13 +36,15 @@ export function agruparPadroes(grupos: GrupoPadroes[], padroes: PadraoMdf[]): Gr
 })
 export class MostruarioPaginaComponent {
   readonly aviso = AVISO_AMOSTRAS;
+  readonly avisoPuxadores = AVISO_PUXADORES;
   readonly abas = ABAS;
   readonly grupos = agruparPadroes(GRUPOS_MDF, PADROES_MDF);
   readonly puxadores = PUXADORES;
-  readonly ferragens = FERRAGENS;
 
   aba: AbaMostruario = 'mdf';
   grupo: GrupoMdf = 'unicolores';
+
+  readonly srcsetPuxador = (src: string) => srcsetImagem(src, LARGURAS_PUXADOR);
 
   @ViewChild('conteudo') private conteudo?: ElementRef<HTMLElement>;
 

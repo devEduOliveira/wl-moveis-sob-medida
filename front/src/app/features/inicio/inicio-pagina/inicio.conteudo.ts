@@ -1,17 +1,18 @@
 import { srcsetImagem } from '@core/utils/imagem.util';
 import { foto, LARGURAS_HERO, NomeFoto } from '@shared/constants/fotos.constant';
 import { Ambiente } from '../../portfolio/models/projeto.model';
+import { PROJETOS } from '../../portfolio/portfolio.conteudo';
 
 /** Conteúdo da home (textos de exemplo; as fotos vêm de assets/img, veja CREDITOS.md). Trocar aqui, só neste arquivo. */
 export const ROTA_ORCAMENTO = '/orcamento';
 export const ROTA_PORTFOLIO = '/portfolio';
+export { LEGENDA_COMPARACAO } from '../../portfolio/portfolio.conteudo';
 
 export interface ItemPortfolio {
   imagem: string;
   alt: string;
   ambiente: string;
   titulo: string;
-  descricao: string;
   rota: string;
 }
 
@@ -43,20 +44,14 @@ export const HERO = {
 
 const item = (nome: NomeFoto, resto: Omit<ItemPortfolio, 'imagem' | 'alt'>): ItemPortfolio => ({ imagem: foto(nome).src, alt: foto(nome).alt, ...resto });
 
+/** Mural da home. A ordem importa: cada posição tem um tamanho (veja .mural no SCSS da página). */
 export const PORTFOLIO: ItemPortfolio[] = [
-  item('cozinha-1', {
-    ambiente: 'Cozinha',
-    titulo: 'Cozinha integrada',
-    descricao: 'Armários até o teto e bancada contínua.',
-    rota: '/portfolio/cozinha-integrada',
-  }),
-  item('quarto-2', {
-    ambiente: 'Quarto',
-    titulo: 'Quarto de casal',
-    descricao: 'Painel de cabeceira com iluminação embutida.',
-    rota: '/portfolio/quarto-casal',
-  }),
-  item('closet-2', { ambiente: 'Closet', titulo: 'Closet aberto', descricao: 'Nichos, sapateira e gaveteiros sob medida.', rota: '/portfolio/closet-aberto' }),
+  item('cozinha-1', { ambiente: 'Cozinha', titulo: 'Cozinha integrada', rota: '/portfolio/cozinha-integrada' }),
+  item('quarto-2', { ambiente: 'Quarto', titulo: 'Quarto de casal', rota: '/portfolio/quarto-casal' }),
+  item('closet-2', { ambiente: 'Closet', titulo: 'Closet aberto', rota: '/portfolio/closet-aberto' }),
+  item('banheiro-4', { ambiente: 'Banheiro', titulo: 'Banheiro da suíte', rota: '/portfolio/banheiro-suite' }),
+  item('escritorio-1', { ambiente: 'Escritório', titulo: 'Home office', rota: '/portfolio/escritorio-home-office' }),
+  item('cozinha-2', { ambiente: 'Cozinha', titulo: 'Cozinha gourmet', rota: '/portfolio/cozinha-gourmet' }),
 ];
 
 const servico = (nome: NomeFoto, resto: Omit<ItemServico, 'imagem' | 'alt'>): ItemServico => ({ imagem: foto(nome).src, alt: foto(nome).alt, ...resto });
@@ -69,11 +64,8 @@ export const SERVICOS: ItemServico[] = [
   servico('escritorio-2', { titulo: 'Escritório', descricao: 'Bancadas e estantes funcionais para trabalhar com conforto.', ambiente: 'escritório' }),
 ];
 
-export const ANTES_DEPOIS = {
-  antes: foto('antes'),
-  depois: foto('depois'),
-  legenda: 'Exemplo ilustrativo: uma cozinha antiga e uma cozinha planejada. Arraste a alça para comparar.',
-};
+/** Pares de antes e depois (os mesmos do portfólio). */
+export const COMPARACOES = PROJETOS.filter((p) => !!p.antes && !!p.depois);
 
 export const OFICINA = foto('oficina-2');
 

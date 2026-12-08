@@ -10,8 +10,8 @@
 
 // Estrelas são desenho (o texto "Nota X de 5" vai no aria-label): o dourado entra como preenchimento, nunca como cor de texto.
 .estrela {
-  width: var(--fs-h4);
-  height: var(--fs-h4);
+  width: var(--estrela-tamanho, var(--fs-h4));
+  height: var(--estrela-tamanho, var(--fs-h4));
   fill: none;
   stroke: var(--cor-texto-sec);
   stroke-width: var(--borda-largura);

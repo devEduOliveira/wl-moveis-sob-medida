@@ -97,7 +97,7 @@ describe('Home (Card 2)', () => {
   });
 
   it('os cards de serviço levam ao portfólio já filtrado pelo ambiente (e não existe mais /servicos)', () => {
-    const links = Array.from(raiz.querySelectorAll<HTMLAnchorElement>('app-card-servico a.servico__link')).map((a) => a.getAttribute('href'));
+    const links = Array.from(raiz.querySelectorAll<HTMLAnchorElement>('app-vitrine-servicos a.servico__link')).map((a) => a.getAttribute('href'));
     expect(links).toEqual([
       '/portfolio?ambiente=cozinha',
       '/portfolio?ambiente=quarto',
@@ -106,6 +106,23 @@ describe('Home (Card 2)', () => {
       '/portfolio?ambiente=escrit%C3%B3rio',
     ]);
     expect(raiz.innerHTML).not.toContain('/servicos');
+  });
+
+  it('nenhum rótulo ou título de seção é numerado', () => {
+    const textos = Array.from(raiz.querySelectorAll('.rotulo-secao, h2')).map((e) => (e.textContent || '').trim());
+    expect(textos.filter((t) => /^\d/.test(t))).toEqual([]);
+  });
+
+  it('o mural leva a um projeto diferente em cada foto, com nome e ambiente sobre a imagem', () => {
+    const links = Array.from(raiz.querySelectorAll<HTMLAnchorElement>('a.mural__link'));
+    expect(links.length).toBe(6);
+    expect(new Set(links.map((a) => a.getAttribute('href'))).size).toBe(6);
+    links.forEach((a) => {
+      const legenda = a.querySelector('.mural__legenda') as HTMLElement;
+      expect(legenda.classList).toContain('legenda-vidro');
+      expect(getComputedStyle(legenda).position).toBe('absolute');
+      expect(legenda.textContent?.trim()).not.toBe('');
+    });
   });
 
   it('CA-4: todo título de seção é não vazio', () => {
@@ -142,7 +159,8 @@ describe('Home (Card 2)', () => {
   });
 
   it('CA-8: todo link e botão é focável na ordem do documento, sem tabindex positivo, e mostra contorno ao receber foco', () => {
-    const itens = Array.from(raiz.querySelectorAll<HTMLElement>('a, button'));
+    // Controle desabilitado (seta no fim do carrossel) não recebe foco, como manda o HTML.
+    const itens = Array.from(raiz.querySelectorAll<HTMLElement>('a, button:not(:disabled)'));
     expect(itens.length).toBeGreaterThanOrEqual(3);
     for (const el of itens) {
       expect(el.tabIndex).toBe(0);

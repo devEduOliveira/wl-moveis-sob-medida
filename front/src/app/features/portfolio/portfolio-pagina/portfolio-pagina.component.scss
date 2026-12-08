@@ -26,18 +26,18 @@
 
 .antes-depois {
   margin-top: var(--esp-6);
+  // Mais baixo que na home: a grade de projetos precisa aparecer logo.
+  --prop-par: 4 / 3;
+  --prop-par-md: 2 / 1;
+  --prop-par-lg: 3 / 1;
 }
 
 .antes-depois__titulo {
   margin-bottom: var(--esp-3);
 }
 
-.antes-depois__legenda {
-  margin: var(--esp-2) 0 0;
-}
-
 .projetos {
-  margin-top: var(--esp-secao);
+  margin-top: var(--esp-7);
 }
 
 // Filtros fixos no topo enquanto o grid passa.
@@ -74,13 +74,12 @@
   display: none;
 }
 
-// Grid: o primeiro projeto ocupa a largura toda; os outros vão em 2 colunas com alturas alternadas.
+// Grade compacta, de fotos pequenas e iguais: vários projetos à vista de uma vez.
 .mosaico {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--esp-5);
-  align-items: start;
-  margin: var(--esp-6) 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-2);
+  margin: var(--esp-5) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -93,14 +92,11 @@
   position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background: var(--cor-fundo-alt);
   color: var(--cor-sobre-escuro);
   text-decoration: none;
-}
-
-.mosaico__item--destaque .tile {
-  aspect-ratio: 4 / 5;
 }
 
 .tile__imagem {
@@ -119,10 +115,10 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: var(--esp-2);
-  padding: var(--esp-5);
+  gap: var(--esp-1);
+  padding: var(--esp-3);
   // A faixa da base, onde ficam o ambiente e o nome, é a mais escura (4,5:1 sobre foto clara).
-  background: linear-gradient(to top, var(--cor-overlay-forte) calc(var(--esp-8) + var(--esp-5)), var(--cor-overlay) 60%, transparent 100%);
+  background: linear-gradient(to top, var(--cor-overlay-forte) calc(var(--esp-8) * 0.85), var(--cor-overlay) 70%, transparent 100%);
   opacity: 0;
   transition: opacity var(--transicao);
 }
@@ -131,14 +127,14 @@
   color: var(--cor-dourado-claro);
   font-size: var(--fs-rotulo);
   font-weight: var(--peso-semi);
-  letter-spacing: var(--espacejado);
+  letter-spacing: var(--espacejado-curto);
   text-transform: uppercase;
 }
 
 .tile__titulo {
   font-family: var(--fonte-titulo);
-  font-size: var(--fs-subtitulo);
-  line-height: 1.15;
+  font-size: var(--fs-small);
+  line-height: 1.2;
 }
 
 .tile:hover .tile__overlay,
@@ -159,7 +155,7 @@
 // Sem mouse (celular): o nome e o ambiente ficam sempre à vista, num degradê só na base da foto.
 @media (hover: none) {
   .tile__overlay {
-    background: linear-gradient(to top, var(--cor-overlay-forte) calc(var(--esp-8) + var(--esp-5)), transparent calc(var(--esp-8) * 2));
+    background: linear-gradient(to top, var(--cor-overlay-forte) calc(var(--esp-7) + var(--esp-2)), transparent calc(var(--esp-8) + var(--esp-2)));
     opacity: 1;
   }
 }
@@ -178,21 +174,19 @@
 
 @media (min-width: $bp-md) {
   .mosaico {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--esp-7) var(--esp-6);
+    gap: var(--esp-3);
   }
 
-  .mosaico__item--destaque {
-    grid-column: 1 / -1;
+  .tile {
+    aspect-ratio: 4 / 3;
   }
 
-  .mosaico__item--destaque .tile {
-    aspect-ratio: 21 / 10;
+  .tile__overlay {
+    padding: var(--esp-4);
   }
 
-  // Coluna da direita desce um degrau.
-  .mosaico__item:nth-child(odd):not(.mosaico__item--destaque) {
-    margin-top: var(--esp-7);
+  .tile__titulo {
+    font-size: var(--fs-h4);
   }
 }
 
@@ -206,5 +200,15 @@
 
   .barra__titulo {
     display: block;
+  }
+
+  .mosaico {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1600px) {
+  .mosaico {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -17,19 +17,21 @@ export type SecaoVariante = 'padrao' | 'alternada' | 'destaque';
 export class SecaoComponent {
   @Input() variante: SecaoVariante = 'padrao';
   @Input() titulo = '';
-  /** Rótulo pequeno em maiúsculas acima do título (ex.: "01 — Portfólio"). */
+  /** Rótulo pequeno em maiúsculas acima do título (ex.: "Portfólio"). */
   @Input() rotulo = '';
   /** No máximo um parágrafo curto, sob o título. */
   @Input() texto = '';
   /** `id` da seção, para links de âncora (ex.: "contato"). */
   @Input() ancora = '';
-  /** "lado": cabeçalho à esquerda e conteúdo à direita no desktop. */
-  @Input() layout: 'topo' | 'lado' = 'topo';
+  /** "lado": cabeçalho à esquerda e conteúdo à direita no desktop. "centro": cabeçalho centralizado. */
+  @Input() layout: 'topo' | 'lado' | 'centro' = 'topo';
+  /** Metade da altura: menos respiro em cima e embaixo. */
+  @Input() compacta = false;
   /** Foto de fundo decorativa (caminho `assets/img/<nome>-960.webp`). */
   @Input() imagem = '';
 
   @HostBinding('class') get classe(): string {
-    return 'secao--' + this.variante + (this.imagem ? ' secao--com-imagem' : '');
+    return 'secao--' + this.variante + (this.imagem ? ' secao--com-imagem' : '') + (this.compacta ? ' secao--compacta' : '');
   }
 
   get srcset(): string {

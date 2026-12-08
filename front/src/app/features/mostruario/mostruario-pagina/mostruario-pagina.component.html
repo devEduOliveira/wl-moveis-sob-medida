@@ -2,7 +2,7 @@
   <header class="container topo">
     <p class="rotulo-secao">Mostruário</p>
     <h1 class="titulo">Materiais que usamos</h1>
-    <p class="intro">Trabalhamos somente com MDF. Veja padrões, puxadores e ferragens.</p>
+    <p class="intro">Trabalhamos somente com MDF. Veja padrões e puxadores.</p>
   </header>
 
   <div #conteudo class="conteudo">
@@ -53,7 +53,7 @@
             <span class="sr-only">{{ p.nome }}, {{ p.fabricante }}</span>
           </ng-template>
           <ng-template #palco let-p>
-            <app-amostra-mdf class="palco__peca palco__peca--mdf" [cor]="p.cor" [estilo]="p.estilo"></app-amostra-mdf>
+            <app-amostra-mdf class="palco__peca" [cor]="p.cor" [estilo]="p.estilo"></app-amostra-mdf>
             <div class="ficha">
               <p class="ficha__categoria">{{ g.titulo }}</p>
               <h2 class="ficha__nome">{{ p.nome }}</h2>
@@ -65,40 +65,29 @@
       </ng-container>
     </section>
 
-    <section *ngIf="aba === 'puxadores'" id="painel-puxadores" class="faixa faixa--puxadores" role="tabpanel" aria-labelledby="aba-puxadores">
+    <section *ngIf="aba === 'puxadores'" id="painel-puxadores" class="faixa" role="tabpanel" aria-labelledby="aba-puxadores">
       <app-carrossel-foco data-teste="grupo-puxadores" [itens]="puxadores" rotulo="Modelos de puxadores" [inicial]="4">
         <ng-template let-x>
-          <app-puxador-ilustracao [tipo]="x.tipo" [cor]="x.cor"></app-puxador-ilustracao>
+          <img class="foto" [src]="x.foto.src" [attr.srcset]="srcsetPuxador(x.foto.src)" sizes="96px" alt="" loading="lazy" />
           <span class="sr-only">{{ x.nome }}</span>
         </ng-template>
         <ng-template #palco let-x>
-          <app-puxador-ilustracao class="palco__peca palco__peca--puxador" [tipo]="x.tipo" [cor]="x.cor"></app-puxador-ilustracao>
+          <div class="palco__peca">
+            <img class="foto" [src]="x.foto.src" [attr.srcset]="srcsetPuxador(x.foto.src)" sizes="(min-width: 768px) 320px, 80vw" [alt]="x.foto.alt" />
+          </div>
           <div class="ficha">
             <p class="ficha__categoria">Puxadores</p>
             <h2 class="ficha__nome">{{ x.nome }}</h2>
-            <p class="ficha__fabricante">{{ x.material }}, {{ x.acabamento }}</p>
+            <p class="ficha__fabricante">{{ x.material }}, {{ x.acabamento | lowercase }}</p>
             <p class="ficha__texto">{{ x.descricao }}</p>
           </div>
         </ng-template>
       </app-carrossel-foco>
     </section>
-
-    <section *ngIf="aba === 'ferragens'" id="painel-ferragens" class="container ferragens-painel" role="tabpanel" aria-labelledby="aba-ferragens">
-      <div *ngFor="let c of ferragens" class="categoria" [attr.data-teste]="'ferragens-' + c.id">
-        <h2 class="categoria__titulo">{{ c.titulo }}</h2>
-        <ul class="ferragens">
-          <li *ngFor="let f of c.itens" class="ferragem">
-            <app-ferragem-icone class="ferragem__icone" [icone]="f.icone"></app-ferragem-icone>
-            <h3 class="ferragem__nome">{{ f.nome }}</h3>
-            <p class="ferragem__texto">{{ f.descricao }}</p>
-          </li>
-        </ul>
-      </div>
-    </section>
   </div>
 
   <div class="container fecho">
-    <p *ngIf="aba !== 'ferragens'" class="legenda aviso" role="note">{{ aviso }}</p>
+    <p class="legenda aviso" role="note">{{ aba === 'mdf' ? aviso : avisoPuxadores }}</p>
     <div class="chamada">
       <p class="chamada__texto">Já sabe o que quer? Leve suas escolhas para o orçamento.</p>
       <a app-botao variante="primario" tamanho="g" routerLink="/orcamento">Pedir orçamento</a>

@@ -8,7 +8,7 @@ export const FAQ_ITENS: ItemAccordion[] = [
   },
   {
     titulo: 'Quais materiais vocês usam?',
-    texto: 'Trabalhamos com MDFs, padrões de madeira, puxadores e ferragens. Veja o mostruário e escolha junto com a nossa equipe.',
+    texto: 'Trabalhamos com MDF em vários padrões, além de puxadores e ferragens. Veja padrões e puxadores no mostruário e escolha junto com a nossa equipe.',
   },
   {
     titulo: 'Como funciona a garantia?',

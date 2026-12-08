@@ -24,54 +24,76 @@
 }
 
 .par {
-  display: grid;
+  position: relative;
   flex: 0 0 100%;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: var(--esp-4);
   min-width: 0;
   scroll-snap-align: start;
   // Espaço para o contorno de foco não ser cortado pela rolagem.
   padding: var(--esp-1);
 }
 
+// "Antes" e "Depois" vão para o alto: a base da foto é da legenda.
 .par__fotos {
   min-width: 0;
-  --prop-comparacao: 4 / 5;
+  --prop-comparacao: var(--prop-par, 4 / 5);
+  --rotulo-topo: var(--esp-4);
+  --rotulo-base: auto;
+}
+
+.par__ficha {
+  position: absolute;
+  right: var(--esp-1);
+  bottom: var(--esp-1);
+  left: var(--esp-1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--esp-5);
+  padding: var(--esp-3) var(--esp-4);
+  --cor-foco: var(--cor-foco-inverso);
+}
+
+.par__nome {
+  margin: 0;
+  font-size: var(--fs-h4);
 }
 
 .par__ambiente {
-  margin: 0 0 var(--esp-1);
-  color: var(--cor-dourado-texto);
+  margin: 0;
   font-size: var(--fs-rotulo);
   font-weight: var(--peso-semi);
   letter-spacing: var(--espacejado);
   text-transform: uppercase;
 }
 
-.par__nome {
-  margin: 0;
-  font-size: var(--fs-subtitulo);
-}
-
 .controles {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--esp-2);
-  margin-top: var(--esp-4);
-  padding-top: var(--esp-3);
-  border-top: var(--borda-largura) solid var(--cor-borda);
+  margin-top: var(--esp-3);
+  padding: 0 var(--esp-1);
 }
 
 .contador {
-  margin-right: auto;
+  flex: none;
   font-size: var(--fs-controle);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--espacejado-curto);
 }
 
+// No celular a ressalva desce para uma linha própria, embaixo do contador e das setas.
+.aviso {
+  order: 1;
+  flex-basis: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
 .seta {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: var(--alvo-m);
@@ -85,6 +107,11 @@
   --icone-tamanho: 1.125rem;
 }
 
+.contador + .seta,
+.aviso + .seta {
+  margin-left: auto;
+}
+
 .seta:hover:not(:disabled) {
   border-color: var(--cor-texto);
 }
@@ -96,22 +123,26 @@
 
 @media (min-width: $bp-md) {
   .par__fotos {
-    --prop-comparacao: 16 / 10;
+    --prop-comparacao: var(--prop-par-md, 16 / 9);
+  }
+
+  .par__ficha {
+    padding: var(--esp-4) var(--esp-5);
+  }
+
+  .aviso {
+    order: 0;
+    flex: 1;
+    margin-left: var(--esp-3);
+  }
+
+  .aviso + .seta {
+    margin-left: 0;
   }
 }
 
-// Desktop: foto grande à esquerda e a ficha do projeto à direita, alinhada pela base.
 @media (min-width: $bp-lg) {
-  .par {
-    grid-template-columns: minmax(0, 9fr) minmax(0, 3fr);
-    align-content: stretch;
-    align-items: end;
-    gap: var(--esp-6);
-  }
-
-  // A altura nunca passa do que sobra na tela: o comparador aparece sem rolar a página.
   .par__fotos {
-    --prop-comparacao: 16 / 9;
-    --largura-comparacao: calc((100vh - var(--altura-header) - var(--esp-8) * 2.5) * 1.78);
+    --prop-comparacao: var(--prop-par-lg, 21 / 9);
   }
 }

@@ -90,6 +90,7 @@ a.rodape__item:hover span {
   padding: var(--esp-5) 0 var(--esp-8);
   border-top: var(--borda-largura) solid var(--cor-linha-clara);
   color: var(--cor-fundo-sec);
+  text-align: center;
 }
 
 :host ::ng-deep a {

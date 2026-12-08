@@ -21,46 +21,14 @@ export interface GrupoPadroes {
   descricao: string;
 }
 
-export type TipoPuxador = 'perfil' | 'gola' | 'cava' | 'ponto' | 'alca' | 'embutido' | 'tic-tac';
+export type TipoPuxador = 'alca' | 'botao' | 'embutido' | 'perfil';
 
 export interface Puxador {
   nome: string;
   tipo: TipoPuxador;
   material: string;
   acabamento: string;
-  /** Cor do acabamento (hex), para desenhar o puxador. */
-  cor: string;
   descricao: string;
-}
-
-export type IconeFerragem =
-  | 'dobradica-reta'
-  | 'dobradica-curva'
-  | 'dobradica-supercurva'
-  | 'dobradica-slow'
-  | 'dobradica-165'
-  | 'dobradica-perfil'
-  | 'dobradica-vidro'
-  | 'corredica-telescopica'
-  | 'corredica-amortecedor'
-  | 'corredica-oculta'
-  | 'corredica-push'
-  | 'corredica-reforcada'
-  | 'corredica-tandembox'
-  | 'pistao'
-  | 'articulador'
-  | 'porta-correr'
-  | 'cabideiro'
-  | 'aramado';
-
-export interface Ferragem {
-  nome: string;
-  descricao: string;
-  icone: IconeFerragem;
-}
-
-export interface CategoriaFerragem {
-  id: string;
-  titulo: string;
-  itens: Ferragem[];
+  /** Foto de referência em 4:5 (assets/img/puxador-<nome>-960.webp; há também a de 480). */
+  foto: { src: string; alt: string };
 }

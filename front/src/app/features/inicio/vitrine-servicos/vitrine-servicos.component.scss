@@ -1,0 +1,167 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+// Celular: foto (deslizável) com a descrição sobre ela e, embaixo, a lista curta. A altura não muda na troca.
+.vitrine__palco {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--cor-fundo);
+  touch-action: pan-y;
+}
+
+.vitrine__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.vitrine__foto--ativa {
+  opacity: 1;
+}
+
+.vitrine__resumo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  padding: var(--esp-3) var(--esp-4);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+.vitrine__lista {
+  margin: var(--esp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vitrine__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--esp-4);
+  border-top: var(--borda-largura) solid var(--cor-borda);
+}
+
+.vitrine__item:last-child {
+  border-bottom: var(--borda-largura) solid var(--cor-borda);
+}
+
+.vitrine__titulo {
+  margin: 0;
+  font-size: var(--fs-h4);
+}
+
+.vitrine__botao {
+  width: 100%;
+  min-height: var(--alvo-g);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--transicao);
+}
+
+.vitrine__item--ativo .vitrine__botao {
+  color: var(--cor-dourado-texto);
+}
+
+.vitrine__texto {
+  display: none;
+}
+
+// Linha de progresso em cima do item ativo.
+.vitrine__trilho {
+  position: absolute;
+  top: calc(var(--borda-largura) * -1);
+  right: 0;
+  left: 0;
+  height: calc(var(--borda-largura) * 2);
+}
+
+.vitrine__item--ativo.vitrine__item--parado .vitrine__trilho {
+  background: var(--cor-destaque);
+}
+
+.vitrine__progresso {
+  display: block;
+  height: 100%;
+  background: var(--cor-destaque);
+  transform-origin: left;
+  animation: vitrine-progresso 5s linear forwards;
+}
+
+.vitrine__progresso--pausado {
+  animation-play-state: paused;
+}
+
+@keyframes vitrine-progresso {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine__foto {
+    transition: none;
+  }
+}
+
+// Desktop: foto grande à esquerda e a lista completa à direita.
+@media (min-width: $bp-lg) {
+  .vitrine {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 50fr);
+    column-gap: 6%;
+  }
+
+  .vitrine__palco {
+    aspect-ratio: auto;
+  }
+
+  .vitrine__resumo {
+    display: none;
+  }
+
+  .vitrine__lista {
+    margin: 0;
+  }
+
+  .vitrine__item {
+    display: block;
+    padding: var(--esp-4) 0 var(--esp-3);
+  }
+
+  .vitrine__titulo {
+    font-size: var(--fs-subtitulo);
+  }
+
+  .vitrine__botao {
+    min-height: var(--alvo-m);
+  }
+
+  .vitrine__texto {
+    display: block;
+    max-width: 42ch;
+    margin: 0;
+    color: var(--cor-texto-sec);
+    font-size: var(--fs-small);
+  }
+}

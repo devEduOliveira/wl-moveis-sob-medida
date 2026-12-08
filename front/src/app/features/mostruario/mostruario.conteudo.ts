@@ -1,9 +1,11 @@
-import { CategoriaFerragem, GrupoPadroes, PadraoMdf, Puxador } from './mostruario.models';
+import { caminhoImagem } from '@core/utils/imagem.util';
+import { GrupoPadroes, PadraoMdf, Puxador, TipoPuxador } from './mostruario.models';
 
 /**
  * Conteúdo do mostruário. A marcenaria trabalha SÓ com MDF.
  * Os nomes dos padrões são os dos catálogos de Duratex, Arauco, Guararapes, Berneck e Eucatex (pesquisados em dezembro de 2026);
- * as cores e texturas são aproximações genéricas desenhadas em CSS, não fotos de catálogo. Troque por fotos reais da marcenaria quando houver.
+ * as cores e texturas são aproximações genéricas desenhadas em CSS, não fotos de catálogo. Os puxadores usam fotos de banco de imagens
+ * (CREDITOS.md). Troque por fotos reais da marcenaria quando houver.
  * Cor e brilho variam por lote e por tela: o cliente confere a amostra física na oficina.
  */
 export const AVISO_AMOSTRAS =
@@ -83,193 +85,161 @@ export const PADROES_MDF: PadraoMdf[] = [
   p('texturas', 'Berneck', 'Mostrato Micro', '#B1AEA7', 'concreto', 'Textura micro fina, que disfarça marcas de uso.'),
 ];
 
-export const PUXADORES: Puxador[] = [
-  {
-    nome: 'Perfil J Slim',
-    tipo: 'perfil',
-    material: 'Alumínio',
-    acabamento: 'Anodizado fosco',
-    cor: '#B9BBBD',
-    descricao: 'Perfil contínuo no topo da porta, sem furar a frente.',
-  },
-  {
-    nome: 'Perfil J Preto',
-    tipo: 'perfil',
-    material: 'Alumínio',
-    acabamento: 'Preto fosco',
-    cor: '#232324',
-    descricao: 'Mesma pegada do perfil J, em preto para contraste.',
-  },
-  {
-    nome: 'Perfil L Champagne',
-    tipo: 'perfil',
-    material: 'Alumínio',
-    acabamento: 'Champagne anodizado',
-    cor: '#C8B28C',
-    descricao: 'Perfil em L para a quina de portas e gavetas.',
-  },
-  {
-    nome: 'Perfil U Bronze',
-    tipo: 'perfil',
-    material: 'Alumínio',
-    acabamento: 'Bronze escovado',
-    cor: '#7C6248',
-    descricao: 'Perfil em U, para encaixe entre duas portas.',
-  },
-  {
-    nome: 'Gola Horizontal',
-    tipo: 'gola',
-    material: 'Alumínio',
-    acabamento: 'Anodizado natural',
-    cor: '#C4C6C8',
-    descricao: 'Cava em gola ao longo da porta: visual limpo, sem peça saliente.',
-  },
-  {
-    nome: 'Gola Vertical Preta',
-    tipo: 'gola',
-    material: 'Alumínio',
-    acabamento: 'Preto fosco',
-    cor: '#262627',
-    descricao: 'Gola na vertical, para armários altos e despensas.',
-  },
-  {
-    nome: 'Gola Dourada',
-    tipo: 'gola',
-    material: 'Alumínio',
-    acabamento: 'Dourado escovado',
-    cor: '#B89A5A',
-    descricao: 'Gola com acabamento dourado, para um toque de brilho.',
-  },
-  {
-    nome: 'Cava Usinada',
-    tipo: 'cava',
-    material: 'MDF',
-    acabamento: 'Mesmo padrão da porta',
-    cor: '#6F6A63',
-    descricao: 'Cava fresada direto na porta de MDF: o puxador some.',
-  },
-  {
-    nome: 'Cava Oval',
-    tipo: 'cava',
-    material: 'MDF',
-    acabamento: 'Mesmo padrão da porta',
-    cor: '#6F6A63',
-    descricao: 'Cava oval no centro da porta, confortável para a mão.',
-  },
-  {
-    nome: 'Concha Embutida',
-    tipo: 'embutido',
-    material: 'Zamac',
-    acabamento: 'Níquel escovado',
-    cor: '#B7B9BB',
-    descricao: 'Concha redonda embutida, ideal para portas de correr.',
-  },
-  {
-    nome: 'Concha Retangular',
-    tipo: 'embutido',
-    material: 'Alumínio',
-    acabamento: 'Preto fosco',
-    cor: '#262627',
-    descricao: 'Puxador embutido retangular, rente à porta.',
-  },
-  {
-    nome: 'Ponto Redondo',
-    tipo: 'ponto',
-    material: 'Zamac',
-    acabamento: 'Dourado fosco',
-    cor: '#B89A5A',
-    descricao: 'Botão redondo, discreto, para gavetas e portas pequenas.',
-  },
-  {
-    nome: 'Ponto Latão',
-    tipo: 'ponto',
-    material: 'Latão',
-    acabamento: 'Bronze envelhecido',
-    cor: '#8A6A44',
-    descricao: 'Botão de latão com aspecto envelhecido.',
-  },
-  { nome: 'Ponto Quadrado', tipo: 'ponto', material: 'Alumínio', acabamento: 'Preto fosco', cor: '#262627', descricao: 'Botão quadrado de linhas retas.' },
-  {
-    nome: 'Alça Reta Slim',
-    tipo: 'alca',
-    material: 'Aço inox',
-    acabamento: 'Escovado',
-    cor: '#BFC1C3',
-    descricao: 'Alça fina e reta, a mais usada em cozinhas.',
-  },
-  {
-    nome: 'Alça Tubular',
-    tipo: 'alca',
-    material: 'Alumínio',
-    acabamento: 'Preto fosco',
-    cor: '#262627',
-    descricao: 'Alça redonda, para guarda-roupas e portas altas.',
-  },
-  {
-    nome: 'Alça Barra Dourada',
-    tipo: 'alca',
-    material: 'Latão',
-    acabamento: 'Dourado escovado',
-    cor: '#B89A5A',
-    descricao: 'Alça em barra, com presença e brilho suave.',
-  },
-  {
-    nome: 'Tic-tac Redondo',
-    tipo: 'tic-tac',
-    material: 'ABS com mola metálica',
-    acabamento: 'Cromado',
-    cor: '#D2D4D6',
-    descricao: 'Abre com um toque na porta: sem puxador aparente.',
-  },
-  {
-    nome: 'Tic-tac Slim',
-    tipo: 'tic-tac',
-    material: 'Aço inox',
-    acabamento: 'Escovado',
-    cor: '#BFC1C3',
-    descricao: 'Versão fina do sistema push, para portas sem cava.',
-  },
-];
+export const AVISO_PUXADORES =
+  'Fotos de referência de banco de imagens, para mostrar os estilos. Modelos, medidas e acabamentos disponíveis são confirmados no orçamento.';
 
-export const FERRAGENS: CategoriaFerragem[] = [
-  {
-    id: 'dobradicas',
-    titulo: 'Dobradiças',
-    itens: [
-      { nome: 'Dobradiça reta', icone: 'dobradica-reta', descricao: 'Porta sobreposta que cobre toda a lateral do móvel.' },
-      { nome: 'Dobradiça curva', icone: 'dobradica-curva', descricao: 'Porta que cobre metade da lateral, para dois móveis lado a lado.' },
-      { nome: 'Dobradiça supercurva', icone: 'dobradica-supercurva', descricao: 'Porta embutida, alinhada dentro do vão do móvel.' },
-      { nome: 'Dobradiça com amortecedor (slow)', icone: 'dobradica-slow', descricao: 'Fecha devagar e em silêncio, sem batida.' },
-      { nome: 'Dobradiça 165°', icone: 'dobradica-165', descricao: 'Abertura ampla, para acessar o interior por completo.' },
-      {
-        nome: 'Dobradiça para porta de perfil de alumínio',
-        icone: 'dobradica-perfil',
-        descricao: 'Feita para a moldura estreita de portas com perfil e vidro.',
-      },
-      { nome: 'Dobradiça para porta de vidro', icone: 'dobradica-vidro', descricao: 'Fixa o vidro por presilha, sem furar nem usar moldura.' },
-    ],
-  },
-  {
-    id: 'corredicas',
-    titulo: 'Corrediças',
-    itens: [
-      { nome: 'Telescópica comum', icone: 'corredica-telescopica', descricao: 'Par de trilhos laterais com roldanas, para gavetas do dia a dia.' },
-      { nome: 'Telescópica com amortecedor', icone: 'corredica-amortecedor', descricao: 'Mesma corrediça, com fechamento suave e silencioso.' },
-      { nome: 'Oculta (invisível)', icone: 'corredica-oculta', descricao: 'Fica sob a gaveta e não aparece, com acabamento limpo.' },
-      { nome: 'Push-to-open', icone: 'corredica-push', descricao: 'A gaveta abre com um toque na frente, sem puxador.' },
-      { nome: 'Reforçada (heavy duty)', icone: 'corredica-reforcada', descricao: 'Suporta cargas altas, para gavetas de panelas e ferramentas.' },
-      { nome: 'Tandembox', icone: 'corredica-tandembox', descricao: 'Sistema com laterais metálicas e corrediça embutida, de movimento firme.' },
-    ],
-  },
-  {
-    id: 'outros',
-    titulo: 'Outros',
-    itens: [
-      { nome: 'Pistão a gás', icone: 'pistao', descricao: 'Sustenta portas basculantes abertas e amortece o movimento.' },
-      { nome: 'Articulador basculante', icone: 'articulador', descricao: 'Levanta a porta para cima, sem bater no rosto ou no teto.' },
-      { nome: 'Sistema de porta de correr', icone: 'porta-correr', descricao: 'Trilho e roldanas para portas deslizantes de armário.' },
-      { nome: 'Cabideiro', icone: 'cabideiro', descricao: 'Barra para cabides, fixa ou com altura regulável.' },
-      { nome: 'Aramados', icone: 'aramado', descricao: 'Cestos, sapateiras e porta-temperos em arame.' },
-    ],
-  },
+const puxador = (arquivo: string, tipo: TipoPuxador, nome: string, material: string, acabamento: string, descricao: string, alt: string): Puxador => ({
+  tipo,
+  nome,
+  material,
+  acabamento,
+  descricao,
+  foto: { src: caminhoImagem('puxador-' + arquivo), alt },
+});
+
+export const PUXADORES: Puxador[] = [
+  puxador(
+    'alca-recartilhada',
+    'alca',
+    'Alça recartilhada',
+    'Metal',
+    'Dourado escovado',
+    'Barra com textura em losango, firme na mão.',
+    'Duas alças douradas recartilhadas em portas brancas'
+  ),
+  puxador(
+    'alca-longa-envelhecida',
+    'alca',
+    'Alça longa frisada',
+    'Metal',
+    'Latão envelhecido',
+    'Alça comprida com frisos, para portas altas.',
+    'Duas alças longas de latão envelhecido em portas cinza-claro'
+  ),
+  puxador(
+    'alca-reta-champanhe',
+    'alca',
+    'Alça reta',
+    'Metal',
+    'Champanhe fosco',
+    'Linhas retas e discretas, para portas de armário.',
+    'Duas alças retas champanhe em portas rosa-claro'
+  ),
+  puxador(
+    'alca-gaveta-champanhe',
+    'alca',
+    'Alça de gaveta',
+    'Metal',
+    'Champanhe escovado',
+    'Barra horizontal com as pontas arredondadas.',
+    'Duas alças horizontais champanhe em gavetas verdes'
+  ),
+  puxador(
+    'alca-quadrada',
+    'alca',
+    'Alça quadrada',
+    'Metal',
+    'Dourado fosco',
+    'Perfil quadrado em U, de visual contemporâneo.',
+    'Duas alças quadradas douradas em um gabinete azul-acinzentado'
+  ),
+  puxador(
+    'alca-couro',
+    'alca',
+    'Alça de couro',
+    'Couro e metal',
+    'Caramelo com pino escovado',
+    'Tira de couro dobrada, macia ao toque.',
+    'Duas alças de couro caramelo presas por pinos metálicos'
+  ),
+  puxador(
+    'botao-niquel',
+    'botao',
+    'Botão redondo',
+    'Metal',
+    'Níquel escovado',
+    'O clássico discreto para portas e gavetas.',
+    'Botão redondo de níquel em uma frente cinza'
+  ),
+  puxador(
+    'botao-dourado',
+    'botao',
+    'Botão disco',
+    'Metal',
+    'Dourado polido',
+    'Disco polido, pequeno e brilhante.',
+    'Botão dourado em formato de disco numa gaveta verde-escura'
+  ),
+  puxador(
+    'botao-cobre',
+    'botao',
+    'Botão chato',
+    'Metal',
+    'Cobre acetinado',
+    'Botão largo, que vira um detalhe de cor.',
+    'Dois botões cor de cobre em portas verde-claro'
+  ),
+  puxador(
+    'botao-concha',
+    'botao',
+    'Botão concha',
+    'Metal',
+    'Prata envelhecida',
+    'Botão trabalhado, para móveis de estilo clássico.',
+    'Botão em formato de concha numa porta de madeira antiga'
+  ),
+  puxador(
+    'embutido-metal',
+    'embutido',
+    'Embutido retangular',
+    'Metal',
+    'Níquel fosco',
+    'Encaixado na borda da gaveta, rente à frente.',
+    'Puxadores retangulares embutidos em gavetas escuras'
+  ),
+  puxador(
+    'embutido-madeira',
+    'embutido',
+    'Embutido de madeira',
+    'Madeira',
+    'Tom de teca',
+    'Peça embutida na frente, de linhas retrô.',
+    'Puxador de madeira embutido numa frente de gaveta'
+  ),
+  puxador(
+    'embutido-argola',
+    'embutido',
+    'Argola embutida',
+    'Metal',
+    'Cromado',
+    'Aro embutido na porta, sem peça saliente.',
+    'Duas argolas cromadas embutidas em portas rosa-claro'
+  ),
+  puxador(
+    'concha-ferro',
+    'embutido',
+    'Concha ornamentada',
+    'Metal',
+    'Ferro envelhecido',
+    'Pegada por baixo, com desenho em relevo.',
+    'Puxadores em concha, de ferro trabalhado, em gavetas de madeira'
+  ),
+  puxador(
+    'perfil-slim-verde',
+    'perfil',
+    'Alça de borda slim',
+    'Metal',
+    'Verde-escuro com filete claro',
+    'Chapa fina na borda da porta.',
+    'Duas alças de borda verde-escuras em portas cinza'
+  ),
+  puxador(
+    'perfil-aba-dourada',
+    'perfil',
+    'Aba de gaveta',
+    'Metal',
+    'Dourado escovado',
+    'Aba no topo da gaveta: discreta e fácil de puxar.',
+    'Gavetas brancas com puxadores em aba dourada no topo'
+  ),
 ];

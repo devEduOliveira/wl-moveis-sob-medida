@@ -3,7 +3,7 @@
     <li *ngFor="let p of projetos; let i = index" class="par" role="group" aria-roledescription="slide" [attr.aria-label]="i + 1 + ' de ' + projetos.length">
       <app-antes-depois
         class="par__fotos"
-        sizes="(min-width: 1024px) 1000px, 100vw"
+        sizes="(min-width: 1344px) 1344px, 100vw"
         [somenteAlca]="true"
         [imagemAntes]="p.antes?.src || ''"
         [altAntes]="p.antes?.alt || ''"
@@ -11,15 +11,18 @@
         [altDepois]="p.depois?.alt || ''"
         [rotulo]="'Divisor antes e depois: ' + p.titulo + '. Use as setas esquerda e direita.'"
       ></app-antes-depois>
-      <div class="par__ficha">
-        <p class="par__ambiente">{{ p.ambiente }}</p>
-        <h3 class="par__nome">{{ p.titulo }}</h3>
+      <div class="par__ficha legenda-vidro">
+        <div class="par__texto">
+          <h3 class="par__nome">{{ p.titulo }}</h3>
+          <p class="par__ambiente">{{ p.ambiente }}</p>
+        </div>
         <a class="link-linha" [routerLink]="['/portfolio', p.slug]" [attr.aria-label]="'Ver projeto ' + p.titulo">Ver projeto</a>
       </div>
     </li>
   </ul>
   <div class="controles">
     <span class="contador" data-teste="antes-depois-contador" aria-live="polite">{{ contador }}</span>
+    <p *ngIf="aviso" class="aviso legenda">{{ aviso }}</p>
     <button type="button" class="seta" data-teste="antes-depois-anterior" aria-label="Par anterior" [disabled]="indice <= 0" (click)="ir(indice - 1)">
       <app-icone nome="seta-esquerda"></app-icone>
     </button>
