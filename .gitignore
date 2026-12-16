@@ -24,3 +24,6 @@ Thumbs.db
 desktop.ini
 *~
 *.swp
+
+# Auditoria local (capturas pesadas; só o relatório vai em docs/auditoria)
+auditoria/
