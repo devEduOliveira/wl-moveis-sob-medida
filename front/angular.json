@@ -26,7 +26,7 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "aot": true,
-            "assets": ["src/assets"],
+            "assets": ["src/assets", { "glob": "llms.txt", "input": "src", "output": "/" }],
             "styles": ["src/styles/styles.scss"],
             "scripts": []
           },
