@@ -8,6 +8,6 @@ describe('IrParaContatoGuard', () => {
   it('leva /contato para a seção #contato da home', () => {
     TestBed.configureTestingModule({ imports: [RouterTestingModule] });
     const destino = TestBed.inject(IrParaContatoGuard).canActivate();
-    expect(TestBed.inject(Router).serializeUrl(destino)).toBe('/inicio#contato');
+    expect(TestBed.inject(Router).serializeUrl(destino)).toBe('/#contato');
   });
 });

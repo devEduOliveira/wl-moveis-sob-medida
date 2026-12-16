@@ -1,0 +1,20 @@
+@import '../../../../styles/tokens';
+
+:host {
+  display: block;
+}
+
+.titulo {
+  margin: 0 0 var(--esp-3);
+}
+
+.intro {
+  max-width: var(--container-texto);
+  margin: 0 0 var(--esp-6);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}

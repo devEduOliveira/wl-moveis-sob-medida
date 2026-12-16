@@ -89,10 +89,11 @@ describe('Setup: projeto base', () => {
         .map((l: string) => l.trim())
         .filter((l: string) => l.length > 0 && !l.startsWith('/portfolio/'))
         .sort();
-      // /contato não é mais página: é redirecionamento para a home, mas segue prerenderizada para valer em qualquer hospedagem.
+      // /contato e /inicio não são mais páginas: redirecionam para a home, mas seguem prerenderizadas para valer em qualquer
+      // hospedagem. A home é a rota '' (/) e a 404 é a '**', prerenderizada em /404 (vira o 404.html).
       const esperado = paginasLazy()
-        .map((p) => '/' + p)
-        .concat('/contato')
+        .map((p) => (p === '**' ? '/404' : '/' + p))
+        .concat('/contato', '/inicio')
         .sort();
       expect(esperado.length).toBeGreaterThanOrEqual(2);
       expect(linhas).toEqual(esperado);
@@ -139,16 +140,16 @@ describe('Setup: projeto base', () => {
       const router = TestBed.inject(Router);
       const location = TestBed.inject(Location);
       paginas.forEach((p) => {
-        router.navigateByUrl('/' + p);
+        router.navigateByUrl(p === '**' ? '/endereco-que-nao-existe' : '/' + p);
         tick();
         fixture.detectChanges();
         tick();
-        expect(location.path()).toBe(p === '' ? '' : '/' + p);
+        expect(location.path().replace(/^\/$/, '')).toBe(p === '' ? '' : p === '**' ? '/endereco-que-nao-existe' : '/' + p);
         const saida = fixture.nativeElement.querySelector('router-outlet');
         const roteado = saida.nextElementSibling;
         expect(roteado).not.toBeNull();
         // a home (Card 2) e o portfólio (Card 3) ganharam conteúdo; as demais seguem vazias
-        if (['inicio', 'portfolio', 'sobre', 'depoimentos', 'faq', 'contato'].indexOf(p) < 0) {
+        if (['', 'inicio', 'portfolio', 'sobre', 'depoimentos', 'faq', 'contato', '**'].indexOf(p) < 0) {
           expect((roteado.textContent || '').trim()).toBe('');
         }
       });
@@ -181,7 +182,11 @@ describe('Setup: projeto base', () => {
     });
 
     it('CA-8: nenhum outro arquivo (fora specs) repete os valores da config', () => {
-      const valores = configFolhas().map(([, v]) => v.trim()).filter((v) => v.length >= 5);
+      // Nomes de lugar (bairro, cidade, UF e cidades atendidas) são palavras comuns no conteúdo: ficam fora da regra.
+      const valores = configFolhas()
+        .filter(([k]) => !/(^|\.)(enderecoPostal\.(bairro|cidade|uf)|areaAtendida\.\d+)$/.test(k))
+        .map(([, v]) => v.trim())
+        .filter((v) => v.length >= 5);
       expect(valores.length).toBeGreaterThanOrEqual(5);
       const repetidos: string[] = [];
       srcTexto
@@ -263,7 +268,7 @@ describe('Setup: projeto base', () => {
         moldura.appendChild(fixture.nativeElement);
         const router = TestBed.inject(Router);
         paginas.forEach((p) => {
-          router.navigateByUrl('/' + p);
+          router.navigateByUrl(p === '**' ? '/endereco-que-nao-existe' : '/' + p);
           tick();
           fixture.detectChanges();
           tick();

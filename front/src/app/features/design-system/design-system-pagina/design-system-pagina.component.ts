@@ -43,7 +43,7 @@ export class DesignSystemPaginaComponent implements OnInit, OnDestroy {
   readonly variantes: BotaoVariante[] = ['primario', 'secundario', 'link'];
   readonly tamanhos: BotaoTamanho[] = ['p', 'm', 'g'];
   readonly itensMenu: ItemMenu[] = [
-    { rotulo: 'Início', rota: '/inicio' },
+    { rotulo: 'Início', rota: '/' },
     { rotulo: 'Portfólio', rota: '/portfolio' },
     { rotulo: 'Contato', rota: '/contato' },
   ];

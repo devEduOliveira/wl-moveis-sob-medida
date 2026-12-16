@@ -30,7 +30,7 @@ describe('LayoutComponent', () => {
   it('"Contato" aponta para a seção #contato da home', () => {
     const el: HTMLElement = montar().nativeElement;
     const contato = Array.from(el.querySelectorAll('app-header .cabecalho__link')).find((a) => a.textContent?.trim() === 'Contato');
-    expect(contato?.getAttribute('href')).toBe('/inicio#contato');
+    expect(contato?.getAttribute('href')).toBe('/#contato');
   });
 
   it('o cabeçalho não traz telefone, e-mail nem endereço, e tem o ícone do WhatsApp', () => {
