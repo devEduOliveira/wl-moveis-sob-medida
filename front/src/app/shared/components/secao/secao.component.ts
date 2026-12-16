@@ -17,6 +17,8 @@ export type SecaoVariante = 'padrao' | 'alternada' | 'destaque';
 export class SecaoComponent {
   @Input() variante: SecaoVariante = 'padrao';
   @Input() titulo = '';
+  /** 1 quando o título da seção é o título da página (o único H1 dela). */
+  @Input() nivel: 1 | 2 = 2;
   /** Rótulo pequeno em maiúsculas acima do título (ex.: "Portfólio"). */
   @Input() rotulo = '';
   /** No máximo um parágrafo curto, sob o título. */
