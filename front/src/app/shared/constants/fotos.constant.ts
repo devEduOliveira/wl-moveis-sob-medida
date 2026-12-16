@@ -32,7 +32,7 @@ const DESCRICOES = {
   'sobre/marceneiro-aplainando-madeira': 'Marceneiro aplainando uma peça de madeira na bancada da oficina',
   'depoimentos/cozinha-com-ilha-exemplo': 'Cozinha com armários em tons de madeira, nicho iluminado, revestimento de pedra e ilha com banquetas',
   'depoimentos/escritorio-com-estante-exemplo': 'Escritório com estante de madeira iluminada, mesa de trabalho e cadeira ergonômica',
-  'antes-depois/cozinha-1/antes': 'Imagem ilustrativa da cozinha vazia, sem os armários e a ilha',
+  'antes-depois/cozinha-1/antes': 'Imagem ilustrativa da cozinha com a ilha, antes da instalação dos armários',
   'antes-depois/cozinha-1/depois': 'A cozinha com armários verde-claros e em tom de madeira, ilha com cooktop e cristaleira iluminada',
   'antes-depois/closet/antes': 'Imagem ilustrativa do cômodo vazio, antes do closet',
   'antes-depois/closet/depois': 'O closet em tom de madeira, com cabideiros, gavetas e iluminação em LED',
