@@ -32,10 +32,16 @@ const DESCRICOES = {
   'sobre/marceneiro-aplainando-madeira': 'Marceneiro aplainando uma peça de madeira na bancada da oficina',
   'depoimentos/cozinha-com-ilha-exemplo': 'Cozinha com armários em tons de madeira, nicho iluminado, revestimento de pedra e ilha com banquetas',
   'depoimentos/escritorio-com-estante-exemplo': 'Escritório com estante de madeira iluminada, mesa de trabalho e cadeira ergonômica',
-  'antes-depois/cozinha-exemplo-01/antes': 'Cozinha antiga, com armários de madeira escura, piso xadrez e eletrodomésticos desgastados',
-  'antes-depois/cozinha-exemplo-01/depois': 'Cozinha planejada, com armários de madeira clara, bancada escura e janelas amplas',
-  'antes-depois/cozinha-exemplo-02/antes': 'Cozinha antiga, com armários de madeira escura, piso xadrez e eletrodomésticos desgastados',
-  'antes-depois/cozinha-exemplo-02/depois': 'Cozinha planejada ampla, com armários de madeira clara, ilha central e piso de madeira',
+  'antes-depois/cozinha-1/antes': 'Imagem ilustrativa da cozinha vazia, sem os armários e a ilha',
+  'antes-depois/cozinha-1/depois': 'A cozinha com armários verde-claros e em tom de madeira, ilha com cooktop e cristaleira iluminada',
+  'antes-depois/closet/antes': 'Imagem ilustrativa do cômodo vazio, antes do closet',
+  'antes-depois/closet/depois': 'O closet em tom de madeira, com cabideiros, gavetas e iluminação em LED',
+  'antes-depois/banheiro/antes': 'Imagem ilustrativa do banheiro sem gabinete, espelho e bancada',
+  'antes-depois/banheiro/depois': 'O banheiro com gabinete em tom de madeira, bancada branca e armário espelhado',
+  'antes-depois/escritorio/antes': 'Imagem ilustrativa do canto vazio, antes do home office',
+  'antes-depois/escritorio/depois': 'O home office com bancada em tom de madeira, moldura com LED e coluna de nichos',
+  'antes-depois/cozinha-2/antes': 'Imagem ilustrativa da parede vazia, antes dos armários de cozinha',
+  'antes-depois/cozinha-2/depois': 'Os armários de cozinha em cinza grafite, com nichos para geladeira e fornos e cristaleira iluminada',
 };
 
 export type NomeFoto = keyof typeof DESCRICOES;

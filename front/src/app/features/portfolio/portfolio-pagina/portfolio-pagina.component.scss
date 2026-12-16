@@ -27,9 +27,7 @@
 .antes-depois {
   margin-top: var(--esp-8);
   // Mais baixo que na home: aqui é um complemento da grade.
-  --prop-par: 4 / 3;
-  --prop-par-md: 2 / 1;
-  --prop-par-lg: 3 / 1;
+  --altura-par: 32rem;
 }
 
 .antes-depois__titulo {

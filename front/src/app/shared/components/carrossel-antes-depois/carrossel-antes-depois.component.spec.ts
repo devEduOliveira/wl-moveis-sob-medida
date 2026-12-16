@@ -6,7 +6,7 @@ import { SharedModule } from '../../shared.module';
 import { CarrosselAntesDepoisComponent } from './carrossel-antes-depois.component';
 
 describe('CarrosselAntesDepoisComponent', () => {
-  const pares = COMPARACOES.map((p, i) => ({ ...p, slug: 'projeto-' + i }));
+  const pares = COMPARACOES.map((p, i) => ({ ...p, ambiente: 'ambiente-' + i, slug: 'projeto-' + i }));
 
   function montar() {
     TestBed.configureTestingModule({ imports: [SharedModule, RouterTestingModule] });

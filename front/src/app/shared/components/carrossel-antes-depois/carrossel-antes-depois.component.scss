@@ -35,16 +35,24 @@
 // "Antes" e "Depois" vão para o alto: a base da foto é da legenda.
 .par__fotos {
   min-width: 0;
-  --prop-comparacao: var(--prop-par, 4 / 5);
+  --prop-comparacao: var(--razao);
   --rotulo-topo: var(--esp-4);
   --rotulo-base: auto;
 }
 
+// A largura sai da altura máxima e da proporção do par: foto vertical fica estreita e centralizada, sem corte.
+.par__quadro {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--altura-par, 38rem) * var(--razao));
+  margin: 0 auto;
+}
+
 .par__ficha {
   position: absolute;
-  right: var(--esp-1);
-  bottom: var(--esp-1);
-  left: var(--esp-1);
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -122,10 +130,6 @@
 }
 
 @media (min-width: $bp-md) {
-  .par__fotos {
-    --prop-comparacao: var(--prop-par-md, 16 / 9);
-  }
-
   .par__ficha {
     padding: var(--esp-4) var(--esp-5);
   }
@@ -138,11 +142,5 @@
 
   .aviso + .seta {
     margin-left: 0;
-  }
-}
-
-@media (min-width: $bp-lg) {
-  .par__fotos {
-    --prop-comparacao: var(--prop-par-lg, 21 / 9);
   }
 }

@@ -6,7 +6,7 @@ export const AMBIENTES: Ambiente[] = ['cozinha', 'quarto', 'banheiro', 'closet',
 
 export const LEGENDA_VIDEO = 'vídeo gerado a partir de fotos reais';
 
-export const LEGENDA_COMPARACAO = 'Exemplo ilustrativo: as fotos de antes e depois são de cozinhas diferentes.';
+export const LEGENDA_COMPARACAO = 'Imagens ilustrativas';
 
 const img = (nome: NomeFoto): Imagem => foto(nome);
 const fotos = (...nomes: NomeFoto[]): Imagem[] => nomes.map(img);
@@ -67,20 +67,20 @@ export const PROJETOS: Projeto[] = [
 ];
 
 /**
- * Pares ILUSTRATIVOS de antes e depois (fotos do Unsplash, mostradas com `LEGENDA_COMPARACAO`). Não pertencem a nenhum projeto de PROJETOS,
- * por isso não têm `slug`. Quando houver um par real, preencher `antes` e `depois` no projeto dele.
+ * Pares de antes e depois do carrossel: o "depois" é a foto do projeto e o "antes" foi gerado por IA a partir dela, por isso a
+ * `LEGENDA_COMPARACAO`. `razao` é largura / altura do par (as duas imagens têm o mesmo tamanho).
  */
-export const COMPARACOES: { titulo: string; ambiente: Ambiente; antes: Imagem; depois: Imagem }[] = [
-  {
-    titulo: 'Exemplo de cozinha',
-    ambiente: 'cozinha',
-    antes: img('antes-depois/cozinha-exemplo-01/antes'),
-    depois: img('antes-depois/cozinha-exemplo-01/depois'),
-  },
-  {
-    titulo: 'Exemplo de cozinha com ilha',
-    ambiente: 'cozinha',
-    antes: img('antes-depois/cozinha-exemplo-02/antes'),
-    depois: img('antes-depois/cozinha-exemplo-02/depois'),
-  },
+const par = (pasta: string, titulo: string, razao: number) => ({
+  titulo,
+  razao,
+  antes: img(`antes-depois/${pasta}/antes` as NomeFoto),
+  depois: img(`antes-depois/${pasta}/depois` as NomeFoto),
+});
+
+export const COMPARACOES = [
+  par('cozinha-1', 'Cozinha', 1120 / 895),
+  par('closet', 'Closet', 3 / 4),
+  par('banheiro', 'Banheiro', 3 / 4),
+  par('escritorio', 'Escritório', 895 / 1120),
+  par('cozinha-2', 'Cozinha', 3 / 4),
 ];

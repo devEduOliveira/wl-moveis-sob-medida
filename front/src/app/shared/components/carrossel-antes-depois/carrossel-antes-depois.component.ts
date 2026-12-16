@@ -7,14 +7,16 @@ export interface ParAntesDepois {
   /** Sem slug o par é só um exemplo: não leva a página de projeto. */
   slug?: string;
   titulo: string;
-  ambiente: string;
+  ambiente?: string;
+  /** Largura / altura das fotos do par: o slide usa essa proporção, sem cortar. */
+  razao?: number;
   antes?: { src: string; alt: string };
   depois?: { src: string; alt: string };
 }
 
 /**
  * Carrossel de pares antes/depois (home e portfólio): um por tela, na largura toda, com o nome e o ambiente sobre a foto.
- * Setas, contador e deslize no celular (scroll-snap nativo). A proporção vem de quem usa (--prop-par, --prop-par-md, --prop-par-lg).
+ * Setas, contador e deslize no celular (scroll-snap nativo). Cada par aparece na própria proporção (`razao`), centralizado e com altura máxima.
  * O divisor só é arrastado pela alça, para o resto da foto continuar livre para deslizar de um par para o outro.
  */
 @Component({

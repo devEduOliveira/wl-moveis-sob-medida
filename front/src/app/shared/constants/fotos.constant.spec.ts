@@ -9,7 +9,7 @@ describe('fotos.constant', () => {
   });
 
   it('antes e depois seguem o mesmo padrão de nome', () => {
-    expect(foto('antes-depois/cozinha-exemplo-01/antes').src).toBe('assets/img/antes-depois/cozinha-exemplo-01/antes-960.webp');
-    expect(foto('antes-depois/cozinha-exemplo-01/depois').src).toBe('assets/img/antes-depois/cozinha-exemplo-01/depois-960.webp');
+    expect(foto('antes-depois/closet/antes').src).toBe('assets/img/antes-depois/closet/antes-960.webp');
+    expect(foto('antes-depois/closet/depois').src).toBe('assets/img/antes-depois/closet/depois-960.webp');
   });
 });

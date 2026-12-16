@@ -10,22 +10,18 @@ Versões em **WebP** (qualidade 80) de 480, 960 e 1600 px, sem metadados. Os ori
 
 As demais fotos vêm do [Unsplash](https://unsplash.com), sob a [Unsplash License](https://unsplash.com/license): uso livre, inclusive comercial, sem obrigação de crédito (anotamos mesmo assim). Nenhuma é do Unsplash+.
 
-- **Antes e depois**: são cozinhas diferentes, usadas como exemplo ilustrativo. A legenda do site diz isso. Troque por um par real assim que houver.
+- **Antes e depois** (não é Unsplash): o "depois" é foto de projeto da WL e o "antes" foi gerado por IA a partir dela. O site mostra o aviso "Imagens ilustrativas".
 - **Depoimentos**: os depoimentos são de exemplo, e as fotos deles também.
 - **Sobre, seção "Nossa oficina"**: não é a oficina da WL. Troque quando houver foto real.
 - **Mostruário**: as amostras de MDF são desenhadas em CSS. Os puxadores são fotos de banco, em 4:5, nas larguras de 480 e 960 px: confirme o que a marcenaria realmente oferece.
 - Fotógrafo e título foram lidos na página de cada foto no Unsplash (em dezembro de 2026). Confira a página antes de publicar.
 - O texto alternativo de cada foto fica em `shared/constants/fotos.constant.ts`.
 
-| Arquivo (`assets/img/`)                             | Onde aparece                                | Foto no Unsplash                                       | Fotógrafo                                    | Página                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------ | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `antes-depois/cozinha-exemplo-01/antes-*.webp`      | Antes e depois ilustrativo 1, lado "antes"  | A kitchen with a black and white checkered floor       | Brian Wangenheim (@brianwangenheim)          | [página](https://unsplash.com/photos/a-kitchen-with-a-black-and-white-checkered-floor-j5H2Z6EOcYI)       |
-| `antes-depois/cozinha-exemplo-01/depois-*.webp`     | Antes e depois ilustrativo 1, lado "depois" | Modern kitchen with wood cabinets and large windows    | GoodLifeConstruction (@goodlifeconstruction) | [página](https://unsplash.com/photos/modern-kitchen-with-wood-cabinets-and-large-windows-7PTnAE1DK4k)    |
-| `antes-depois/cozinha-exemplo-02/antes-*.webp`      | Antes e depois ilustrativo 2, lado "antes"  | A kitchen with a black and white checkered floor       | Brian Wangenheim (@brianwangenheim)          | [página](https://unsplash.com/photos/a-kitchen-with-a-black-and-white-checkered-floor-j5H2Z6EOcYI)       |
-| `antes-depois/cozinha-exemplo-02/depois-*.webp`     | Antes e depois ilustrativo 2, lado "depois" | Modern kitchen with light wood cabinets and island     | GoodLifeConstruction (@goodlifeconstruction) | [página](https://unsplash.com/photos/modern-kitchen-with-light-wood-cabinets-and-island-Jl5BfxX089Q)     |
-| `depoimentos/cozinha-com-ilha-exemplo-*.webp`       | Depoimento de exemplo                       | Modern kitchen with island and pendant light           | Franco Debartolo (@francotheshooter)         | [página](https://unsplash.com/photos/modern-kitchen-with-island-and-pendant-light-UsWSkZ8NuXw)           |
-| `depoimentos/escritorio-com-estante-exemplo-*.webp` | Depoimento de exemplo                       | Modern office with wooden desk and illuminated shelves | Caroline Badran (@\_\_\_atmos)               | [página](https://unsplash.com/photos/modern-office-with-wooden-desk-and-illuminated-shelves-rHGfFRgu5zE) |
-| `sobre/marceneiro-aplainando-madeira-*.webp`        | Sobre: oficina                              | a man working on a piece of wood                       | Bailey Alexander                             | [página](https://unsplash.com/photos/a-man-working-on-a-piece-of-wood-DfffcjQ106U)                       |
+| Arquivo (`assets/img/`)                             | Onde aparece          | Foto no Unsplash                                       | Fotógrafo                            | Página                                                                                                   |
+| --------------------------------------------------- | --------------------- | ------------------------------------------------------ | ------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `depoimentos/cozinha-com-ilha-exemplo-*.webp`       | Depoimento de exemplo | Modern kitchen with island and pendant light           | Franco Debartolo (@francotheshooter) | [página](https://unsplash.com/photos/modern-kitchen-with-island-and-pendant-light-UsWSkZ8NuXw)           |
+| `depoimentos/escritorio-com-estante-exemplo-*.webp` | Depoimento de exemplo | Modern office with wooden desk and illuminated shelves | Caroline Badran (@\_\_\_atmos)       | [página](https://unsplash.com/photos/modern-office-with-wooden-desk-and-illuminated-shelves-rHGfFRgu5zE) |
+| `sobre/marceneiro-aplainando-madeira-*.webp`        | Sobre: oficina        | a man working on a piece of wood                       | Bailey Alexander                     | [página](https://unsplash.com/photos/a-man-working-on-a-piece-of-wood-DfffcjQ106U)                       |
 
 ## Puxadores (mostruário)
 
