@@ -5,7 +5,7 @@ import { foto } from '@shared/constants/fotos.constant';
 export const HERO_SOBRE = {
   titulo: 'Sobre a WL Móveis',
   linha: 'Marcenaria própria, do desenho à instalação.',
-  foto: foto('oficina-2'),
+  foto: foto('sobre/home-office-painel-led'),
 };
 
 export const INTRO = 'Móveis de MDF sob medida. Quem desenha o projeto acompanha até a entrega.';
@@ -26,7 +26,7 @@ export const ETAPAS: Etapa[] = [
 export const OFICINA = {
   titulo: 'Nossa oficina',
   texto: 'Pequena de propósito. Cada peça é conferida antes de sair. Venha ver as amostras de perto.',
-  foto: foto('oficina-1'),
+  foto: foto('sobre/marceneiro-aplainando-madeira'),
 };
 
 export const CHAMADA = {

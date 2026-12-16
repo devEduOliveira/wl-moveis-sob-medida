@@ -16,7 +16,7 @@ describe('portfolio.utils', () => {
   });
 
   it('buscarProjeto acha por slug e devolve null se não existe', () => {
-    expect((buscarProjeto('quarto-casal') as { titulo: string }).titulo).toBe('Quarto de casal');
+    expect((buscarProjeto('quarto-casal') as { titulo: string }).titulo).toBe('Quarto de casal em tons de bege');
     expect(buscarProjeto('nada')).toBeNull();
     expect(buscarProjeto(null)).toBeNull();
   });

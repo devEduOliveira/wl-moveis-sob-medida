@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 
 import { srcsetImagem } from '@core/utils/imagem.util';
 import { Ambiente, Projeto } from '../models/projeto.model';
-import { AMBIENTES, LEGENDA_COMPARACAO, PROJETOS } from '../portfolio.conteudo';
+import { AMBIENTES, COMPARACOES, LEGENDA_COMPARACAO } from '../portfolio.conteudo';
 import { ambienteValido, filtrarProjetos } from '../portfolio.utils';
 
 /**
@@ -22,8 +22,8 @@ import { ambienteValido, filtrarProjetos } from '../portfolio.utils';
 })
 export class PortfolioPaginaComponent {
   readonly ambientes = AMBIENTES;
-  /** Projetos com par de antes e depois, na ordem do catálogo. */
-  readonly comparacoes = PROJETOS.filter((p) => !!p.antes && !!p.depois);
+  /** Pares ilustrativos de antes e depois. */
+  readonly comparacoes = COMPARACOES;
   readonly legendaComparacao = LEGENDA_COMPARACAO;
   readonly ambiente$: Observable<Ambiente | null>;
   readonly projetos$: Observable<Projeto[]>;

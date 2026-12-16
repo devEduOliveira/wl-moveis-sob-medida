@@ -1,12 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { PROJETOS } from '../../../features/portfolio/portfolio.conteudo';
+import { COMPARACOES } from '../../../features/portfolio/portfolio.conteudo';
 import { SharedModule } from '../../shared.module';
 import { CarrosselAntesDepoisComponent } from './carrossel-antes-depois.component';
 
 describe('CarrosselAntesDepoisComponent', () => {
-  const pares = PROJETOS.filter((p) => p.antes && p.depois);
+  const pares = COMPARACOES.map((p, i) => ({ ...p, slug: 'projeto-' + i }));
 
   function montar() {
     TestBed.configureTestingModule({ imports: [SharedModule, RouterTestingModule] });

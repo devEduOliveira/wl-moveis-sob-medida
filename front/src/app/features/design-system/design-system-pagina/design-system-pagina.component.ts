@@ -47,7 +47,7 @@ export class DesignSystemPaginaComponent implements OnInit, OnDestroy {
     { rotulo: 'Portfólio', rota: '/portfolio' },
     { rotulo: 'Contato', rota: '/contato' },
   ];
-  readonly imagem = 'assets/img/cozinha-1-960.webp';
+  readonly imagem = 'assets/img/portfolio/closet-aberto/closet-amadeirado-led-01-960.webp';
   readonly ambientes = ['Cozinha', 'Closet', 'Sala'];
   ambienteAtivo = 'Cozinha';
 

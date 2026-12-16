@@ -105,7 +105,7 @@ describe('Home (Card 2)', () => {
       '/portfolio?ambiente=closet',
       '/portfolio?ambiente=escrit%C3%B3rio',
     ]);
-    expect(raiz.innerHTML).not.toContain('/servicos');
+    expect(raiz.querySelectorAll('a[href^="/servicos"]').length).toBe(0);
   });
 
   it('nenhum rótulo ou título de seção é numerado', () => {

@@ -2,6 +2,7 @@ import { Component, NgZone } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
+import { COMPARACOES, PROJETOS } from './portfolio.conteudo';
 
 @Component({ selector: 'app-teste-raiz', template: '<router-outlet></router-outlet>' })
 class RaizTesteComponent {}
@@ -118,6 +119,17 @@ describe('Portfólio e página do projeto', () => {
   }));
 
   describe('página do projeto', () => {
+    // Hoje nenhum projeto tem par real de antes e depois: o par é emprestado dos ilustrativos só durante o teste.
+    const ultimo = PROJETOS[PROJETOS.length - 1];
+    function comParNoUltimoProjeto(): void {
+      ultimo.antes = COMPARACOES[0].antes;
+      ultimo.depois = COMPARACOES[0].depois;
+    }
+    afterEach(() => {
+      delete ultimo.antes;
+      delete ultimo.depois;
+    });
+
     function abrirPrimeiro(): void {
       ir('/portfolio');
       ir(hrefsDetalhe()[0]);
@@ -131,7 +143,9 @@ describe('Portfólio e página do projeto', () => {
         expect(el().querySelector('app-video-projeto')).toBeNull();
         expect(el().querySelector('app-visor-projeto h1')).not.toBeNull();
         expect(el().querySelectorAll('img.visor__foto--ativa').length).toBe(1);
-        expect(miniaturas().length).toBe(el().querySelectorAll('img.visor__foto').length);
+        // com uma foto só, o visor não mostra miniaturas
+        const fotosDoVisor = el().querySelectorAll('img.visor__foto').length;
+        expect(miniaturas().length).toBe(fotosDoVisor > 1 ? fotosDoVisor : 0);
         expect(el().textContent).not.toContain('Galeria do projeto');
         expect(el().textContent).not.toContain('vídeo gerado a partir de fotos reais');
       });
@@ -150,6 +164,7 @@ describe('Portfólio e página do projeto', () => {
     }));
 
     it('CA-9: há projeto com slider e projeto sem slider (sem renderizar o slider)', fakeAsync(() => {
+      comParNoUltimoProjeto();
       ir('/portfolio');
       const hrefs = hrefsDetalhe();
       let com = 0;
@@ -167,6 +182,7 @@ describe('Portfólio e página do projeto', () => {
     }));
 
     it('CA-10: o slider é focável (teclado) e tem alt nas duas imagens', fakeAsync(() => {
+      comParNoUltimoProjeto();
       ir('/portfolio');
       const h = hrefsDetalhe().filter((x) => {
         ir(x);

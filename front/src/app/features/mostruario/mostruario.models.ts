@@ -29,6 +29,6 @@ export interface Puxador {
   material: string;
   acabamento: string;
   descricao: string;
-  /** Foto de referência em 4:5 (assets/img/puxador-<nome>-960.webp; há também a de 480). */
+  /** Foto de referência em 4:5 (assets/img/mostruario/puxadores/puxador-<nome>-960.webp; há também a de 480). */
   foto: { src: string; alt: string };
 }

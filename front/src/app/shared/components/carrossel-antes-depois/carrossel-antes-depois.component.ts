@@ -4,7 +4,8 @@ import { contador } from '@core/utils/contador.util';
 
 /** O que o carrossel precisa de cada projeto (o `Projeto` do portfólio atende). */
 export interface ParAntesDepois {
-  slug: string;
+  /** Sem slug o par é só um exemplo: não leva a página de projeto. */
+  slug?: string;
   titulo: string;
   ambiente: string;
   antes?: { src: string; alt: string };

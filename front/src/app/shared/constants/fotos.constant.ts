@@ -7,38 +7,35 @@ export interface FotoCatalogo {
   alt: string;
 }
 
-/** Descrição de cada foto de `assets/img` (origem e licença em CREDITOS.md). O nome é o do arquivo, sem a largura e a extensão. */
+/** Descrição de cada foto de `assets/img` (origem e licença em CREDITOS.md). O nome é o caminho dentro de `assets/img`, sem a largura e a extensão. */
 const DESCRICOES = {
-  'cozinha-hero': 'Cozinha planejada ampla, com armários de madeira clara, ilha central e piso de madeira',
-  'cozinha-1': 'Cozinha com armários de madeira, bancada de pedra clara e ilha, sob janelas no teto inclinado',
-  'cozinha-2': 'Cozinha com armários em tons de madeira, nicho iluminado, revestimento de pedra e ilha com banquetas',
-  'cozinha-3': 'Detalhe de cozinha planejada com armário de madeira escura, nicho com prateleiras iluminadas e torneira preta',
-  'cozinha-4': 'Cozinha com painel de madeira, nicho de vidro e ilha com banqueta verde',
-  'quarto-1': 'Quarto com painel ripado de madeira, closet de portas de vidro e cama de cabeceira revestida',
-  'quarto-2': 'Quarto com cama, painel de madeira e estante com porta de vidro iluminada',
-  'quarto-4': 'Quarto com cama, painel de madeira iluminado e guarda-roupa de portas de vidro',
-  'quarto-3': 'Armário e bancada sob medida em madeira escura com laterais brancas, ao lado da cama',
-  'closet-1': 'Closet com portas de correr, cabideiro, nichos e penteadeira com espelho redondo',
-  'closet-2': 'Closet em L com nichos, cabideiros e iluminação embutida',
-  'closet-4': 'Closet branco com armários, gavetas com puxadores, cabideiro e espelho',
-  'closet-5': 'Closet com prateleiras e sapateira, cabideiros e gavetas organizadas',
-  'closet-3': 'Closet claro com prateleiras, cabideiros e banco',
-  'banheiro-1': 'Banheiro com dois gabinetes de madeira, bancadas de pedra e espelhos ovais',
-  'banheiro-2': 'Banheiro com gabinete suspenso de madeira clara, coluna de nichos e espelho',
-  'banheiro-4': 'Banheiro com gabinete suspenso de madeira sob bancada de pedra, espelho em arco e box de revestimento amadeirado',
-  'banheiro-5': 'Banheiro claro com gabinete de madeira, bancada de mármore e espelho redondo',
-  'banheiro-3': 'Banheiro com revestimento de pedra, bancada de madeira suspensa e cuba preta',
-  'escritorio-1': 'Escritório com estante de madeira iluminada, mesa de trabalho e cadeira ergonômica',
-  'escritorio-3': 'Escritório com mesa de madeira, estante embutida e janela com vista para as árvores',
-  'escritorio-4': 'Home office com mesa de madeira e prateleiras flutuantes acima do monitor',
-  'escritorio-2': 'Escritório com bancada de madeira ripada, janela ampla e vaso de planta',
-  'oficina-1': 'Marceneiro aplainando uma peça de madeira na bancada da oficina',
-  'oficina-2': 'Oficina com máquinas de corte e dois marceneiros trabalhando nas bancadas',
-  'oficina-3': 'Bancada da oficina com ferramentas de marcenaria sob a luz de uma janela',
-  'oficina-5': 'Marceneiro trabalhando em uma cadeira de madeira, ao fundo da oficina',
-  'oficina-4': 'Parede da oficina com ferramentas manuais organizadas',
-  antes: 'Cozinha antiga, com armários de madeira escura, piso xadrez e eletrodomésticos desgastados',
-  depois: 'Cozinha planejada, com armários de madeira clara, bancada escura e janelas amplas',
+  'home/hero/cozinha-planejada-verde-com-ilha': 'Cozinha planejada com armários verde-claros e em tom de madeira, ilha com cooktop e cristaleira iluminada',
+  'home/servicos/armario-cozinha-grafite-cristaleira': 'Armários de cozinha cinza grafite com nichos para geladeira e fornos e cristaleira iluminada',
+  'home/servicos/quarto-de-casal-bege': 'Quarto de casal em tons de bege, com cabeceira em painéis verticais, criado-mudo e porta espelhada',
+  'home/servicos/gabinete-banheiro-amadeirado': 'Gabinete de banheiro em tom de madeira, com gavetas, nichos abertos e bancada branca',
+  'home/servicos/closet-amadeirado-led': 'Closet em tom de madeira, com cabideiros, gavetas e iluminação em LED',
+  'home/servicos/home-office-painel-led': 'Home office com bancada em tom de madeira, moldura com LED e coluna de nichos',
+  'home/orcamento/closet-amadeirado-led-faixa': 'Gavetas e bancadas de um closet em tom de madeira',
+  'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01':
+    'Cozinha planejada com armários verde-claros e em tom de madeira, ilha com cooktop e cristaleira iluminada',
+  'portfolio/cozinha-armario-grafite/armario-cozinha-grafite-cristaleira-01':
+    'Armários de cozinha cinza grafite até perto do teto, com nichos para geladeira e fornos e cristaleira iluminada',
+  'portfolio/quarto-casal/quarto-de-casal-bege-01': 'Quarto de casal com cabeceira em painéis verticais, criados-mudos e guarda-roupa claro ao fundo',
+  'portfolio/quarto-casal/quarto-de-casal-bege-02': 'Quarto de casal com cabeceira em painéis verticais, criado-mudo com gavetas e porta espelhada',
+  'portfolio/quarto-casal/quarto-de-casal-bege-03': 'Quarto de casal visto da entrada, com armário de portas de correr espelhadas ao lado da cama',
+  'portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-01':
+    'Gabinete de banheiro em tom de madeira, com nichos abertos, duas gavetas, bancada branca e armário espelhado',
+  'portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-02': 'O mesmo banheiro visto de lado, com o gabinete em tom de madeira, espelho e box',
+  'portfolio/closet-aberto/closet-amadeirado-led-01': 'Closet aberto em tom de madeira, com cabideiros, gavetões sem puxador aparente e iluminação em LED',
+  'portfolio/escritorio-home-office/home-office-painel-led-01': 'Home office com bancada em tom de madeira, moldura com LED em volta da TV e coluna de nichos',
+  'sobre/home-office-painel-led': 'Bancada de trabalho em tom de madeira, com moldura iluminada em LED e coluna de nichos',
+  'sobre/marceneiro-aplainando-madeira': 'Marceneiro aplainando uma peça de madeira na bancada da oficina',
+  'depoimentos/cozinha-com-ilha-exemplo': 'Cozinha com armários em tons de madeira, nicho iluminado, revestimento de pedra e ilha com banquetas',
+  'depoimentos/escritorio-com-estante-exemplo': 'Escritório com estante de madeira iluminada, mesa de trabalho e cadeira ergonômica',
+  'antes-depois/cozinha-exemplo-01/antes': 'Cozinha antiga, com armários de madeira escura, piso xadrez e eletrodomésticos desgastados',
+  'antes-depois/cozinha-exemplo-01/depois': 'Cozinha planejada, com armários de madeira clara, bancada escura e janelas amplas',
+  'antes-depois/cozinha-exemplo-02/antes': 'Cozinha antiga, com armários de madeira escura, piso xadrez e eletrodomésticos desgastados',
+  'antes-depois/cozinha-exemplo-02/depois': 'Cozinha planejada ampla, com armários de madeira clara, ilha central e piso de madeira',
 };
 
 export type NomeFoto = keyof typeof DESCRICOES;
@@ -47,6 +44,3 @@ export type NomeFoto = keyof typeof DESCRICOES;
 export function foto(nome: NomeFoto): FotoCatalogo {
   return { src: caminhoImagem(nome), alt: DESCRICOES[nome] };
 }
-
-/** Larguras do hero (a foto principal tem também a de 1920px). */
-export const LARGURAS_HERO: readonly number[] = [480, 960, 1600, 1920];

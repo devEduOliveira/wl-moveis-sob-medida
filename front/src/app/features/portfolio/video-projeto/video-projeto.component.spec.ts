@@ -14,7 +14,7 @@ describe('VideoProjetoComponent', () => {
     return f.nativeElement as HTMLElement;
   }
 
-  const poster = { src: 'assets/img/cozinha-1-960.webp', alt: 'Capa do vídeo' };
+  const poster = { src: 'assets/img/portfolio/closet-aberto/closet-amadeirado-led-01-960.webp', alt: 'Capa do vídeo' };
 
   it('o vídeo de arquivo tem autoplay, muted, loop, playsinline, poster e a legenda', () => {
     const el = criar({ tipo: 'cloudinary', url: 'https://exemplo.invalid/video.mp4', poster });

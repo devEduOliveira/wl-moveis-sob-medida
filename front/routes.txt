@@ -6,9 +6,9 @@
 /mostruario
 /depoimentos
 /faq
-/portfolio/banheiro-suite
+/portfolio/banheiro-amadeirado
 /portfolio/closet-aberto
+/portfolio/cozinha-armario-grafite
 /portfolio/cozinha-gourmet
-/portfolio/cozinha-integrada
 /portfolio/escritorio-home-office
 /portfolio/quarto-casal

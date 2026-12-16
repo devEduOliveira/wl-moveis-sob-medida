@@ -1,7 +1,7 @@
 import { foto, NomeFoto } from '@shared/constants/fotos.constant';
 import { Ambiente, Imagem, Projeto } from './models/projeto.model';
 
-/** Conteúdo do portfólio (textos de exemplo; as fotos vêm de assets/img, veja CREDITOS.md). Trocar aqui, só neste arquivo. */
+/** Conteúdo do portfólio: fotos reais da marcenaria (assets/img/portfolio/<slug>/), com títulos e descrições só do que a foto mostra. */
 export const AMBIENTES: Ambiente[] = ['cozinha', 'quarto', 'banheiro', 'closet', 'escritório'];
 
 export const LEGENDA_VIDEO = 'vídeo gerado a partir de fotos reais';
@@ -13,56 +13,74 @@ const fotos = (...nomes: NomeFoto[]): Imagem[] => nomes.map(img);
 
 export const PROJETOS: Projeto[] = [
   {
-    slug: 'cozinha-integrada',
-    titulo: 'Cozinha integrada',
-    ambiente: 'cozinha',
-    descricao: 'Armários até o teto e bancada contínua.',
-    capa: img('cozinha-1'),
-    fotos: fotos('cozinha-1', 'cozinha-3', 'cozinha-4'),
-    antes: img('antes'),
-    depois: img('depois'),
+    slug: 'quarto-casal',
+    titulo: 'Quarto de casal em tons de bege',
+    ambiente: 'quarto',
+    descricao: 'Cabeceira em painéis verticais, criado-mudo com gavetas e armários claros.',
+    capa: img('portfolio/quarto-casal/quarto-de-casal-bege-01'),
+    fotos: fotos(
+      'portfolio/quarto-casal/quarto-de-casal-bege-01',
+      'portfolio/quarto-casal/quarto-de-casal-bege-02',
+      'portfolio/quarto-casal/quarto-de-casal-bege-03'
+    ),
   },
   {
     slug: 'cozinha-gourmet',
-    titulo: 'Cozinha gourmet',
+    titulo: 'Cozinha planejada em verde-claro e madeira',
     ambiente: 'cozinha',
-    descricao: 'Ilha central com armazenamento e nichos.',
-    capa: img('cozinha-2'),
-    fotos: fotos('cozinha-2', 'cozinha-hero', 'cozinha-4'),
-    // Par ilustrativo: repete a única foto de "antes" que há. Trocar pelo par real do projeto.
-    antes: img('antes'),
-    depois: img('cozinha-hero'),
-  },
-  {
-    slug: 'quarto-casal',
-    titulo: 'Quarto de casal',
-    ambiente: 'quarto',
-    descricao: 'Painel de cabeceira com iluminação embutida.',
-    capa: img('quarto-2'),
-    fotos: fotos('quarto-2', 'quarto-4', 'quarto-3'),
-  },
-  {
-    slug: 'banheiro-suite',
-    titulo: 'Banheiro da suíte',
-    ambiente: 'banheiro',
-    descricao: 'Gabinete suspenso e nichos no box.',
-    capa: img('banheiro-4'),
-    fotos: fotos('banheiro-4', 'banheiro-3', 'banheiro-2'),
+    descricao: 'Armários em verde-claro e tom de madeira, ilha com cooktop e cristaleira iluminada.',
+    capa: img('portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01'),
+    fotos: fotos('portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01'),
   },
   {
     slug: 'closet-aberto',
-    titulo: 'Closet aberto',
+    titulo: 'Closet amadeirado com LED',
     ambiente: 'closet',
-    descricao: 'Nichos, sapateira e gaveteiros sob medida.',
-    capa: img('closet-2'),
-    fotos: fotos('closet-2', 'closet-5', 'closet-3'),
+    descricao: 'Cabideiros, gavetões sem puxador aparente e iluminação em LED.',
+    capa: img('portfolio/closet-aberto/closet-amadeirado-led-01'),
+    fotos: fotos('portfolio/closet-aberto/closet-amadeirado-led-01'),
+  },
+  {
+    slug: 'banheiro-amadeirado',
+    titulo: 'Gabinete de banheiro amadeirado',
+    ambiente: 'banheiro',
+    descricao: 'Gabinete em tom de madeira, com gavetas e nichos abertos, sob bancada branca.',
+    capa: img('portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-01'),
+    fotos: fotos('portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-01', 'portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-02'),
   },
   {
     slug: 'escritorio-home-office',
-    titulo: 'Home office',
+    titulo: 'Home office com moldura em LED',
     ambiente: 'escritório',
-    descricao: 'Bancada, estante e passagem de cabos embutida.',
-    capa: img('escritorio-1'),
-    fotos: fotos('escritorio-1', 'escritorio-3', 'escritorio-4'),
+    descricao: 'Bancada com gavetas, moldura iluminada em volta da TV e coluna de nichos.',
+    capa: img('portfolio/escritorio-home-office/home-office-painel-led-01'),
+    fotos: fotos('portfolio/escritorio-home-office/home-office-painel-led-01'),
+  },
+  {
+    slug: 'cozinha-armario-grafite',
+    titulo: 'Armários de cozinha em cinza grafite',
+    ambiente: 'cozinha',
+    descricao: 'Armários com nichos para geladeira e fornos e cristaleira iluminada.',
+    capa: img('portfolio/cozinha-armario-grafite/armario-cozinha-grafite-cristaleira-01'),
+    fotos: fotos('portfolio/cozinha-armario-grafite/armario-cozinha-grafite-cristaleira-01'),
+  },
+];
+
+/**
+ * Pares ILUSTRATIVOS de antes e depois (fotos do Unsplash, mostradas com `LEGENDA_COMPARACAO`). Não pertencem a nenhum projeto de PROJETOS,
+ * por isso não têm `slug`. Quando houver um par real, preencher `antes` e `depois` no projeto dele.
+ */
+export const COMPARACOES: { titulo: string; ambiente: Ambiente; antes: Imagem; depois: Imagem }[] = [
+  {
+    titulo: 'Exemplo de cozinha',
+    ambiente: 'cozinha',
+    antes: img('antes-depois/cozinha-exemplo-01/antes'),
+    depois: img('antes-depois/cozinha-exemplo-01/depois'),
+  },
+  {
+    titulo: 'Exemplo de cozinha com ilha',
+    ambiente: 'cozinha',
+    antes: img('antes-depois/cozinha-exemplo-02/antes'),
+    depois: img('antes-depois/cozinha-exemplo-02/depois'),
   },
 ];

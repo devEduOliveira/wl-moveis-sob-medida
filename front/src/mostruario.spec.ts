@@ -37,7 +37,7 @@ describe('Mostruário: conteúdo', () => {
     PUXADORES.forEach((p) => {
       expect(p.material.trim()).not.toBe('');
       expect(p.acabamento.trim()).not.toBe('');
-      expect(p.foto.src).toMatch(/^assets\/img\/puxador-[a-z-]+-960\.webp$/);
+      expect(p.foto.src).toMatch(/^assets\/img\/mostruario\/puxadores\/puxador-[a-z-]+-960\.webp$/);
       expect(p.foto.alt.trim().length).toBeGreaterThan(10);
     });
     expect(new Set(PUXADORES.map((p) => p.foto.src)).size).toBe(PUXADORES.length);
@@ -128,7 +128,7 @@ describe('Mostruário: página', () => {
     clicar('[role=tab]', 'Puxadores');
     expect(doMdf).toEqual(['palco__peca', 'ficha']);
     expect(classes()).toEqual(doMdf);
-    expect(el.querySelector('[data-teste=carrossel-palco] img')?.getAttribute('src')).toContain('assets/img/puxador-');
+    expect(el.querySelector('[data-teste=carrossel-palco] img')?.getAttribute('src')).toContain('assets/img/mostruario/puxadores/puxador-');
   });
 
   it('as setas do teclado trocam de aba', () => {

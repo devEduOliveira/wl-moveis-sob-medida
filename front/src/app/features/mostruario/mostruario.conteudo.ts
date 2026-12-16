@@ -94,7 +94,7 @@ const puxador = (arquivo: string, tipo: TipoPuxador, nome: string, material: str
   material,
   acabamento,
   descricao,
-  foto: { src: caminhoImagem('puxador-' + arquivo), alt },
+  foto: { src: caminhoImagem('mostruario/puxadores/puxador-' + arquivo), alt },
 });
 
 export const PUXADORES: Puxador[] = [

@@ -16,7 +16,7 @@
           <h3 class="par__nome">{{ p.titulo }}</h3>
           <p class="par__ambiente">{{ p.ambiente }}</p>
         </div>
-        <a class="link-linha" [routerLink]="['/portfolio', p.slug]" [attr.aria-label]="'Ver projeto ' + p.titulo">Ver projeto</a>
+        <a *ngIf="p.slug" class="link-linha" [routerLink]="['/portfolio', p.slug]" [attr.aria-label]="'Ver projeto ' + p.titulo">Ver projeto</a>
       </div>
     </li>
   </ul>

@@ -18,7 +18,7 @@ export const DEPOIMENTOS_PAGINA: DepoimentoItem[] = [
     ambiente: 'Cozinha',
     nota: 5,
     texto: 'O projeto ficou exatamente como imaginei, e a entrega foi no prazo.',
-    foto: foto('cozinha-2'),
+    foto: foto('depoimentos/cozinha-com-ilha-exemplo'),
   },
   { autor: 'Rafael T.', local: 'Vila Mariana, São Paulo', ambiente: 'Closet', nota: 4, texto: 'Atendimento atencioso e acabamento impecável.' },
   {
@@ -27,7 +27,7 @@ export const DEPOIMENTOS_PAGINA: DepoimentoItem[] = [
     ambiente: 'Escritório',
     nota: 5,
     texto: 'Aproveitaram cada canto do apartamento pequeno.',
-    foto: foto('escritorio-1'),
+    foto: foto('depoimentos/escritorio-com-estante-exemplo'),
   },
   { autor: 'Fernanda L.', local: 'Santo André, SP', ambiente: 'Quarto', nota: 5, texto: 'O guarda-roupa ficou lindo e organizado, do jeito que eu queria.' },
 ];
