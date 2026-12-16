@@ -1,0 +1,83 @@
+# WL Móveis sob Medida
+
+> Marcenaria que projeta, fabrica e instala móveis planejados sob medida, feitos somente em MDF, do desenho à instalação. Atende cozinhas, quartos, banheiros, closets, escritórios, salas e áreas de serviço. O orçamento é pedido pelo site (formulário com fotos do local) ou pelo WhatsApp.
+
+Informações tiradas do próprio site. Os campos marcados com [PREENCHER] ainda não têm o dado real publicado.
+
+## Sobre a empresa
+
+- Nome: WL Móveis sob Medida
+- O que faz: móveis planejados sob medida em MDF (a marcenaria trabalha somente com MDF), com projeto, fabricação na oficina própria e instalação.
+- Marcenaria própria: quem desenha o projeto acompanha até a entrega. A oficina é pequena de propósito e cada peça é conferida antes de sair.
+- Área de atendimento: [PREENCHER: cidades e bairros atendidos]
+- Endereço da oficina: [PREENCHER]
+- Horário de atendimento: [PREENCHER]
+- Anos de experiência, projetos entregues e prazo de garantia: [PREENCHER]
+
+## Tipos de móveis
+
+- Cozinha: armários, bancadas e ilhas pensados para a rotina da casa.
+- Quarto: guarda-roupas, cabeceiras e painéis que aproveitam cada centímetro.
+- Banheiro: gabinetes e nichos resistentes à umidade, com acabamento fino.
+- Closet: nichos, gavetas e iluminação em LED para deixar tudo à vista.
+- Escritório e home office: bancadas e estantes funcionais para trabalhar com conforto.
+- Também recebe pedidos para sala, área de serviço e outros ambientes.
+
+## Como trabalhamos (diferenciais)
+
+1. Medição: a equipe visita o local e mede tudo.
+2. Projeto 3D: o cliente vê o móvel antes de aprovar.
+3. Fabricação: corte e acabamento na oficina da marcenaria.
+4. Instalação: a equipe monta, confere e deixa o ambiente limpo.
+
+- Garantia contra defeitos de fabricação e montagem; condições e período constam no contrato de cada projeto.
+- Prazo de entrega e formas de pagamento são combinados no orçamento, antes do início da produção.
+- O cliente pode conferir as amostras físicas de MDF na oficina antes de fechar o projeto.
+
+## Mostruário de MDF
+
+A marcenaria trabalha somente com MDF. O mostruário do site mostra padrões dos catálogos de Duratex, Arauco, Guararapes, Berneck e Eucatex, em três famílias (as cores do site são ilustrações; cor e brilho reais se conferem na amostra física):
+
+- Unicolores: cores lisas, para armários limpos e contemporâneos (ex.: Branco Diamante, Cinza Sagrado, Preto, Gianduia, Ultramarino, Maxi Branco, Nuvem, Erva Mate, Areia, Grafite Intenso, Verde Bellagio, Cristalina, Maragogi).
+- Madeirados: veios de madeira sem a manutenção da madeira maciça (ex.: Freijó Puro, Carvalho Hanover, Carvalho Batur, Cumaru Raiz, Itapuã, Nogueira Âmbar, Nogueira Rubi, Carvalho Capri, Louro Freijó, Carvalho Tropical, Nogueira Terracota, Baru, Cinamomo).
+- Texturas e especiais: tecido, ripado, concreto e metálicos (ex.: Branco Diamante Trama, Grafite Trama, Tricotê, Freijó Ripado, Tauari Ripado, Champagne Metallic, Aura, Concreto, Oxid, Mostrato Micro).
+
+## Puxadores e ferragens
+
+- Puxadores em quatro estilos: alças (recartilhada, longa frisada, reta, de gaveta, quadrada e de couro), botões (redondo, disco, chato e concha), embutidos (retangular, de madeira, argola e concha ornamentada) e perfis (alça de borda slim e aba de gaveta).
+- Materiais e acabamentos de referência: metal (dourado, champanhe, níquel, cobre, latão envelhecido, cromado, ferro envelhecido), couro e madeira.
+- Modelos, medidas e acabamentos disponíveis são confirmados no orçamento.
+- Ferragens: fazem parte dos projetos; marcas e linhas utilizadas: [PREENCHER]
+
+## Como pedir orçamento
+
+- Pelo site: formulário em https://wl-moveis-sob-medida.vercel.app/orcamento com nome, telefone ou WhatsApp (com DDD), e-mail (opcional), ambiente, medidas aproximadas, descrição do que precisa e até 6 fotos do local (JPG, PNG ou WebP, até 5 MB cada).
+- Pelo WhatsApp: o mesmo formulário monta a mensagem pronta; as fotos são anexadas na conversa.
+- Depois do pedido: a marcenaria entra em contato para entender o projeto e agendar a medição; o cliente recebe projeto e orçamento sem compromisso.
+
+## Contato
+
+- Telefone: [PREENCHER]
+- WhatsApp: [PREENCHER]
+- E-mail: [PREENCHER]
+- Instagram: [PREENCHER]
+- Endereço: [PREENCHER]
+
+## Páginas principais
+
+- [Início](https://wl-moveis-sob-medida.vercel.app/inicio): apresentação, projetos recentes, ambientes atendidos, antes e depois e contato.
+- [Portfólio](https://wl-moveis-sob-medida.vercel.app/portfolio): projetos entregues, com filtro por ambiente.
+- [Mostruário](https://wl-moveis-sob-medida.vercel.app/mostruario): padrões de MDF e modelos de puxadores.
+- [Sobre](https://wl-moveis-sob-medida.vercel.app/sobre): a marcenaria, as etapas do trabalho e a oficina.
+- [Orçamento](https://wl-moveis-sob-medida.vercel.app/orcamento): formulário de pedido com envio de fotos.
+- [Perguntas frequentes](https://wl-moveis-sob-medida.vercel.app/faq): prazo, materiais, garantia e pagamento.
+- [Contato](https://wl-moveis-sob-medida.vercel.app/inicio#contato): telefone, WhatsApp, e-mail, endereço e horário.
+
+## Projetos do portfólio
+
+- [Quarto de casal em tons de bege](https://wl-moveis-sob-medida.vercel.app/portfolio/quarto-casal): cabeceira em painéis verticais, criado-mudo com gavetas e armários claros.
+- [Cozinha planejada em verde-claro e madeira](https://wl-moveis-sob-medida.vercel.app/portfolio/cozinha-gourmet): armários em verde-claro e tom de madeira, ilha com cooktop e cristaleira iluminada.
+- [Closet amadeirado com LED](https://wl-moveis-sob-medida.vercel.app/portfolio/closet-aberto): cabideiros, gavetões sem puxador aparente e iluminação em LED.
+- [Gabinete de banheiro amadeirado](https://wl-moveis-sob-medida.vercel.app/portfolio/banheiro-amadeirado): gabinete em tom de madeira, com gavetas e nichos abertos, sob bancada branca.
+- [Home office com moldura em LED](https://wl-moveis-sob-medida.vercel.app/portfolio/escritorio-home-office): bancada com gavetas, moldura iluminada em volta da TV e coluna de nichos.
+- [Armários de cozinha em cinza grafite](https://wl-moveis-sob-medida.vercel.app/portfolio/cozinha-armario-grafite): armários com nichos para geladeira e fornos e cristaleira iluminada.
