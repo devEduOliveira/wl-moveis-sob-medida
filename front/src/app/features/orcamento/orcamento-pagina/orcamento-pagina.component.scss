@@ -179,6 +179,10 @@
   font-size: var(--fs-small);
 }
 
+.lateral__texto + .lateral__texto {
+  margin-top: var(--esp-3);
+}
+
 .lateral__texto a {
   color: var(--cor-texto);
 }
