@@ -2,20 +2,45 @@ import { isPlatformBrowser, ViewportScroller } from '@angular/common';
 import { Inject, NgModule, PLATFORM_ID } from '@angular/core';
 import { NavigationStart, Router, RouterModule, Routes, Scroll } from '@angular/router';
 
+import { SEO_ROTAS } from './core/seo/seo.rotas';
 import { IrParaContatoGuard } from './guards/ir-para-contato.guard';
 
 const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'inicio' },
-  { path: 'inicio', loadChildren: () => import('./features/inicio/inicio.module').then((m) => m.InicioModule) },
+  // A home mora em `/`. `/inicio` continua funcionando (links antigos), mas redireciona e tem canonical para `/`.
+  {
+    path: '',
+    pathMatch: 'full',
+    loadChildren: () => import('./features/inicio/inicio.module').then((m) => m.InicioModule),
+    data: { seo: SEO_ROTAS.inicio },
+  },
+  { path: 'inicio', pathMatch: 'full', redirectTo: '' },
+  // O SEO do portfólio fica nas rotas filhas (a lista tem o seu; cada projeto monta o dele).
   { path: 'portfolio', loadChildren: () => import('./features/portfolio/portfolio.module').then((m) => m.PortfolioModule) },
-  { path: 'depoimentos', loadChildren: () => import('./features/depoimentos/depoimentos.module').then((m) => m.DepoimentosModule) },
-  { path: 'faq', loadChildren: () => import('./features/faq/faq.module').then((m) => m.FaqModule) },
-  { path: 'sobre', loadChildren: () => import('./features/sobre/sobre.module').then((m) => m.SobreModule) },
+  {
+    path: 'depoimentos',
+    loadChildren: () => import('./features/depoimentos/depoimentos.module').then((m) => m.DepoimentosModule),
+    data: { seo: SEO_ROTAS.depoimentos },
+  },
+  { path: 'faq', loadChildren: () => import('./features/faq/faq.module').then((m) => m.FaqModule), data: { seo: SEO_ROTAS.faq } },
+  { path: 'sobre', loadChildren: () => import('./features/sobre/sobre.module').then((m) => m.SobreModule), data: { seo: SEO_ROTAS.sobre } },
   { path: 'contato', canActivate: [IrParaContatoGuard], children: [] },
-  { path: 'orcamento', loadChildren: () => import('./features/orcamento/orcamento.module').then((m) => m.OrcamentoModule) },
-  { path: 'mostruario', loadChildren: () => import('./features/mostruario/mostruario.module').then((m) => m.MostruarioModule) },
+  {
+    path: 'orcamento',
+    loadChildren: () => import('./features/orcamento/orcamento.module').then((m) => m.OrcamentoModule),
+    data: { seo: SEO_ROTAS.orcamento },
+  },
+  {
+    path: 'mostruario',
+    loadChildren: () => import('./features/mostruario/mostruario.module').then((m) => m.MostruarioModule),
+    data: { seo: SEO_ROTAS.mostruario },
+  },
   { path: 'design-system', loadChildren: () => import('./features/design-system/design-system.module').then((m) => m.DesignSystemModule) },
-  { path: '**', redirectTo: 'inicio' },
+  // Endereço inexistente: página 404 de verdade (o prerender de /404 vira o 404.html da hospedagem).
+  {
+    path: '**',
+    loadChildren: () => import('./features/nao-encontrada/nao-encontrada.module').then((m) => m.NaoEncontradaModule),
+    data: { seo: SEO_ROTAS.naoEncontrada },
+  },
 ];
 
 /** Altura do cabeçalho fixo (--altura-header), descontada ao rolar até uma âncora. */
@@ -28,7 +53,7 @@ const ALTURA_CABECALHO = 72;
       anchorScrolling: 'enabled',
       scrollPositionRestoration: 'enabled',
       scrollOffset: [0, ALTURA_CABECALHO],
-      // Clicar em "Contato" já estando em /inicio#contato rola de novo até a seção.
+      // Clicar em "Contato" já estando em /#contato rola de novo até a seção.
       onSameUrlNavigation: 'reload',
     }),
   ],

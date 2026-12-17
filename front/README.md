@@ -8,7 +8,7 @@ Site estático em **Angular 11.2.14** (CLI 11.2.19, TypeScript 4.0.8) com preren
 npm ci                # instala as dependências (versões travadas no package-lock.json)
 npm start             # ng serve em http://localhost:4200
 npm run build:prod    # build de produção em dist/wl-moveis-sob-medida-front/browser
-npm run prerender     # build + um HTML por rota listada em routes.txt
+npm run prerender     # build + um HTML por rota listada em routes.txt (+ 404.html)
 npm run serve:ssr     # servidor SSR local (http://localhost:4200)
 npm run test:ci       # testes (Karma, ChromeHeadless)
 npm run format -- <arquivos>   # Prettier do projeto
@@ -16,7 +16,10 @@ npm run format -- <arquivos>   # Prettier do projeto
 
 ## Como trocar o conteúdo
 
-- Telefone, WhatsApp, endereço, Instagram e URL do site: só em `src/app/core/config/site.config.ts` (valores de exemplo por enquanto).
+- Telefone, WhatsApp, endereço, Instagram, horário e **URL do site** (`urlSite`): só em `src/app/core/config/site.config.ts` (valores de exemplo por enquanto). Trocar o domínio ali atualiza canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml` e `llms.txt`.
+- SEO (title e description) de cada página: `src/app/core/seo/seo.rotas.ts`; as páginas de projeto montam o seu a partir de `PROJETOS` (`portfolio.utils.ts`). O `SeoService` grava title, description, canonical, Open Graph, Twitter Card e o JSON-LD da empresa no HTML de cada rota pré-renderizada.
+- `robots.txt`, `sitemap.xml`, `site.webmanifest` e `llms.txt` são gerados antes de cada build por `scripts/gerar-arquivos-raiz.js` (em `src/gerado/`, fora do git). O texto do `llms.txt` fica em `src/llms.modelo.txt`, com `{{campo}}` para os dados do `site.config.ts`.
+- Projeto novo no portfólio: acrescente `/portfolio/<slug>` em `routes.txt` (vai para o prerender e para o sitemap) e gere a imagem de compartilhamento em `src/assets/img/compartilhado/og/` (veja o README dessa pasta).
 - Cores, fontes e espaçamentos: só em `src/styles/_tokens.scss`. Nenhum outro estilo usa valor literal.
 - Textos e imagens: `src/assets/conteudo/` (imagens sempre com `alt`).
 - Páginas: uma pasta por página em `src/app/features/<página>/`, carregada sob demanda em `src/app/app-routing.module.ts`. Ao criar página nova, acrescente a rota em `routes.txt` para ela ser prerenderizada.

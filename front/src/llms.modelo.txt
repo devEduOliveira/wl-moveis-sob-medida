@@ -1,18 +1,22 @@
-# WL Móveis sob Medida
+# {{nome}}
 
 > Marcenaria que projeta, fabrica e instala móveis planejados sob medida, feitos somente em MDF, do desenho à instalação. Atende cozinhas, quartos, banheiros, closets, escritórios, salas e áreas de serviço. O orçamento é pedido pelo site (formulário com fotos do local) ou pelo WhatsApp.
 
-Informações tiradas do próprio site. Os campos marcados com [PREENCHER] ainda não têm o dado real publicado.
+Informações tiradas do próprio site. Contato, endereço, horário e números vêm da mesma configuração do site (`site.config.ts`), então mudam juntos.
+
+<!-- Modelo: scripts/gerar-arquivos-raiz.js troca cada {{campo}} pelo valor do SITE_CONFIG e grava o llms.txt na raiz do build. -->
 
 ## Sobre a empresa
 
-- Nome: WL Móveis sob Medida
+- Nome: {{nome}}
 - O que faz: móveis planejados sob medida em MDF (a marcenaria trabalha somente com MDF), com projeto, fabricação na oficina própria e instalação.
 - Marcenaria própria: quem desenha o projeto acompanha até a entrega. A oficina é pequena de propósito e cada peça é conferida antes de sair.
-- Área de atendimento: [PREENCHER: cidades e bairros atendidos]
-- Endereço da oficina: [PREENCHER]
-- Horário de atendimento: [PREENCHER]
-- Anos de experiência, projetos entregues e prazo de garantia: [PREENCHER]
+- Área de atendimento: {{areaAtendida}}
+- Endereço da oficina: {{endereco}}
+- Horário de atendimento: {{horario}}
+- Anos de experiência: {{numeros.anosExperiencia}}
+- Projetos entregues: {{numeros.projetosEntregues}}
+- Garantia: {{numeros.garantia}}
 
 ## Tipos de móveis
 
@@ -51,33 +55,33 @@ A marcenaria trabalha somente com MDF. O mostruário do site mostra padrões dos
 
 ## Como pedir orçamento
 
-- Pelo site: formulário em https://wl-moveis-sob-medida.vercel.app/orcamento com nome, telefone ou WhatsApp (com DDD), e-mail (opcional), ambiente, medidas aproximadas, descrição do que precisa e até 6 fotos do local (JPG, PNG ou WebP, até 5 MB cada).
+- Pelo site: formulário em {{urlSite}}/orcamento com nome, telefone ou WhatsApp (com DDD), e-mail (opcional), ambiente, medidas aproximadas, descrição do que precisa e até 6 fotos do local (JPG, PNG ou WebP, até 5 MB cada).
 - Pelo WhatsApp: o mesmo formulário monta a mensagem pronta; as fotos são anexadas na conversa.
 - Depois do pedido: a marcenaria entra em contato para entender o projeto e agendar a medição; o cliente recebe projeto e orçamento sem compromisso.
 
 ## Contato
 
-- Telefone: [PREENCHER]
-- WhatsApp: [PREENCHER]
-- E-mail: [PREENCHER]
-- Instagram: [PREENCHER]
-- Endereço: [PREENCHER]
+- Telefone: {{telefone}}
+- WhatsApp: {{whatsapp}}
+- E-mail: {{email}}
+- Instagram: {{instagram}}
+- Endereço: {{endereco}}
 
 ## Páginas principais
 
-- [Início](https://wl-moveis-sob-medida.vercel.app/inicio): apresentação, projetos recentes, ambientes atendidos, antes e depois e contato.
-- [Portfólio](https://wl-moveis-sob-medida.vercel.app/portfolio): projetos entregues, com filtro por ambiente.
-- [Mostruário](https://wl-moveis-sob-medida.vercel.app/mostruario): padrões de MDF e modelos de puxadores.
-- [Sobre](https://wl-moveis-sob-medida.vercel.app/sobre): a marcenaria, as etapas do trabalho e a oficina.
-- [Orçamento](https://wl-moveis-sob-medida.vercel.app/orcamento): formulário de pedido com envio de fotos.
-- [Perguntas frequentes](https://wl-moveis-sob-medida.vercel.app/faq): prazo, materiais, garantia e pagamento.
-- [Contato](https://wl-moveis-sob-medida.vercel.app/inicio#contato): telefone, WhatsApp, e-mail, endereço e horário.
+- [Início]({{urlSite}}/): apresentação, projetos recentes, ambientes atendidos, antes e depois e contato.
+- [Portfólio]({{urlSite}}/portfolio): projetos entregues, com filtro por ambiente.
+- [Mostruário]({{urlSite}}/mostruario): padrões de MDF e modelos de puxadores.
+- [Sobre]({{urlSite}}/sobre): a marcenaria, as etapas do trabalho e a oficina.
+- [Orçamento]({{urlSite}}/orcamento): formulário de pedido com envio de fotos.
+- [Perguntas frequentes]({{urlSite}}/faq): prazo, materiais, garantia e pagamento.
+- [Contato]({{urlSite}}/#contato): telefone, WhatsApp, e-mail, endereço e horário.
 
 ## Projetos do portfólio
 
-- [Quarto de casal em tons de bege](https://wl-moveis-sob-medida.vercel.app/portfolio/quarto-casal): cabeceira em painéis verticais, criado-mudo com gavetas e armários claros.
-- [Cozinha planejada em verde-claro e madeira](https://wl-moveis-sob-medida.vercel.app/portfolio/cozinha-gourmet): armários em verde-claro e tom de madeira, ilha com cooktop e cristaleira iluminada.
-- [Closet amadeirado com LED](https://wl-moveis-sob-medida.vercel.app/portfolio/closet-aberto): cabideiros, gavetões sem puxador aparente e iluminação em LED.
-- [Gabinete de banheiro amadeirado](https://wl-moveis-sob-medida.vercel.app/portfolio/banheiro-amadeirado): gabinete em tom de madeira, com gavetas e nichos abertos, sob bancada branca.
-- [Home office com moldura em LED](https://wl-moveis-sob-medida.vercel.app/portfolio/escritorio-home-office): bancada com gavetas, moldura iluminada em volta da TV e coluna de nichos.
-- [Armários de cozinha em cinza grafite](https://wl-moveis-sob-medida.vercel.app/portfolio/cozinha-armario-grafite): armários com nichos para geladeira e fornos e cristaleira iluminada.
+- [Quarto de casal em tons de bege]({{urlSite}}/portfolio/quarto-casal): cabeceira em painéis verticais, criado-mudo com gavetas e armários claros.
+- [Cozinha planejada em verde-claro e madeira]({{urlSite}}/portfolio/cozinha-gourmet): armários em verde-claro e tom de madeira, ilha com cooktop e cristaleira iluminada.
+- [Closet amadeirado com LED]({{urlSite}}/portfolio/closet-aberto): cabideiros, gavetões sem puxador aparente e iluminação em LED.
+- [Gabinete de banheiro amadeirado]({{urlSite}}/portfolio/banheiro-amadeirado): gabinete em tom de madeira, com gavetas e nichos abertos, sob bancada branca.
+- [Home office com moldura em LED]({{urlSite}}/portfolio/escritorio-home-office): bancada com gavetas, moldura iluminada em volta da TV e coluna de nichos.
+- [Armários de cozinha em cinza grafite]({{urlSite}}/portfolio/cozinha-armario-grafite): armários com nichos para geladeira e fornos e cristaleira iluminada.

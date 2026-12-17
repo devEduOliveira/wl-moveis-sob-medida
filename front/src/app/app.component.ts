@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 
+import { SeoService } from '@core/seo/seo.service';
 import { ThemeService } from '@core/services/theme.service';
 
 @Component({
@@ -7,7 +8,8 @@ import { ThemeService } from '@core/services/theme.service';
   template: '<app-layout></app-layout>',
 })
 export class AppComponent {
-  constructor(tema: ThemeService) {
+  constructor(tema: ThemeService, seo: SeoService) {
     tema.iniciar();
+    seo.iniciar();
   }
 }

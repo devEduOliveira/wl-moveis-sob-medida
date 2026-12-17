@@ -6,7 +6,8 @@
   <div class="container secao__conteudo" [class.secao__conteudo--lado]="layout === 'lado'" [class.secao__conteudo--centro]="layout === 'centro'">
     <header *ngIf="titulo || rotulo" class="secao__cabecalho" appRevelar>
       <p *ngIf="rotulo" class="rotulo-secao">{{ rotulo }}</p>
-      <h2 *ngIf="titulo" class="secao__titulo">{{ titulo }}</h2>
+      <h1 *ngIf="titulo && nivel === 1" class="secao__titulo">{{ titulo }}</h1>
+      <h2 *ngIf="titulo && nivel !== 1" class="secao__titulo">{{ titulo }}</h2>
       <p *ngIf="texto" class="secao__texto">{{ texto }}</p>
     </header>
     <div class="secao__corpo">

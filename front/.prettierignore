@@ -6,3 +6,4 @@ reports/
 .stryker-tmp/
 package-lock.json
 src/estrutura-base.spec.ts
+src/gerado/

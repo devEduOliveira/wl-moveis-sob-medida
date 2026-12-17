@@ -1,20 +1,29 @@
 <div class="accordion">
   <div *ngFor="let item of itens; let i = index" class="accordion__item">
-    <h3 class="accordion__titulo">
-      <button
-        type="button"
-        class="accordion__botao"
-        [id]="prefixo + '-cab-' + i"
-        [attr.aria-expanded]="aberto(i) ? 'true' : 'false'"
-        [attr.aria-controls]="prefixo + '-painel-' + i"
-        (click)="alternar(i)"
-      >
-        <span class="accordion__texto-titulo">{{ item.titulo }}</span>
-        <span class="accordion__icone" aria-hidden="true">{{ aberto(i) ? '−' : '+' }}</span>
-      </button>
-    </h3>
+    <h2 *ngIf="nivel === 2; else h3" class="accordion__titulo">
+      <ng-container *ngTemplateOutlet="cabecalho; context: { $implicit: item, i: i }"></ng-container>
+    </h2>
+    <ng-template #h3>
+      <h3 class="accordion__titulo">
+        <ng-container *ngTemplateOutlet="cabecalho; context: { $implicit: item, i: i }"></ng-container>
+      </h3>
+    </ng-template>
     <div class="accordion__painel" role="region" [id]="prefixo + '-painel-' + i" [attr.aria-labelledby]="prefixo + '-cab-' + i" [hidden]="!aberto(i)">
       <p>{{ item.texto }}</p>
     </div>
   </div>
 </div>
+
+<ng-template #cabecalho let-item let-i="i">
+  <button
+    type="button"
+    class="accordion__botao"
+    [id]="prefixo + '-cab-' + i"
+    [attr.aria-expanded]="aberto(i) ? 'true' : 'false'"
+    [attr.aria-controls]="prefixo + '-painel-' + i"
+    (click)="alternar(i)"
+  >
+    <span class="accordion__texto-titulo">{{ item.titulo }}</span>
+    <span class="accordion__icone" aria-hidden="true">{{ aberto(i) ? '−' : '+' }}</span>
+  </button>
+</ng-template>

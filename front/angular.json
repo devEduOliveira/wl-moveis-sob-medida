@@ -26,7 +26,7 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "aot": true,
-            "assets": ["src/assets", { "glob": "llms.txt", "input": "src", "output": "/" }],
+            "assets": ["src/assets", { "glob": "favicon.ico", "input": "src", "output": "/" }, { "glob": "**/*", "input": "src/gerado", "output": "/" }],
             "styles": ["src/styles/styles.scss"],
             "scripts": []
           },

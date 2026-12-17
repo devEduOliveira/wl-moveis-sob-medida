@@ -1,6 +1,6 @@
 <header class="cabecalho" [class.cabecalho--transparente]="transparente" [class.cabecalho--aberto]="aberto">
   <div class="container cabecalho__conteudo">
-    <a class="cabecalho__marca" routerLink="/inicio" (click)="fechar()"
+    <a class="cabecalho__marca" routerLink="/" (click)="fechar()"
       ><span *ngIf="destaque" class="cabecalho__wl">{{ destaque }}</span
       ><span class="cabecalho__nome">{{ resto }}</span></a
     >

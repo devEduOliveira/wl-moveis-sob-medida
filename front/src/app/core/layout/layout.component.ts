@@ -8,11 +8,11 @@ import { ItemMenu } from '@shared/components/header/header.component';
 
 /** Menu principal do cabeçalho. O botão "Orçamento" fica à parte, no fim do cabeçalho. "Contato" é uma âncora da home. */
 export const ITENS_MENU: ItemMenu[] = [
-  { rotulo: 'Início', rota: '/inicio' },
+  { rotulo: 'Início', rota: '/' },
   { rotulo: 'Portfólio', rota: '/portfolio' },
   { rotulo: 'Mostruário', rota: '/mostruario' },
   { rotulo: 'Sobre', rota: '/sobre' },
-  { rotulo: 'Contato', rota: '/inicio', fragmento: 'contato' },
+  { rotulo: 'Contato', rota: '/', fragmento: 'contato' },
 ];
 
 export const ACAO_ORCAMENTO: ItemMenu = { rotulo: 'Orçamento', rota: '/orcamento' };

@@ -7,6 +7,6 @@ export class IrParaContatoGuard implements CanActivate {
   constructor(private readonly router: Router) {}
 
   canActivate(): UrlTree {
-    return this.router.createUrlTree(['/inicio'], { fragment: 'contato' });
+    return this.router.createUrlTree(['/'], { fragment: 'contato' });
   }
 }
