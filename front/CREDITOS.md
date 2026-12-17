@@ -2,7 +2,7 @@
 
 ## Fotos da WL
 
-São da marcenaria (Instagram do dono): o hero e os serviços da home, a faixa "Peça seu orçamento", tudo em `assets/img/portfolio/`, a foto do topo do Sobre e a `og-image`. Os originais ficam fora do repositório.
+São da marcenaria (Instagram do dono): o hero e os ambientes da home, a faixa "Peça seu orçamento", tudo em `assets/img/portfolio/`, a foto do topo do Sobre e a `og-image`. Os originais ficam fora do repositório.
 
 Versões em **WebP** (qualidade 80) de 480, 960 e 1600 px, sem metadados. Os originais têm de 720 a 1120 px de largura, então as versões maiores que o original são ampliações.
 

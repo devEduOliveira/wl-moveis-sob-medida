@@ -1,6 +1,6 @@
 <div class="vitrine">
   <div class="vitrine__palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltarToque($event)">
-    <picture *ngFor="let s of servicos; let i = index">
+    <picture *ngFor="let s of ambientes; let i = index">
       <source type="image/avif" [attr.srcset]="foto(s.imagem).avif" sizes="(min-width: 1440px) 580px, (min-width: 1024px) 40vw, 90vw" />
       <img
         class="vitrine__foto"
@@ -15,19 +15,19 @@
         loading="lazy"
       />
     </picture>
-    <p class="vitrine__resumo legenda-vidro" aria-hidden="true">{{ servicos[ativo]?.descricao }}</p>
+    <p class="vitrine__resumo legenda-vidro" aria-hidden="true">{{ ambientes[ativo]?.descricao }}</p>
   </div>
 
   <div class="vitrine__coluna">
     <span
       class="vitrine__indicador"
       aria-hidden="true"
-      [style.height.%]="100 / (servicos.length || 1)"
+      [style.height.%]="100 / (ambientes.length || 1)"
       [style.transform]="'translateY(' + ativo * 100 + '%)'"
     ></span>
     <ul #lista class="vitrine__lista" (mouseleave)="soltar()" (focusout)="aoPerderFoco($event, lista)">
       <li
-        *ngFor="let s of servicos; let i = index"
+        *ngFor="let s of ambientes; let i = index"
         class="vitrine__item"
         [class.vitrine__item--ativo]="i === ativo"
         (mouseenter)="apontar(i)"
@@ -37,7 +37,7 @@
           <button type="button" class="vitrine__botao" [attr.aria-pressed]="i === ativo" (click)="escolher(i)">{{ s.titulo }}</button>
         </h3>
         <p class="vitrine__texto">{{ s.descricao }}</p>
-        <a class="servico__link link-linha" [routerLink]="rota" [queryParams]="{ ambiente: s.ambiente }" [attr.aria-label]="'Ver projetos de ' + s.titulo"
+        <a class="ambiente__link link-linha" [routerLink]="rota" [queryParams]="{ ambiente: s.ambiente }" [attr.aria-label]="'Ver projetos de ' + s.titulo"
           >Ver projetos</a
         >
       </li>

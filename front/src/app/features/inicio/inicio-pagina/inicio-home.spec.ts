@@ -96,8 +96,8 @@ describe('Home (Card 2)', () => {
     expect(h1.compareDocumentPosition(primeiroH2) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('os cards de serviço levam ao portfólio já filtrado pelo ambiente (e não existe mais /servicos)', () => {
-    const links = Array.from(raiz.querySelectorAll<HTMLAnchorElement>('app-vitrine-servicos a.servico__link')).map((a) => a.getAttribute('href'));
+  it('os cards de ambiente levam ao portfólio já filtrado pelo ambiente (e não existe mais /servicos)', () => {
+    const links = Array.from(raiz.querySelectorAll<HTMLAnchorElement>('app-vitrine-ambientes a.ambiente__link')).map((a) => a.getAttribute('href'));
     expect(links).toEqual([
       '/portfolio?ambiente=cozinha',
       '/portfolio?ambiente=quarto',
