@@ -4,7 +4,7 @@ import { NavigationStart, Router, RouterModule, Routes, Scroll } from '@angular/
 
 import { SEO_ROTAS } from './core/seo/seo.rotas';
 import { ALTURA_CABECALHO } from '@core/config/layout.config';
-import { IrParaContatoGuard } from './guards/ir-para-contato.guard';
+import { IrParaContatoGuard } from './core/guards/ir-para-contato.guard';
 
 const routes: Routes = [
   // A home mora em `/`. `/inicio` continua funcionando (links antigos), mas redireciona e tem canonical para `/`.
