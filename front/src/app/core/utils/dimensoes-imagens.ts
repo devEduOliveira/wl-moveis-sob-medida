@@ -14,6 +14,7 @@ export const DIMENSOES_IMAGENS: { [nome: string]: [number, number] } = {
   'depoimentos/cozinha-com-ilha-exemplo': [1600, 1066],
   'depoimentos/escritorio-com-estante-exemplo': [1600, 2400],
   'home/hero/cozinha-planejada-verde-com-ilha': [1600, 1279],
+  'home/hero/cozinha-planejada-verde-com-ilha-retrato': [720, 1281],
   'home/orcamento/closet-amadeirado-led-faixa': [1600, 900],
   'home/servicos/armario-cozinha-grafite-cristaleira': [1600, 1600],
   'home/servicos/closet-amadeirado-led': [1600, 1600],

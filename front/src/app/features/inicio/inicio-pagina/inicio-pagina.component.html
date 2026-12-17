@@ -1,7 +1,9 @@
 <section class="hero" aria-labelledby="hero-titulo">
-  <!-- Imagem principal da home: a única com fetchpriority. Com object-fit: cover em 100vh, no celular em pé ela é desenhada
-       com ~125vh de largura (a foto tem proporção 5:4). -->
+  <!-- Foto principal da home (fetchpriority alto). No celular em pé vai o recorte em retrato: a foto de paisagem, com
+       object-fit: cover em 100vh, seria desenhada com ~125vh de largura e precisaria de um arquivo bem maior. -->
   <picture>
+    <source media="(max-aspect-ratio: 2/3)" type="image/avif" [attr.srcset]="foto(hero.imagemRetrato).avif" sizes="(max-aspect-ratio: 9/16) 57vh, 100vw" />
+    <source media="(max-aspect-ratio: 2/3)" type="image/webp" [attr.srcset]="foto(hero.imagemRetrato).webp" sizes="(max-aspect-ratio: 9/16) 57vh, 100vw" />
     <source type="image/avif" [attr.srcset]="foto(hero.imagem).avif" sizes="(max-aspect-ratio: 5/4) 125vh, 100vw" />
     <img
       class="hero__imagem"
