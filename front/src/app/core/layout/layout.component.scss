@@ -20,3 +20,30 @@
 .conteudo--sob-topo {
   padding-top: 0;
 }
+
+// O <main> recebe foco pelo "pular para o conteúdo"; sem contorno, porque ele não é um controle.
+.conteudo:focus {
+  outline: none;
+}
+
+// "Pular para o conteúdo": fora da tela até receber o foco do teclado; aí aparece no canto, sobre o cabeçalho.
+.pular {
+  position: fixed;
+  top: var(--esp-2);
+  left: var(--esp-2);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-m);
+  padding: 0 var(--esp-4);
+  background: var(--cor-marca);
+  color: var(--cor-sobre-escuro);
+  font-size: var(--fs-controle);
+  font-weight: var(--peso-semi);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--esp-4)));
+}
+
+.pular:focus {
+  transform: none;
+}
