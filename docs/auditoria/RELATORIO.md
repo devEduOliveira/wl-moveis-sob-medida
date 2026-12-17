@@ -4,6 +4,8 @@ Data: 16/12/2026 · Commit auditado: `977429c` (main) · Escopo: `front/` (Angul
 
 **Como foi medido.** Não havia URL de produção: a URL configurada no projeto (`wl-moveis-sob-medida.vercel.app`) responde `404 DEPLOYMENT_NOT_FOUND`. Por isso rodei o build de produção com prerender (`npm run prerender`, Node 16, igual ao CI) e servi o `dist/` com um servidor estático que entrega brotli/gzip pré-comprimidos, cache imutável nos arquivos com hash, `no-cache` no HTML e URLs limpas, como uma hospedagem bem configurada. Ferramentas: Playwright 1.57 com Chrome 143, Lighthouse 12, axe-core 4, gitleaks, npm audit/outdated e depcheck. Tudo o que foi gerado está nesta pasta (`auditoria/`).
 
+**Atualização (rodada mobile, PRs #22 a #25):** o antes/depois do Lighthouse por rota, as capturas novas e o que ficou abaixo da meta estão na [seção 13](#13-rodada-mobile).
+
 ---
 
 ## 1. Resumo executivo
@@ -536,5 +538,90 @@ Essas duas mudanças (o `llms.txt` novo e a linha no `angular.json`) são as ún
 | `auditoria/lighthouse/` | 30 relatórios (HTML e JSON, mobile e desktop por rota) + `resumo.json` |
 | `auditoria/dados-visuais.json` | Medições por rota e resolução (scroll, alvos, imagens, bytes, fontes, H1, axe) |
 | `auditoria/npm-audit.json` | Saída completa do `npm audit` |
+| `auditoria/rodada-mobile/capturas/<largura>/<rota>.jpg` | Capturas da rodada mobile (seção 13), em 360, 390, 414 e 768 px |
 
 A pasta `auditoria/` tem ~155 MB (capturas e relatórios do Lighthouse). Se não for para o repositório público, coloque `auditoria/` no `.gitignore`.
+
+---
+
+## 13. Rodada mobile
+
+Data: 16/12/2026. Ponto de partida: a `dev` antes do PR #22. Ponto de chegada: a `dev` depois do PR #25 (`6252d7b`). Medição igual à da seção 5: build de produção com prerender, servido com brotli/gzip e cache, e Lighthouse 12 com o throttling padrão (mobile: Moto G Power, 4G lento, CPU 4×; desktop: preset desktop). Cada número é a mediana de 3 execuções por rota e modo.
+
+Ficou de fora, porque já tem issue: formulário de orçamento, dados de contato, depoimentos e fotos fictícios, back-end, upgrade do Angular/Node e domínio.
+
+### 13.1 PRs
+
+| PR | O que mudou |
+|---|---|
+| [#22 feature/seo](https://github.com/devEduOliveira/wl-moveis-sob-medida/pull/22) | Title, description, canonical, Open Graph e Twitter Card por rota, já no HTML pré-renderizado. JSON-LD `LocalBusiness` + `HomeAndConstructionBusiness`. `robots.txt`, `sitemap.xml`, `site.webmanifest` e `llms.txt` gerados no build a partir de uma URL base só. Favicons. A raiz `/` passa a ser a home pré-renderizada, `/inicio` e `/contato` redirecionam com canonical para `/`, e há uma página 404 de verdade. Um H1 por página. |
+| [#23 feature/mobile-performance](https://github.com/devEduOliveira/wl-moveis-sob-medida/pull/23) | Fontes no próprio domínio com preload. CSS crítico inline. Imagens em AVIF e WebP com `srcset` (480 a 1600 px) e recorte retrato para o hero no celular. Vídeo só toca sozinho no desktop. Bootstrap depois do primeiro paint. Budgets de bundle. |
+| [#24 feature/mobile-ux](https://github.com/devEduOliveira/wl-moveis-sob-medida/pull/24) | Alvos de toque de 44 px. Menu com Esc, foco preso e `inert` no fundo. Link "pular para o conteúdo". Botão do WhatsApp que não cobre controles e some enquanto se digita. Carrosséis com listeners passivos e `overscroll-behavior`. Hero com `100svh`. |
+| [#25 feature/codigo-limpeza](https://github.com/devEduOliveira/wl-moveis-sob-medida/pull/25) | Sai o código morto do template (auth, pipe, enum, diretiva, interceptors). Sai `@angular/animations`. Saem 48 imagens duplicadas (1,6 MB). Os restos de "Serviços" ganham o nome de ambientes. `CUSTOM_ELEMENTS_SCHEMA` fica só no comparador. Altura do cabeçalho numa constante só. |
+
+### 13.2 Lighthouse mobile por rota (antes → depois)
+
+Metas: Performance ≥ 90, LCP < 2,5 s, CLS < 0,1, Acessibilidade, Boas práticas e SEO ≥ 95. `/404` e `/contato` ficam de fora: a primeira não é indexada, e a segunda redireciona para a home.
+
+| Rota | Modo | Perf. | Acess. | Boas práticas | SEO | FCP | LCP | TBT | CLS | Peso |
+|---|---|---|---|---|---|---|---|---|---|---|
+| / | mobile | 89 → **94** | 96 → **100** | 96 → **100** | 91 → **100** | 2,4 s → **0,6 s** | 3,2 s → **3,0 s** | 104 ms → **36 ms** | 0,046 → **0,000** | 915 KB → **602 KB** |
+| /inicio | mobile | 81 → **94** | 96 → **100** | 96 → **100** | 91 → **100** | 1,5 s → **0,6 s** | 4,8 s → **3,0 s** | 108 ms → **65 ms** | 0,000 | 927 KB → **602 KB** |
+| /portfolio | mobile | 83 → **99** | 96 → **100** | 96 → **100** | 91 → **100** | 1,5 s → **0,6 s** | 4,5 s → **2,3 s** | 83 ms → **35 ms** | 0,000 | 671 KB → **485 KB** |
+| /portfolio/quarto-casal | mobile | 90 → **99** | 100 | 96 → **100** | 91 → **100** | 2,4 s → **0,6 s** | 3,2 s → **2,2 s** | 74 ms → **23 ms** | 0,000 | 336 KB → **261 KB** |
+| /portfolio/cozinha-gourmet | mobile | 98 → **99** | 100 | 96 → **100** | 91 → **100** | 1,5 s → **0,6 s** | 2,2 s | 49 ms → **3 ms** | 0,000 | 226 KB → **213 KB** |
+| /portfolio/closet-aberto | mobile | 89 → **98** | 100 | 96 → **100** | 91 → **100** | 2,4 s → **0,6 s** | 3,1 s → **2,3 s** | 144 ms → **19 ms** | 0,000 | 263 KB → **224 KB** |
+| /portfolio/banheiro-amadeirado | mobile | 89 → **98** | 100 | 96 → **100** | 91 → **100** | 2,6 s → **0,6 s** | 3,3 s → **2,3 s** | 79 ms → **21 ms** | 0,000 | 337 KB → **259 KB** |
+| /portfolio/escritorio-home-office | mobile | 91 → **99** | 100 | 96 → **100** | 91 → **100** | 2,6 s → **0,6 s** | 2,9 s → **2,0 s** | 51 ms → **21 ms** | 0,000 | 225 KB → **208 KB** |
+| /portfolio/cozinha-armario-grafite | mobile | 92 → **99** | 100 | 96 → **100** | 91 → **100** | 2,6 s → **0,6 s** | 2,8 s → **2,0 s** | 0 ms → **11 ms** | 0,000 | 209 KB → **203 KB** |
+| /mostruario | mobile | 93 → **100** | 96 → **100** | 96 → **100** | 90 → **100** | 2,4 s → **0,6 s** | 2,7 s → **1,4 s** | 12 ms → **16 ms** | 0,000 | 178 KB → **190 KB** |
+| /sobre | mobile | 91 → **99** | 100 | 96 → **100** | 91 → **100** | 2,4 s → **0,6 s** | 2,9 s → **2,1 s** | 145 ms → **27 ms** | 0,000 | 227 KB → **219 KB** |
+| /orcamento | mobile | 96 → **100** | 100 | 96 → **100** | 90 → **100** | 1,9 s → **0,6 s** | 2,4 s → **1,4 s** | 97 ms → **16 ms** | 0,000 | 180 KB → **190 KB** |
+| /depoimentos | mobile | 89 → **99** | 100 | 96 → **100** | 91 → **100** | 2,9 s → **0,6 s** | 3,0 s → **2,1 s** | 23 ms → **8 ms** | 0,000 | 249 KB → **224 KB** |
+| /faq | mobile | 90 → **100** | 100 | 96 → **100** | 90 → **100** | 2,8 s → **0,6 s** | 2,9 s → **1,4 s** | 0 ms → **28 ms** | 0,000 | 172 KB → **182 KB** |
+
+### 13.3 Lighthouse desktop por rota (antes → depois)
+
+O desktop não podia piorar. Todas as rotas foram a 100 em todas as categorias.
+
+| Rota | Modo | Perf. | Acess. | Boas práticas | SEO | FCP | LCP | TBT | CLS | Peso |
+|---|---|---|---|---|---|---|---|---|---|---|
+| / | desktop | 97 → **100** | 96 → **100** | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 1,0 s → **0,6 s** | 0 ms | 0,056 → **0,000** | 934 KB → **558 KB** |
+| /inicio | desktop | 98 → **100** | 96 → **100** | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 1,0 s → **0,6 s** | 0 ms | 0,000 | 944 KB → **575 KB** |
+| /portfolio | desktop | 99 → **100** | 96 → **100** | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,9 s → **0,7 s** | 0 ms | 0,000 | 481 KB → **434 KB** |
+| /portfolio/quarto-casal | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,000 | 422 KB → **293 KB** |
+| /portfolio/cozinha-gourmet | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,001 → **0,000** | 262 KB → **231 KB** |
+| /portfolio/closet-aberto | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,000 | 335 KB → **251 KB** |
+| /portfolio/banheiro-amadeirado | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,001 → **0,000** | 426 KB → **293 KB** |
+| /portfolio/escritorio-home-office | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,000 | 264 KB → **221 KB** |
+| /portfolio/cozinha-armario-grafite | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,000 | 233 KB → **213 KB** |
+| /mostruario | desktop | 99 → **100** | 96 → **100** | 96 → **100** | 90 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,000 | 180 KB → **190 KB** |
+| /sobre | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,8 s → **0,2 s** | 0,8 s → **0,5 s** | 0 ms | 0,000 | 244 KB → **214 KB** |
+| /orcamento | desktop | 100 | 100 | 96 → **100** | 90 → **100** | 0,5 s → **0,2 s** | 0,5 s | 0 ms | 0,012 → **0,000** | 180 KB → **190 KB** |
+| /depoimentos | desktop | 99 → **100** | 100 | 96 → **100** | 91 → **100** | 0,6 s → **0,2 s** | 0,6 s → **0,5 s** | 0 ms | 0,054 → **0,000** | 204 KB → **202 KB** |
+| /faq | desktop | 100 | 100 | 96 → **100** | 90 → **100** | 0,7 s → **0,2 s** | 0,7 s → **0,5 s** | 0 ms | 0,001 → **0,000** | 172 KB → **182 KB** |
+
+Nas três rotas sem foto acima da dobra (`/mostruario`, `/orcamento`, `/faq`), o peso sobe cerca de 10 KB. São as fontes, que antes vinham do Google Fonts e não entravam na conta da página, e agora ficam no próprio domínio. Com isso, o FCP caiu de 1,9–2,8 s para 0,6 s.
+
+### 13.4 Capturas (360, 390, 414 e 768 px)
+
+São capturas de página inteira do build final, em `auditoria/rodada-mobile/capturas/<largura>/<rota>.jpg`, com o menu aberto em `menu-aberto.jpg` (só nas larguras de celular). Em todas as rotas e larguras: nada sai da lateral da tela, os alvos de toque têm pelo menos 44 px (fora o checkbox do orçamento), e o botão do WhatsApp não cobre setas nem links.
+
+| Rota | | | | |
+|---|---|---|---|---|
+| `inicio` | [360](rodada-mobile/capturas/360/inicio.jpg) | [390](rodada-mobile/capturas/390/inicio.jpg) | [414](rodada-mobile/capturas/414/inicio.jpg) | [768](rodada-mobile/capturas/768/inicio.jpg) |
+| `portfolio` | [360](rodada-mobile/capturas/360/portfolio.jpg) | [390](rodada-mobile/capturas/390/portfolio.jpg) | [414](rodada-mobile/capturas/414/portfolio.jpg) | [768](rodada-mobile/capturas/768/portfolio.jpg) |
+| `portfolio-quarto-casal` | [360](rodada-mobile/capturas/360/portfolio-quarto-casal.jpg) | [390](rodada-mobile/capturas/390/portfolio-quarto-casal.jpg) | [414](rodada-mobile/capturas/414/portfolio-quarto-casal.jpg) | [768](rodada-mobile/capturas/768/portfolio-quarto-casal.jpg) |
+| `mostruario` | [360](rodada-mobile/capturas/360/mostruario.jpg) | [390](rodada-mobile/capturas/390/mostruario.jpg) | [414](rodada-mobile/capturas/414/mostruario.jpg) | [768](rodada-mobile/capturas/768/mostruario.jpg) |
+| `sobre` | [360](rodada-mobile/capturas/360/sobre.jpg) | [390](rodada-mobile/capturas/390/sobre.jpg) | [414](rodada-mobile/capturas/414/sobre.jpg) | [768](rodada-mobile/capturas/768/sobre.jpg) |
+| `orcamento` | [360](rodada-mobile/capturas/360/orcamento.jpg) | [390](rodada-mobile/capturas/390/orcamento.jpg) | [414](rodada-mobile/capturas/414/orcamento.jpg) | [768](rodada-mobile/capturas/768/orcamento.jpg) |
+| `depoimentos` | [360](rodada-mobile/capturas/360/depoimentos.jpg) | [390](rodada-mobile/capturas/390/depoimentos.jpg) | [414](rodada-mobile/capturas/414/depoimentos.jpg) | [768](rodada-mobile/capturas/768/depoimentos.jpg) |
+| `faq` | [360](rodada-mobile/capturas/360/faq.jpg) | [390](rodada-mobile/capturas/390/faq.jpg) | [414](rodada-mobile/capturas/414/faq.jpg) | [768](rodada-mobile/capturas/768/faq.jpg) |
+| `404` | [360](rodada-mobile/capturas/360/404.jpg) | [390](rodada-mobile/capturas/390/404.jpg) | [414](rodada-mobile/capturas/414/404.jpg) | [768](rodada-mobile/capturas/768/404.jpg) |
+
+### 13.5 O que ficou abaixo da meta, e por quê
+
+- **LCP mobile de `/` e `/inicio`: 3,0 s (meta 2,5 s).** A Performance passa (94), mas o LCP simulado não. O Lighthouse estima o LCP com um modelo (Lantern) que soma todas as requisições abertas antes do maior paint: o CSS, as fontes, o JS do Angular e a foto do hero (no celular, o recorte retrato em AVIF de 480 px, com 11 KB e `fetchpriority="high"`). Num Chrome de verdade, com a mesma limitação de rede e CPU, o LCP medido foi igual ao FCP (cerca de 0,4 s), porque o hero já vem pronto no HTML pré-renderizado. Para baixar o número simulado ainda mais, seria preciso adiar o JS do Angular para depois do LCP, e o caminho certo para isso é a hidratação do Angular 16+. O upgrade está fora do escopo, porque já tem issue própria. Entre execuções, a home varia de 2,5 a 3,0 s.
+- **Checkbox de consentimento do orçamento (24 × 24 px).** Fica abaixo dos 44 px do resto do site. O formulário tem issue própria, por isso o checkbox não foi mexido. O Lighthouse não reclama, porque 24 px é o mínimo do WCAG 2.2 AA.
+- **Vão abaixo do comparador antes/depois em `/portfolio` no celular.** O trilho do carrossel tem a altura do par mais alto (o da cozinha, em retrato), e os pares em paisagem deixam espaço vazio embaixo. Isso já acontecia antes desta rodada (mesmas medidas, 453 px de trilho e 267 px de quadro a 390 px de largura) e não mexe com CLS, porque a altura é fixa desde o primeiro paint. Corrigir exige mudar o layout do carrossel, e esta rodada não mudou comportamento visual que não fosse de toque ou acessibilidade.
+- **Fotos e textos de exemplo.** As capturas mostram os dados fictícios de contato e os depoimentos de exemplo. Os dois têm issue própria.
