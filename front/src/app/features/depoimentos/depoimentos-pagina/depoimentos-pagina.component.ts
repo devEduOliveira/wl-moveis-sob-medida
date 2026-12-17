@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { srcsetImagem } from '@core/utils/imagem.util';
+import { imagemResponsiva } from '@core/utils/imagem.util';
 import { DEPOIMENTOS_PAGINA } from '../depoimentos.conteudo';
 
 @Component({
@@ -11,5 +11,5 @@ import { DEPOIMENTOS_PAGINA } from '../depoimentos.conteudo';
 })
 export class DepoimentosPaginaComponent {
   readonly depoimentos = DEPOIMENTOS_PAGINA;
-  readonly srcset = srcsetImagem;
+  readonly foto = imagemResponsiva;
 }

@@ -70,6 +70,11 @@ img {
   height: auto;
 }
 
+/* <picture> só escolhe o formato (AVIF ou WebP): não cria caixa, e o <img> continua sendo filho direto do layout. */
+picture {
+  display: contents;
+}
+
 button,
 input,
 select,

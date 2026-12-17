@@ -1,16 +1,20 @@
 <div class="visor" role="group" aria-roledescription="carrossel" [attr.aria-label]="'Fotos do projeto ' + titulo">
   <div class="visor__palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltarToque($event)">
-    <img
-      *ngFor="let f of fotos; let i = index"
-      class="visor__foto"
-      [class.visor__foto--ativa]="i === atual"
-      [src]="f.src"
-      [attr.srcset]="srcset(f.src) || null"
-      sizes="100vw"
-      [alt]="f.alt"
-      [attr.aria-hidden]="i === atual ? null : 'true'"
-      [attr.loading]="i === 0 ? null : 'lazy'"
-    />
+    <picture *ngFor="let f of fotos; let i = index">
+      <source type="image/avif" [attr.srcset]="foto(f.src).avif" sizes="100vw" />
+      <img
+        class="visor__foto"
+        [class.visor__foto--ativa]="i === atual"
+        [src]="f.src"
+        [attr.srcset]="foto(f.src).webp"
+        sizes="100vw"
+        [attr.width]="foto(f.src).largura"
+        [attr.height]="foto(f.src).altura"
+        [alt]="f.alt"
+        [attr.aria-hidden]="i === atual ? null : 'true'"
+        [attr.loading]="i === 0 ? null : 'lazy'"
+      />
+    </picture>
 
     <ng-container *ngIf="fotos.length > 1">
       <button type="button" class="visor__seta visor__seta--ant legenda-vidro" aria-label="Foto anterior" (click)="ir(atual - 1)">
@@ -43,7 +47,18 @@
           [attr.aria-current]="i === atual ? 'true' : null"
           (click)="ir(i)"
         >
-          <img [src]="f.src" [attr.srcset]="srcset(f.src) || null" sizes="160px" alt="" loading="lazy" />
+          <picture>
+            <source type="image/avif" [attr.srcset]="foto(f.src).avif" sizes="(min-width: 768px) 160px, 24vw" />
+            <img
+              [src]="f.src"
+              [attr.srcset]="foto(f.src).webp"
+              sizes="(min-width: 768px) 160px, 24vw"
+              [attr.width]="foto(f.src).largura"
+              [attr.height]="foto(f.src).altura"
+              alt=""
+              loading="lazy"
+            />
+          </picture>
         </button>
       </li>
     </ul>

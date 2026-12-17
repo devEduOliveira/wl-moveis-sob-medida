@@ -1,5 +1,17 @@
 <div class="hero">
-  <img class="hero__foto" [src]="hero.foto.src" [attr.srcset]="srcset(hero.foto.src) || null" sizes="100vw" [alt]="hero.foto.alt" />
+  <!-- No celular a faixa tem altura fixa e a foto (16:10) é desenhada com ~768px de largura. -->
+  <picture>
+    <source type="image/avif" [attr.srcset]="foto(hero.foto.src).avif" sizes="(max-width: 768px) 768px, 100vw" />
+    <img
+      class="hero__foto"
+      [src]="hero.foto.src"
+      [attr.srcset]="foto(hero.foto.src).webp"
+      sizes="(max-width: 768px) 768px, 100vw"
+      [attr.width]="foto(hero.foto.src).largura"
+      [attr.height]="foto(hero.foto.src).altura"
+      [alt]="hero.foto.alt"
+    />
+  </picture>
   <div class="hero__veu" aria-hidden="true"></div>
   <div class="container hero__corpo">
     <h1 class="hero__titulo">{{ hero.titulo }}</h1>
@@ -32,14 +44,19 @@
 </section>
 
 <section class="container oficina" aria-labelledby="oficina-titulo">
-  <img
-    class="oficina__foto"
-    [src]="oficina.foto.src"
-    [attr.srcset]="srcset(oficina.foto.src) || null"
-    sizes="(min-width: 768px) 50vw, 100vw"
-    [alt]="oficina.foto.alt"
-    loading="lazy"
-  />
+  <picture>
+    <source type="image/avif" [attr.srcset]="foto(oficina.foto.src).avif" sizes="(min-width: 768px) 49vw, 100vw" />
+    <img
+      class="oficina__foto"
+      [src]="oficina.foto.src"
+      [attr.srcset]="foto(oficina.foto.src).webp"
+      sizes="(min-width: 768px) 49vw, 100vw"
+      [attr.width]="foto(oficina.foto.src).largura"
+      [attr.height]="foto(oficina.foto.src).altura"
+      [alt]="oficina.foto.alt"
+      loading="lazy"
+    />
+  </picture>
   <div>
     <h2 id="oficina-titulo" class="oficina__titulo">{{ oficina.titulo }}</h2>
     <p class="oficina__texto">{{ oficina.texto }}</p>

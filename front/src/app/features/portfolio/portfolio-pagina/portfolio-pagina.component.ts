@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { srcsetImagem } from '@core/utils/imagem.util';
+import { imagemResponsiva } from '@core/utils/imagem.util';
 import { Ambiente, Projeto } from '../models/projeto.model';
 import { AMBIENTES, COMPARACOES, LEGENDA_COMPARACAO } from '../portfolio.conteudo';
 import { ambienteValido, filtrarProjetos } from '../portfolio.utils';
@@ -27,7 +27,7 @@ export class PortfolioPaginaComponent {
   readonly legendaComparacao = LEGENDA_COMPARACAO;
   readonly ambiente$: Observable<Ambiente | null>;
   readonly projetos$: Observable<Projeto[]>;
-  readonly srcset = srcsetImagem;
+  readonly foto = imagemResponsiva;
 
   @ViewChild('projetosRaiz') private projetosRaiz?: ElementRef<HTMLElement>;
 

@@ -1,5 +1,19 @@
 <section class="hero" aria-labelledby="hero-titulo">
-  <img class="hero__imagem" [src]="hero.imagem" [attr.srcset]="hero.srcset" sizes="100vw" [alt]="hero.alt" />
+  <!-- Imagem principal da home: a única com fetchpriority. Com object-fit: cover em 100vh, no celular em pé ela é desenhada
+       com ~125vh de largura (a foto tem proporção 5:4). -->
+  <picture>
+    <source type="image/avif" [attr.srcset]="foto(hero.imagem).avif" sizes="(max-aspect-ratio: 5/4) 125vh, 100vw" />
+    <img
+      class="hero__imagem"
+      [src]="hero.imagem"
+      [attr.srcset]="foto(hero.imagem).webp"
+      sizes="(max-aspect-ratio: 5/4) 125vh, 100vw"
+      [attr.width]="foto(hero.imagem).largura"
+      [attr.height]="foto(hero.imagem).altura"
+      [alt]="hero.alt"
+      fetchpriority="high"
+    />
+  </picture>
   <div class="hero__veu" aria-hidden="true"></div>
   <div class="container hero__corpo">
     <div class="hero__principal">
@@ -20,7 +34,19 @@
   <ul class="mural" aria-label="Projetos do portfólio">
     <li *ngFor="let p of portfolio" class="mural__item" appRevelar>
       <a class="mural__link" [routerLink]="p.rota" [attr.aria-label]="'Ver projeto ' + p.titulo + ', ' + p.ambiente">
-        <img class="mural__foto" [src]="p.imagem" [attr.srcset]="srcset(p.imagem) || null" sizes="(min-width: 768px) 50vw, 60vw" [alt]="p.alt" loading="lazy" />
+        <picture>
+          <source type="image/avif" [attr.srcset]="foto(p.imagem).avif" sizes="(min-width: 1440px) 652px, (min-width: 768px) 45vw, 95vw" />
+          <img
+            class="mural__foto"
+            [src]="p.imagem"
+            [attr.srcset]="foto(p.imagem).webp"
+            sizes="(min-width: 1440px) 652px, (min-width: 768px) 45vw, 95vw"
+            [attr.width]="foto(p.imagem).largura"
+            [attr.height]="foto(p.imagem).altura"
+            [alt]="p.alt"
+            loading="lazy"
+          />
+        </picture>
         <span class="mural__legenda legenda-vidro">
           <span class="mural__titulo">{{ p.titulo }}</span>
           <span class="mural__ambiente">{{ p.ambiente }}</span>

@@ -1,16 +1,20 @@
 <div class="vitrine">
   <div class="vitrine__palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltarToque($event)">
-    <img
-      *ngFor="let s of servicos; let i = index"
-      class="vitrine__foto"
-      [class.vitrine__foto--ativa]="i === ativo"
-      [src]="s.imagem"
-      [attr.srcset]="srcset(s.imagem) || null"
-      sizes="(min-width: 1024px) 45vw, 100vw"
-      [alt]="s.alt"
-      [attr.aria-hidden]="i === ativo ? null : 'true'"
-      loading="lazy"
-    />
+    <picture *ngFor="let s of servicos; let i = index">
+      <source type="image/avif" [attr.srcset]="foto(s.imagem).avif" sizes="(min-width: 1440px) 580px, (min-width: 1024px) 40vw, 90vw" />
+      <img
+        class="vitrine__foto"
+        [class.vitrine__foto--ativa]="i === ativo"
+        [src]="s.imagem"
+        [attr.srcset]="foto(s.imagem).webp"
+        sizes="(min-width: 1440px) 580px, (min-width: 1024px) 40vw, 90vw"
+        [attr.width]="foto(s.imagem).largura"
+        [attr.height]="foto(s.imagem).altura"
+        [alt]="s.alt"
+        [attr.aria-hidden]="i === ativo ? null : 'true'"
+        loading="lazy"
+      />
+    </picture>
     <p class="vitrine__resumo legenda-vidro" aria-hidden="true">{{ servicos[ativo]?.descricao }}</p>
   </div>
 

@@ -1,6 +1,6 @@
 import { Component, HostBinding, Input } from '@angular/core';
 
-import { srcsetImagem } from '@core/utils/imagem.util';
+import { imagemResponsiva, ImagemResponsiva } from '@core/utils/imagem.util';
 
 export type SecaoVariante = 'padrao' | 'alternada' | 'destaque';
 
@@ -47,7 +47,7 @@ export class SecaoComponent {
     );
   }
 
-  get srcset(): string {
-    return srcsetImagem(this.imagem);
+  get foto(): ImagemResponsiva {
+    return imagemResponsiva(this.imagem);
   }
 }

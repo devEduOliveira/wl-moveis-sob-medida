@@ -1,7 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, HostListener, Inject, Input, OnChanges, ViewChild } from '@angular/core';
 
-import { srcsetImagem } from '@core/utils/imagem.util';
+import { imagemResponsiva } from '@core/utils/imagem.util';
 import { Imagem } from '../models/projeto.model';
 
 /** Deslize horizontal mínimo (px) sobre a foto para trocar. */
@@ -22,7 +22,7 @@ export class VisorProjetoComponent implements OnChanges {
   @Input() titulo = '';
   @Input() ambiente = '';
 
-  readonly srcset = srcsetImagem;
+  readonly foto = imagemResponsiva;
   atual = 0;
 
   @ViewChild('trilho') private trilho?: ElementRef<HTMLElement>;
