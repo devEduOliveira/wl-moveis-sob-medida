@@ -22,6 +22,8 @@ npm run format -- <arquivos>   # Prettier do projeto
 - Projeto novo no portfólio: acrescente `/portfolio/<slug>` em `routes.txt` (vai para o prerender e para o sitemap) e gere a imagem de compartilhamento em `src/assets/img/compartilhado/og/` (veja o README dessa pasta).
 - Cores, fontes e espaçamentos: só em `src/styles/_tokens.scss`. Nenhum outro estilo usa valor literal.
 - Textos e imagens: `src/assets/conteudo/` (imagens sempre com `alt`).
+- Foto nova: salve em `src/assets/img/<pasta>/<nome>-1600.webp` (ou na maior largura que tiver) e rode `npm i --no-save sharp@0.32 && node scripts/gerar-imagens.js`. O script cria as versões de 480, 720, 960 e 1600 px em WebP e AVIF e atualiza `src/app/core/utils/dimensoes-imagens.ts` (proporção para o `width`/`height`). Nos templates, use `imagemResponsiva()` (`core/utils/imagem.util.ts`) num `<picture>` com `<source type="image/avif">`, `sizes` com a largura em que a foto aparece de verdade e `loading="lazy"` abaixo da dobra. Só a foto do hero da home tem `fetchpriority="high"`.
+- Fontes: os arquivos ficam em `src/assets/fontes/` (Playfair Display e Manrope, latin, licença OFL) e são declarados no `<style>` do `src/index.html`, com `font-display: swap` e `preload`.
 - Páginas: uma pasta por página em `src/app/features/<página>/`, carregada sob demanda em `src/app/app-routing.module.ts`. Ao criar página nova, acrescente a rota em `routes.txt` para ela ser prerenderizada.
 
 ## Como publicar
