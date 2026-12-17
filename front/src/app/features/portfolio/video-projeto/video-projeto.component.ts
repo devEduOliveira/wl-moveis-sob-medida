@@ -1,5 +1,5 @@
 import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Inject, Input, OnDestroy, PLATFORM_ID } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Inject, Input, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import { VideoProjeto } from '../models/projeto.model';
@@ -18,7 +18,7 @@ import { autoplayPermitido, contextoDoNavegador } from './video-projeto.utils';
   styleUrls: ['./video-projeto.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VideoProjetoComponent implements AfterViewInit, OnDestroy {
+export class VideoProjetoComponent implements OnInit, AfterViewInit, OnDestroy {
   @Input() video!: VideoProjeto;
   readonly legenda = LEGENDA_VIDEO;
   carregar = false;
@@ -60,13 +60,15 @@ export class VideoProjetoComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.plataforma)) {
-      return;
+  /** Decide antes da primeira renderização, para o template já nascer com o poster e o botão certos. */
+  ngOnInit(): void {
+    if (isPlatformBrowser(this.plataforma)) {
+      this.automatico = autoplayPermitido(contextoDoNavegador());
     }
-    this.automatico = autoplayPermitido(contextoDoNavegador());
-    if (!this.automatico) {
-      this.cdr.markForCheck();
+  }
+
+  ngAfterViewInit(): void {
+    if (!isPlatformBrowser(this.plataforma) || !this.automatico) {
       return;
     }
     if (typeof IntersectionObserver === 'undefined') {
