@@ -2,32 +2,18 @@ import { HTTP_INTERCEPTORS, HttpClient } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 
-import { AuthService } from '../auth/auth.service';
 import { ApiError } from '@shared/models/api-error.model';
-import { AuthInterceptor } from './auth.interceptor';
 import { ErroInterceptor } from './erro.interceptor';
 import { httpInterceptorProviders } from './index';
 
 describe('interceptors HTTP', () => {
   let cliente: HttpClient;
   let http: HttpTestingController;
-  let token: string | null;
 
   beforeEach(() => {
-    token = null;
     TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      providers: [
-        {
-          provide: AuthService,
-          useValue: {
-            get token() {
-              return token;
-            },
-          },
-        },
-        ...httpInterceptorProviders,
-      ],
+      providers: [...httpInterceptorProviders],
     });
     cliente = TestBed.inject(HttpClient);
     http = TestBed.inject(HttpTestingController);
@@ -35,21 +21,13 @@ describe('interceptors HTTP', () => {
 
   afterEach(() => http.verify());
 
-  it('registra os dois interceptors, na ordem: token primeiro, erro depois', () => {
-    expect(httpInterceptorProviders.map((p) => p.provide)).toEqual([HTTP_INTERCEPTORS, HTTP_INTERCEPTORS]);
-    expect(httpInterceptorProviders.map((p) => p.useClass)).toEqual([AuthInterceptor, ErroInterceptor]);
+  it('registra o interceptor de erro', () => {
+    expect(httpInterceptorProviders.map((p) => p.provide)).toEqual([HTTP_INTERCEPTORS]);
+    expect(httpInterceptorProviders.map((p) => p.useClass)).toEqual([ErroInterceptor]);
     expect(httpInterceptorProviders.every((p) => p.multi)).toBeTrue();
   });
 
-  it('anexa o token como Bearer quando há sessão', () => {
-    token = 'abc';
-    cliente.get('/x').subscribe();
-    const req = http.expectOne('/x');
-    expect(req.request.headers.get('Authorization')).toBe('Bearer abc');
-    req.flush({});
-  });
-
-  it('não manda Authorization sem token', () => {
+  it('não manda Authorization (o site não tem login)', () => {
     cliente.get('/x').subscribe();
     const req = http.expectOne('/x');
     expect(req.request.headers.has('Authorization')).toBeFalse();
