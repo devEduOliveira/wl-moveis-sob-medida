@@ -1,3 +1,4 @@
+<a class="pular" href="#conteudo" (click)="pularParaConteudo($event)">Pular para o conteúdo</a>
 <app-header
   class="topo"
   [marca]="config.site.nome"
@@ -7,10 +8,12 @@
   [sobreHero]="sobreHero"
   (menuAberto)="menuAberto = $event"
 ></app-header>
-<main class="conteudo" [class.conteudo--sob-topo]="sobreHero">
+<!-- Com o menu do celular aberto (tela cheia), o que está atrás fica inerte: nem o Tab nem o leitor de tela chegam lá. -->
+<main id="conteudo" tabindex="-1" class="conteudo" [class.conteudo--sob-topo]="sobreHero" [attr.inert]="menuAberto ? '' : null">
   <router-outlet></router-outlet>
 </main>
 <app-footer
+  [attr.inert]="menuAberto ? '' : null"
   [marca]="config.site.nome"
   [frase]="frase"
   [telefone]="config.site.telefone"
@@ -21,4 +24,6 @@
   [horario]="config.site.horario"
   [copyright]="copyright"
 ></app-footer>
-<app-whatsapp-flutuante [oculto]="menuAberto"></app-whatsapp-flutuante>
+<aside aria-label="Atendimento pelo WhatsApp">
+  <app-whatsapp-flutuante [oculto]="menuAberto"></app-whatsapp-flutuante>
+</aside>

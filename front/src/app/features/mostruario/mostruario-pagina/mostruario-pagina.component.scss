@@ -35,12 +35,15 @@
 
 .abas__lista {
   display: flex;
-  gap: var(--esp-6);
+  gap: var(--esp-4);
+  // as abas têm respiro lateral (alvo de toque): o texto da primeira continua alinhado à margem
+  margin-left: calc(var(--esp-2) * -1);
 }
 
 .aba {
+  min-width: var(--alvo-m);
   min-height: var(--alvo-g);
-  padding: 0;
+  padding: 0 var(--esp-2);
   border: 0;
   border-bottom: calc(var(--borda-largura) * 2) solid transparent;
   background: transparent;
@@ -109,7 +112,9 @@
 }
 
 // Amostra de MDF e foto de puxador ocupam exatamente a mesma caixa (4:5): a ficha se alinha igual nas duas abas.
+// No celular a peça fica no meio do palco (a caixa é mais estreita que a tela).
 .palco__peca {
+  justify-self: center;
   width: 100%;
   max-width: calc(var(--card-min) * 0.85);
 }

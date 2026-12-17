@@ -182,6 +182,9 @@ $tema-padrao: claro;
     --alvo-p: 2.25rem;
     --alvo-m: 2.75rem;
     --alvo-g: 3.5rem;
+    // Faixa da borda direita da tela ocupada pelo botão fixo de WhatsApp (respiro + botão + folga): controles na ponta
+    // direita de uma linha ficam fora dela
+    --reserva-whatsapp: calc(var(--esp-4) + var(--alvo-m) + var(--esp-1) + var(--esp-2));
 
     // Container
     --container-max: 84rem;

@@ -19,9 +19,20 @@
 }
 
 .botao--p {
+  position: relative;
   min-height: var(--alvo-p);
   padding: var(--esp-1) var(--esp-4);
   font-size: var(--fs-rotulo);
+}
+
+// O botão pequeno é desenhado com 36px, mas a área de toque vai a 44px (o mínimo confortável para o dedo).
+.botao--p::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--alvo-p) - var(--alvo-m)) / 2);
+  right: 0;
+  bottom: calc((var(--alvo-p) - var(--alvo-m)) / 2);
+  left: 0;
 }
 
 .botao--m {

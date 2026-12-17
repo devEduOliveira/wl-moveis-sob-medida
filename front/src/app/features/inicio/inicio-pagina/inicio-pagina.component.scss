@@ -10,6 +10,8 @@
   display: flex;
   align-items: flex-end;
   min-height: 100vh;
+  // svh: a altura com as barras do navegador à mostra (no celular, 100vh passa da tela e o texto fica sob a barra)
+  min-height: 100svh;
   overflow: hidden;
   background: var(--cor-marca);
   color: var(--cor-sobre-escuro);

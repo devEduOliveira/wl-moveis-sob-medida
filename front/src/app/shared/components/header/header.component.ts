@@ -1,5 +1,19 @@
-import { DOCUMENT } from '@angular/common';
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Inject, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Inject,
+  Input,
+  NgZone,
+  OnDestroy,
+  OnInit,
+  Output,
+  PLATFORM_ID,
+  ViewChild,
+} from '@angular/core';
 
 import { ThemeService } from '@core/services/theme.service';
 import { linkWhatsapp } from '@core/utils/contato.util';
@@ -18,7 +32,9 @@ const LIMIAR_ROLAGEM = 8;
 
 /**
  * Cabeçalho de uma linha: logo, menu no centro e, à direita, WhatsApp e orçamento. Abaixo de 1024px o menu vira hambúrguer e abre
- * em tela cheia (botão com aria-expanded; Esc fecha e devolve o foco). Com `sobreHero`, começa transparente e fica sólido ao rolar.
+ * em tela cheia (botão com aria-expanded). Com o menu aberto, o Tab circula só dentro do cabeçalho e o Esc fecha de qualquer
+ * lugar da página, devolvendo o foco ao botão. Com `sobreHero`, começa transparente e fica sólido ao rolar.
+ * A rolagem é ouvida fora da zona do Angular (ouvinte passivo): a detecção de mudanças só roda quando o limiar é cruzado.
  */
 @Component({
   selector: 'app-header',
@@ -41,7 +57,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   @ViewChild('botao') private botao?: ElementRef<HTMLButtonElement>;
 
-  constructor(private readonly cdr: ChangeDetectorRef, private readonly temas: ThemeService, @Inject(DOCUMENT) private readonly documento: Document) {}
+  private removerRolagem?: () => void;
+
+  constructor(
+    private readonly cdr: ChangeDetectorRef,
+    private readonly temas: ThemeService,
+    private readonly zona: NgZone,
+    private readonly host: ElementRef<HTMLElement>,
+    @Inject(DOCUMENT) private readonly documento: Document,
+    @Inject(PLATFORM_ID) private readonly plataforma: object
+  ) {}
 
   get temaEscuro(): boolean {
     return this.temas.tema === 'escuro';
@@ -75,13 +100,25 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.aoRolar();
+    if (isPlatformBrowser(this.plataforma)) {
+      const fn = () => {
+        const antes = this.rolado;
+        this.aoRolar();
+        if (this.rolado !== antes) {
+          this.cdr.detectChanges();
+        }
+      };
+      this.zona.runOutsideAngular(() => window.addEventListener('scroll', fn, { passive: true }));
+      this.removerRolagem = () => window.removeEventListener('scroll', fn);
+    }
   }
 
   ngOnDestroy(): void {
+    this.removerRolagem?.();
+    this.documento.removeEventListener('keydown', this.prenderFoco);
     this.travarRolagem(false);
   }
 
-  @HostListener('window:scroll')
   aoRolar(): void {
     this.rolado = typeof window !== 'undefined' && window.pageYOffset > LIMIAR_ROLAGEM;
   }
@@ -101,7 +138,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.definir(false);
   }
 
-  @HostListener('keydown.escape')
+  @HostListener('document:keydown.escape')
   aoEsc(): void {
     if (!this.aberto) {
       return;
@@ -112,9 +149,35 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  /** Com o menu em tela cheia aberto, o Tab dá a volta dentro do cabeçalho em vez de ir para a página escondida atrás. */
+  private readonly prenderFoco = (e: KeyboardEvent): void => {
+    if (e.key !== 'Tab') {
+      return;
+    }
+    const focaveis = Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter(
+      (el) => el.getClientRects().length > 0
+    );
+    if (!focaveis.length) {
+      return;
+    }
+    const primeiro = focaveis[0];
+    const ultimo = focaveis[focaveis.length - 1];
+    const ativo = this.documento.activeElement as HTMLElement | null;
+    const dentro = !!ativo && this.host.nativeElement.contains(ativo);
+    if (!dentro || (e.shiftKey && ativo === primeiro) || (!e.shiftKey && ativo === ultimo)) {
+      e.preventDefault();
+      (e.shiftKey ? ultimo : primeiro).focus();
+    }
+  };
+
   private definir(aberto: boolean): void {
     if (aberto !== this.aberto) {
       this.travarRolagem(aberto);
+      if (aberto) {
+        this.documento.addEventListener('keydown', this.prenderFoco);
+      } else {
+        this.documento.removeEventListener('keydown', this.prenderFoco);
+      }
     }
     this.aberto = aberto;
     this.menuAberto.emit(aberto);

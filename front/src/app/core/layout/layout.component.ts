@@ -1,4 +1,5 @@
-import { Component, OnDestroy } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, Inject, OnDestroy } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -26,7 +27,7 @@ export function rotaDaHome(url: string): boolean {
   return caminho === '' || caminho === '/' || caminho === '/inicio';
 }
 
-/** Casca da aplicação: cabeçalho fixo, a rota, rodapé e o botão de WhatsApp. */
+/** Casca da aplicação: link "pular para o conteúdo", cabeçalho fixo, a rota, rodapé e o botão de WhatsApp (num <aside>). */
 @Component({
   selector: 'app-layout',
   templateUrl: './layout.component.html',
@@ -44,7 +45,7 @@ export class LayoutComponent implements OnDestroy {
 
   private readonly navegacao: Subscription;
 
-  constructor(readonly config: ConfigService, router: Router) {
+  constructor(readonly config: ConfigService, router: Router, @Inject(DOCUMENT) private readonly documento: Document) {
     this.copyright = `© ${ANO_COPYRIGHT} ${config.site.nome || ''}`.trim();
     this.sobreHero = rotaDaHome(router.url);
     this.navegacao = router.events
@@ -54,5 +55,18 @@ export class LayoutComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.navegacao.unsubscribe();
+  }
+
+  /**
+   * "Pular para o conteúdo": leva o foco ao <main>. Sem isso, o href="#conteudo" seria resolvido contra o <base href="/">
+   * e levaria para a home.
+   */
+  pularParaConteudo(evento: Event): void {
+    evento.preventDefault();
+    const main = this.documento.getElementById('conteudo');
+    if (main) {
+      main.focus();
+      main.scrollIntoView();
+    }
   }
 }
