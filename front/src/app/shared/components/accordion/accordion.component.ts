@@ -16,6 +16,8 @@ let proximoId = 0;
 })
 export class AccordionComponent {
   @Input() itens: ItemAccordion[] = [];
+  /** Nível do título de cada item: 2 quando o acordeão vem logo abaixo do H1 da página (sem H2 no meio). */
+  @Input() nivel: 2 | 3 = 3;
 
   constructor(private readonly cdr: ChangeDetectorRef) {}
 
