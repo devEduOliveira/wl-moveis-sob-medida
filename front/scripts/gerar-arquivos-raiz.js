@@ -113,13 +113,32 @@ function gerar() {
   console.log(`Arquivos da raiz gerados em src/gerado: ${Object.keys(arquivos).join(', ')}`);
 }
 
+/**
+ * Com `inlineCritical`, o build do navegador já põe no index.html o CSS crítico da página vazia, e o prerender põe o CSS
+ * crítico da página de verdade logo depois: o primeiro bloco fica repetido. Deixa só o último (o da página).
+ */
+function removerCssCriticoRepetido(html) {
+  const blocos = html.match(/<style>\*\{margin:0[\s\S]*?<\/style>/g) || [];
+  return blocos.slice(0, -1).reduce((h, bloco) => h.replace(bloco, ''), html);
+}
+
+function htmlsPrerenderizados(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) return e.name === 'assets' ? [] : htmlsPrerenderizados(p);
+    return e.name === 'index.html' ? [p] : [];
+  });
+}
+
 function posPrerender() {
+  const paginas = htmlsPrerenderizados(DIST);
+  paginas.forEach((f) => fs.writeFileSync(f, removerCssCriticoRepetido(fs.readFileSync(f, 'utf8'))));
   const origem = path.join(DIST, '404', 'index.html');
   if (!fs.existsSync(origem)) {
     throw new Error('A rota /404 não foi pré-renderizada (confira o routes.txt).');
   }
   fs.copyFileSync(origem, path.join(DIST, '404.html'));
-  console.log('404.html criado a partir de /404.');
+  console.log(`CSS crítico repetido removido de ${paginas.length} páginas; 404.html criado a partir de /404.`);
 }
 
 if (require.main === module) {
@@ -130,4 +149,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { lerSiteConfig, lerRotas, sitemap, robots, manifest, llms };
+module.exports = { lerSiteConfig, lerRotas, sitemap, robots, manifest, llms, removerCssCriticoRepetido };
