@@ -4,11 +4,13 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import { VideoProjeto } from '../models/projeto.model';
 import { LEGENDA_VIDEO } from '../portfolio.conteudo';
+import { autoplayPermitido, contextoDoNavegador } from './video-projeto.utils';
 
 /**
- * Vídeo do projeto (YouTube ou Cloudinary) com autoplay, muted, loop e playsinline.
- * O player só é carregado quando o bloco se aproxima da viewport (IntersectionObserver);
- * até lá fica o poster. Sem IntersectionObserver (ou no servidor) carrega direto no browser.
+ * Vídeo do projeto (YouTube ou Cloudinary), muted, loop e playsinline.
+ * No desktop com rede boa, o player carrega sozinho (com autoplay) quando o bloco se aproxima da viewport; até lá fica o poster.
+ * No celular, com economia de dados, rede 2G/3G ou preferência por menos movimento, nada é baixado até a pessoa tocar em
+ * "Assistir ao vídeo" (o poster usa a versão de 480 px).
  */
 @Component({
   selector: 'app-video-projeto',
@@ -20,6 +22,8 @@ export class VideoProjetoComponent implements AfterViewInit, OnDestroy {
   @Input() video!: VideoProjeto;
   readonly legenda = LEGENDA_VIDEO;
   carregar = false;
+  /** Toca sozinho (desktop com rede boa) ou espera o clique em "Assistir ao vídeo". */
+  automatico = true;
   private observador?: IntersectionObserver;
 
   constructor(
@@ -42,8 +46,27 @@ export class VideoProjetoComponent implements AfterViewInit, OnDestroy {
     return this.video.tipo === 'cloudinary' ? this.video.url : null;
   }
 
+  /** Poster leve (480 px) quando o vídeo não toca sozinho; a versão de 960 px no desktop. */
+  get poster(): string {
+    return this.automatico ? this.video.poster.src : this.video.poster.src.replace(/-960\.webp$/, '-480.webp');
+  }
+
+  /** Clique em "Assistir ao vídeo": carrega o player e começa a tocar. */
+  assistir(): void {
+    this.ativar();
+    const v = this.host.nativeElement.querySelector('video');
+    if (v) {
+      v.play().catch(() => undefined);
+    }
+  }
+
   ngAfterViewInit(): void {
     if (!isPlatformBrowser(this.plataforma)) {
+      return;
+    }
+    this.automatico = autoplayPermitido(contextoDoNavegador());
+    if (!this.automatico) {
+      this.cdr.markForCheck();
       return;
     }
     if (typeof IntersectionObserver === 'undefined') {

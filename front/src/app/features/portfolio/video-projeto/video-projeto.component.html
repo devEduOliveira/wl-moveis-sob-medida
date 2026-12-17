@@ -3,19 +3,20 @@
     <ng-container *ngIf="video.tipo === 'cloudinary'">
       <video
         class="video__player"
-        autoplay
         muted
         loop
         playsinline
         preload="none"
-        [poster]="video.poster.src"
+        [attr.autoplay]="automatico ? '' : null"
+        [controls]="!automatico"
+        [poster]="poster"
         [attr.aria-label]="video.poster.alt"
         [attr.data-src]="urlCloudinary"
         [attr.src]="carregar ? urlCloudinary : null"
       ></video>
     </ng-container>
     <ng-container *ngIf="video.tipo === 'youtube'">
-      <img class="video__poster" [src]="video.poster.src" [alt]="video.poster.alt" loading="lazy" />
+      <img class="video__poster" [src]="poster" [alt]="video.poster.alt" loading="lazy" />
       <iframe
         *ngIf="carregar"
         class="video__player video__player--embed"
@@ -26,6 +27,10 @@
         loading="lazy"
       ></iframe>
     </ng-container>
+    <button *ngIf="!automatico && !carregar" type="button" class="video__assistir" (click)="assistir()">
+      <svg class="video__icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" /></svg>
+      <span>Assistir ao vídeo</span>
+    </button>
   </div>
   <figcaption class="video__legenda">{{ legenda }}</figcaption>
 </figure>

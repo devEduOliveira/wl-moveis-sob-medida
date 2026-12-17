@@ -29,3 +29,33 @@
   color: var(--cor-texto-sec);
   font-size: var(--fs-legenda);
 }
+
+// Botão sobre o poster quando o vídeo não toca sozinho (celular, economia de dados ou rede lenta).
+.video__assistir {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: var(--alvo-m);
+  padding: 0 var(--esp-5);
+  border: 0;
+  background: var(--cor-overlay-forte);
+  color: var(--cor-sobre-escuro);
+  font: inherit;
+  font-weight: var(--peso-semi);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.video__assistir:focus-visible {
+  outline: var(--foco-largura) solid var(--cor-foco-inverso);
+  outline-offset: var(--foco-offset);
+}
+
+.video__icone {
+  width: var(--esp-5);
+  height: var(--esp-5);
+  fill: currentColor;
+}
