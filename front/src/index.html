@@ -17,9 +17,33 @@
     <link rel="icon" href="/assets/icones/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/icones/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <!--
+      Fontes no próprio site (sem a CSS bloqueante do Google Fonts), subset latin. A Playfair Display é o arquivo do Google sem
+      mudanças (tem nome reservado na licença OFL); a Manrope foi cortada nos pesos usados (400-600). As duas aparecem acima da
+      dobra em todas as páginas, por isso o preload. Licenças em assets/fontes/.
+    -->
+    <link rel="preload" href="/assets/fontes/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fontes/manrope-400-600.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: normal;
+        font-weight: 500 600;
+        font-display: swap;
+        src: url('/assets/fontes/playfair-display-latin.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+          U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Manrope';
+        font-style: normal;
+        font-weight: 400 600;
+        font-display: swap;
+        src: url('/assets/fontes/manrope-400-600.woff2') format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+          U+FEFF, U+FFFD;
+      }
+    </style>
   </head>
   <body>
     <app-root></app-root>
