@@ -19,7 +19,6 @@ import { EstrelasComponent } from './components/estrelas/estrelas.component';
 import { ComponentesLayoutModule } from './componentes-layout.module';
 import { MapaSobDemandaComponent } from './components/mapa-sob-demanda/mapa-sob-demanda.component';
 import { SecaoComponent } from './components/secao/secao.component';
-import { AutofocoDirective } from './directives/autofoco.directive';
 import { ControleCampoDirective } from './directives/controle-campo.directive';
 import { ParallaxDirective } from './directives/parallax.directive';
 import { RevelarDirective } from './directives/revelar.directive';
@@ -40,7 +39,6 @@ const DECLARACOES = [
   ChipFiltroComponent,
   SecaoComponent,
   MapaSobDemandaComponent,
-  AutofocoDirective,
   ControleCampoDirective,
   ParallaxDirective,
   RevelarDirective,

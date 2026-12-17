@@ -1,3 +1,3 @@
 # shared/directives
 
-Diretivas de atributo reutilizáveis (`AutofocoDirective`).
+Diretivas de atributo reutilizáveis (`RevelarDirective`, `ParallaxDirective`, `ControleCampoDirective`).
