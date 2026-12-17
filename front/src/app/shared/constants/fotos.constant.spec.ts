@@ -8,8 +8,15 @@ describe('fotos.constant', () => {
     });
   });
 
-  it('antes e depois seguem o mesmo padrão de nome', () => {
+  it('o "antes" tem arquivo próprio; o "depois" usa o arquivo da foto do projeto, com o próprio alt', () => {
     expect(foto('antes-depois/closet/antes').src).toBe('assets/img/antes-depois/closet/antes-960.webp');
-    expect(foto('antes-depois/closet/depois').src).toBe('assets/img/antes-depois/closet/depois-960.webp');
+    expect(foto('antes-depois/closet/depois')).toEqual({
+      src: foto('portfolio/closet-aberto/closet-amadeirado-led-01').src,
+      alt: 'O closet em tom de madeira, com cabideiros, gavetas e iluminação em LED',
+    });
+  });
+
+  it('o hero usa o arquivo da foto da cozinha gourmet', () => {
+    expect(foto('home/hero/cozinha-planejada-verde-com-ilha').src).toBe(foto('portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01').src);
   });
 });

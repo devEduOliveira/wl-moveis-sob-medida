@@ -46,7 +46,20 @@ const DESCRICOES = {
 
 export type NomeFoto = keyof typeof DESCRICOES;
 
+/**
+ * Usos que mostram a mesma foto de outro nome: apontam para o arquivo dele (um arquivo por foto, baixado uma vez só), mas
+ * mantêm o próprio texto alternativo. O "depois" de cada comparativo é a foto 01 do projeto, e o hero é a da cozinha gourmet.
+ */
+const MESMO_ARQUIVO: { [nome in NomeFoto]?: NomeFoto } = {
+  'home/hero/cozinha-planejada-verde-com-ilha': 'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01',
+  'antes-depois/cozinha-1/depois': 'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01',
+  'antes-depois/closet/depois': 'portfolio/closet-aberto/closet-amadeirado-led-01',
+  'antes-depois/banheiro/depois': 'portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-01',
+  'antes-depois/escritorio/depois': 'portfolio/escritorio-home-office/home-office-painel-led-01',
+  'antes-depois/cozinha-2/depois': 'portfolio/cozinha-armario-grafite/armario-cozinha-grafite-cristaleira-01',
+};
+
 /** Foto do catálogo, pronta para `[src]` e `[alt]` (a versão de 960px). */
 export function foto(nome: NomeFoto): FotoCatalogo {
-  return { src: caminhoImagem(nome), alt: DESCRICOES[nome] };
+  return { src: caminhoImagem(MESMO_ARQUIVO[nome] || nome), alt: DESCRICOES[nome] };
 }
