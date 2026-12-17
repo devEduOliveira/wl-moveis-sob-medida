@@ -7,7 +7,6 @@ import { AccordionComponent } from './components/accordion/accordion.component';
 import { AntesDepoisComponent } from './components/antes-depois/antes-depois.component';
 import { BadgeAmbienteComponent } from './components/badge-ambiente/badge-ambiente.component';
 import { BlocoContatoComponent } from './components/bloco-contato/bloco-contato.component';
-import { BotaoComponent } from './components/botao/botao.component';
 import { CarrosselFocoComponent } from './components/carrossel-foco/carrossel-foco.component';
 import { CampoComponent } from './components/campo/campo.component';
 import { CarrosselAntesDepoisComponent } from './components/carrossel-antes-depois/carrossel-antes-depois.component';
@@ -28,7 +27,6 @@ import { RotuloStatusPipe } from './pipes/rotulo-status.pipe';
 
 const DECLARACOES = [
   EstadoVazioComponent,
-  BotaoComponent,
   CampoComponent,
   CarrosselFocoComponent,
   CarrosselAntesDepoisComponent,
