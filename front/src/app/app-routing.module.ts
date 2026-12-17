@@ -3,6 +3,7 @@ import { Inject, NgModule, PLATFORM_ID } from '@angular/core';
 import { NavigationStart, Router, RouterModule, Routes, Scroll } from '@angular/router';
 
 import { SEO_ROTAS } from './core/seo/seo.rotas';
+import { ALTURA_CABECALHO } from '@core/config/layout.config';
 import { IrParaContatoGuard } from './guards/ir-para-contato.guard';
 
 const routes: Routes = [
@@ -42,9 +43,6 @@ const routes: Routes = [
     data: { seo: SEO_ROTAS.naoEncontrada },
   },
 ];
-
-/** Altura do cabeçalho fixo (--altura-header), descontada ao rolar até uma âncora. */
-const ALTURA_CABECALHO = 72;
 
 @NgModule({
   imports: [

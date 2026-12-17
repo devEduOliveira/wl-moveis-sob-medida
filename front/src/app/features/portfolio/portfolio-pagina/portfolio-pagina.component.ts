@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
+import { ALTURA_CABECALHO } from '@core/config/layout.config';
 import { imagemResponsiva } from '@core/utils/imagem.util';
 import { Ambiente, Projeto } from '../models/projeto.model';
 import { AMBIENTES, COMPARACOES, LEGENDA_COMPARACAO } from '../portfolio.conteudo';
@@ -48,7 +49,7 @@ export class PortfolioPaginaComponent {
   filtrar(ambiente: Ambiente | null): void {
     const antes = this.rolagem.getScrollPosition()[1];
     const raiz = this.projetosRaiz?.nativeElement;
-    const inicioGrid = raiz ? raiz.getBoundingClientRect().top + antes - raiz.ownerDocument.documentElement.clientTop - 72 : antes;
+    const inicioGrid = raiz ? raiz.getBoundingClientRect().top + antes - raiz.ownerDocument.documentElement.clientTop - ALTURA_CABECALHO : antes;
     this.router
       .navigate([], { relativeTo: this.route, queryParams: { ambiente }, queryParamsHandling: 'merge' })
       .then(() => this.rolagem.scrollToPosition([0, Math.min(antes, Math.max(0, inicioGrid))]));
