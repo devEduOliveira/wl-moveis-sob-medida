@@ -25,7 +25,6 @@
     "serve:ssr": "ng run wl-moveis-sob-medida-front:serve-ssr"
   },
   "dependencies": {
-    "@angular/animations": "11.2.14",
     "@angular/common": "11.2.14",
     "@angular/compiler": "11.2.14",
     "@angular/core": "11.2.14",
