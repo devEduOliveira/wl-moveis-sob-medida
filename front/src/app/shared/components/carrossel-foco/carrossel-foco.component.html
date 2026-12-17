@@ -1,16 +1,14 @@
 <div class="carrossel" role="group" aria-roledescription="carrossel" [attr.aria-label]="rotulo || null">
-  <div *ngIf="palco && itens.length" class="container palco" data-teste="carrossel-palco" (touchstart)="aoTocar($event)" (touchend)="aoSoltar($event)">
+  <div *ngIf="palco && itens.length" class="container palco" data-teste="carrossel-palco">
     <ng-container *ngTemplateOutlet="palco; context: contexto(itens[foco] || itens[0], foco)"></ng-container>
   </div>
 
-  <ul #trilho class="trilho" (scroll)="aoRolar()" (keydown)="aoTeclar($event)">
+  <ul #trilho class="trilho" (keydown)="aoTeclar($event)">
     <li
       #elemento
       *ngFor="let item of itens; let i = index"
       class="item"
       [class.item--foco]="i === foco"
-      role="group"
-      aria-roledescription="item"
       [attr.aria-label]="i + 1 + ' de ' + total"
       [attr.tabindex]="i === foco ? 0 : -1"
       (mousemove)="aoMoverMouse($event, i)"

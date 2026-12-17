@@ -8,6 +8,7 @@ import {
   ElementRef,
   Inject,
   Input,
+  NgZone,
   OnDestroy,
   PLATFORM_ID,
   QueryList,
@@ -31,7 +32,8 @@ const DESLIZE_MINIMO = 40;
 /**
  * Carrossel com foco: o item em foco aparece grande no palco, com a sua ficha ao lado; no trilho abaixo, os outros ficam menores e apagados.
  * - Mouse: passar o mouse sobre uma miniatura põe o item em foco; clicar centraliza.
- * - Toque: deslizar o trilho (o item que para no centro ganha o foco) ou o próprio palco.
+ * - Toque: deslizar o trilho (o item que para no centro ganha o foco) ou o próprio palco. Rolagem e toque são ouvidos fora da zona do
+ *   Angular e como passivos: o deslize não espera a detecção de mudanças, que só roda quando o item em foco muda.
  * - Teclado: setas esquerda/direita, Home e End movem o foco (um item por vez, com tabulação só no item em foco); as setas da tela fazem o mesmo.
  * A miniatura vem do primeiro `<ng-template let-item>` projetado (recebe `foco` e `indice`) e o palco, do `<ng-template #palco let-item>`.
  */
@@ -59,7 +61,14 @@ export class CarrosselFocoComponent<T = unknown> implements AfterViewInit, OnDes
   private ultimoY = -1;
   private inicioToque: number | null = null;
 
-  constructor(private readonly cdr: ChangeDetectorRef, @Inject(PLATFORM_ID) private readonly plataforma: object) {}
+  private readonly removedores: Array<() => void> = [];
+
+  constructor(
+    private readonly cdr: ChangeDetectorRef,
+    private readonly zona: NgZone,
+    private readonly host: ElementRef<HTMLElement>,
+    @Inject(PLATFORM_ID) private readonly plataforma: object
+  ) {}
 
   ngAfterViewInit(): void {
     this.foco = this.limitar(this.inicial);
@@ -67,10 +76,26 @@ export class CarrosselFocoComponent<T = unknown> implements AfterViewInit, OnDes
     if (isPlatformBrowser(this.plataforma)) {
       // espera o layout (e as fontes) assentarem antes de centralizar o primeiro item
       setTimeout(() => this.centralizar(this.foco, false));
+      this.zona.runOutsideAngular(() => this.ouvirGestos());
     }
   }
 
+  /** Rolagem do trilho e deslize no palco: ouvintes passivos, fora da zona do Angular. */
+  private ouvirGestos(): void {
+    const ouvir = (alvo: EventTarget, tipo: string, fn: (e: Event) => void) => {
+      alvo.addEventListener(tipo, fn, { passive: true });
+      this.removedores.push(() => alvo.removeEventListener(tipo, fn));
+    };
+    const noPalco = (e: Event) => !!(e.target as Element | null)?.closest?.('.palco');
+    if (this.trilho) {
+      ouvir(this.trilho.nativeElement, 'scroll', () => this.aoRolar());
+    }
+    ouvir(this.host.nativeElement, 'touchstart', (e) => noPalco(e) && this.aoTocar(e as TouchEvent));
+    ouvir(this.host.nativeElement, 'touchend', (e) => noPalco(e) && this.zona.run(() => this.aoSoltar(e as TouchEvent)));
+  }
+
   ngOnDestroy(): void {
+    this.removedores.forEach((remover) => remover());
     if (this.quadro && typeof cancelAnimationFrame !== 'undefined') {
       cancelAnimationFrame(this.quadro);
     }
@@ -164,8 +189,10 @@ export class CarrosselFocoComponent<T = unknown> implements AfterViewInit, OnDes
     this.quadro = requestAnimationFrame(() => {
       this.quadro = 0;
       const mais = this.maisPertoDoCentro();
-      if (mais >= 0) {
-        this.focar(mais);
+      if (mais >= 0 && mais !== this.foco) {
+        this.foco = mais;
+        // fora da zona do Angular: atualiza só este componente
+        this.cdr.detectChanges();
       }
     });
   }

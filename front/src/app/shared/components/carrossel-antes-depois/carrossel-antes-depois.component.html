@@ -1,6 +1,6 @@
 <div class="carrossel" role="group" aria-roledescription="carrossel" aria-label="Antes e depois dos projetos">
-  <ul #trilho class="trilho" (scroll)="aoRolar()">
-    <li *ngFor="let p of projetos; let i = index" class="par" role="group" aria-roledescription="slide" [attr.aria-label]="i + 1 + ' de ' + projetos.length">
+  <ul #trilho class="trilho">
+    <li *ngFor="let p of projetos; let i = index" class="par" [attr.aria-label]="i + 1 + ' de ' + projetos.length">
       <div class="par__quadro" [style.--razao]="p.razao || 1.6">
         <app-antes-depois
           class="par__fotos"

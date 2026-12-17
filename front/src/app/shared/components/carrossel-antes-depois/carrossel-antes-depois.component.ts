@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, Input, NgZone, OnDestroy, ViewChild } from '@angular/core';
 
 import { contador } from '@core/utils/contador.util';
 
@@ -18,6 +18,7 @@ export interface ParAntesDepois {
  * Carrossel de pares antes/depois (home e portfólio): um por tela, na largura toda, com o nome e o ambiente sobre a foto.
  * Setas, contador e deslize no celular (scroll-snap nativo). Cada par aparece na própria proporção (`razao`), centralizado e com altura máxima.
  * O divisor só é arrastado pela alça, para o resto da foto continuar livre para deslizar de um par para o outro.
+ * A rolagem é ouvida fora da zona do Angular (ouvinte passivo): a detecção de mudanças só roda quando o par muda.
  */
 @Component({
   selector: 'app-carrossel-antes-depois',
@@ -25,7 +26,7 @@ export interface ParAntesDepois {
   styleUrls: ['./carrossel-antes-depois.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CarrosselAntesDepoisComponent {
+export class CarrosselAntesDepoisComponent implements AfterViewInit, OnDestroy {
   /** Só projetos com `antes` e `depois`. */
   @Input() projetos: ParAntesDepois[] = [];
   /** Ressalva curta ao lado do contador (ex.: fotos ilustrativas). */
@@ -35,7 +36,23 @@ export class CarrosselAntesDepoisComponent {
 
   @ViewChild('trilho') private trilho?: ElementRef<HTMLElement>;
 
-  constructor(private readonly cdr: ChangeDetectorRef) {}
+  private removerOuvinte?: () => void;
+
+  constructor(private readonly cdr: ChangeDetectorRef, private readonly zona: NgZone) {}
+
+  ngAfterViewInit(): void {
+    const trilho = this.trilho?.nativeElement;
+    if (!trilho) {
+      return;
+    }
+    const fn = () => this.aoRolar();
+    this.zona.runOutsideAngular(() => trilho.addEventListener('scroll', fn, { passive: true }));
+    this.removerOuvinte = () => trilho.removeEventListener('scroll', fn);
+  }
+
+  ngOnDestroy(): void {
+    this.removerOuvinte?.();
+  }
 
   get contador(): string {
     return contador(this.indice, this.projetos.length);
@@ -58,7 +75,7 @@ export class CarrosselAntesDepoisComponent {
     const atual = this.limitar(Math.round(trilho.scrollLeft / trilho.clientWidth));
     if (atual !== this.indice) {
       this.indice = atual;
-      this.cdr.markForCheck();
+      this.cdr.detectChanges();
     }
   }
 
