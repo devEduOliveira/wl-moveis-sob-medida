@@ -1,4 +1,3 @@
-import { srcsetImagem } from '@core/utils/imagem.util';
 import { foto, NomeFoto } from '@shared/constants/fotos.constant';
 import { Ambiente } from '../../portfolio/models/projeto.model';
 
@@ -37,7 +36,8 @@ export const HERO = {
   titulo: 'Móveis sob medida que cabem na sua vida',
   texto: 'Projetamos e fabricamos cada ambiente do seu jeito, do desenho à instalação.',
   imagem: heroFoto.src,
-  srcset: srcsetImagem(heroFoto.src),
+  /** Recorte em retrato da mesma foto, para o celular em pé (scripts/gerar-imagens.js, RECORTES). */
+  imagemRetrato: heroFoto.src.replace(/-960\.webp$/, '-retrato-720.webp'),
   alt: heroFoto.alt,
 };
 

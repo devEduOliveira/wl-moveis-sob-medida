@@ -21,16 +21,26 @@
     <div class="container">
       <p class="sr-only" role="status">{{ v.projetos?.length }} {{ v.projetos?.length === 1 ? 'projeto' : 'projetos' }}</p>
       <ul class="mosaico" *ngIf="v.projetos?.length; else vazio">
-        <li *ngFor="let p of v.projetos; trackBy: trackSlug" class="mosaico__item" appRevelar>
+        <li *ngFor="let p of v.projetos; let i = index; trackBy: trackSlug" class="mosaico__item" appRevelar>
           <a class="tile" [routerLink]="['/portfolio', p.slug]" [attr.aria-label]="'Ver projeto ' + p.titulo + ', ' + p.ambiente">
-            <img
-              class="tile__imagem"
-              [src]="p.capa.src"
-              [attr.srcset]="srcset(p.capa.src) || null"
-              sizes="(min-width: 1600px) 25vw, (min-width: 1024px) 33vw, 50vw"
-              [alt]="p.capa.alt"
-              loading="lazy"
-            />
+            <!-- A primeira linha do mosaico aparece ao abrir a página (é o LCP): sem lazy. -->
+            <picture>
+              <source
+                type="image/avif"
+                [attr.srcset]="foto(p.capa.src).avif"
+                sizes="(min-width: 1600px) 25vw, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 58vw"
+              />
+              <img
+                class="tile__imagem"
+                [src]="p.capa.src"
+                [attr.srcset]="foto(p.capa.src).webp"
+                sizes="(min-width: 1600px) 25vw, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 58vw"
+                [attr.width]="foto(p.capa.src).largura"
+                [attr.height]="foto(p.capa.src).altura"
+                [alt]="p.capa.alt"
+                [attr.loading]="i < 4 ? null : 'lazy'"
+              />
+            </picture>
             <span class="tile__overlay">
               <span class="tile__ambiente">{{ p.ambiente }}</span>
               <span class="tile__titulo">{{ p.titulo }}</span>

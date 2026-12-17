@@ -45,3 +45,12 @@ Todas do Unsplash, sob a Unsplash License, baixadas em dezembro de 2026. Autor e
 | `puxador-concha-ferro-*.webp`                | brown wooden drawer with silver door knob                     | Erik Mclean (@introspectivedsgn)        | [página](https://unsplash.com/photos/brown-wooden-drawer-with-silver-door-knob-3bvC7wzbFnI)        |
 | `puxador-perfil-slim-verde-*.webp`           | a group of electrical towers                                  | Mariane Deroy (@mariane_deroy)          | [página](https://unsplash.com/photos/a-group-of-electrical-towers-lzx83OE11no)                     |
 | `puxador-perfil-aba-dourada-*.webp`          | a close up of a white dresser with brass handles              | Eline Marrieth (@elinemarrieth)         | [página](https://unsplash.com/photos/a-close-up-of-a-white-dresser-with-brass-handles-1PISEieR0Bo) |
+
+## Fontes
+
+Servidas pelo próprio site (`src/assets/fontes/`), sob a [SIL Open Font License 1.1](https://openfontlicense.org), com o texto da licença ao lado de cada arquivo.
+
+| Arquivo                        | Fonte                                    | Origem                     | Observação                                                    |
+| ------------------------------ | ---------------------------------------- | -------------------------- | ------------------------------------------------------------- |
+| `playfair-display-latin.woff2` | Playfair Display (Claus Eggers Sørensen) | Google Fonts, subset latin | Sem modificação (a licença reserva o nome "Playfair Display") |
+| `manrope-400-600.woff2`        | Manrope (Mikhail Sharanda)               | Google Fonts, subset latin | Eixo de peso limitado a 400-600                               |

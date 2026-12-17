@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, Input, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 
-import { srcsetImagem } from '@core/utils/imagem.util';
+import { imagemResponsiva } from '@core/utils/imagem.util';
 import { ItemServico, ROTA_PORTFOLIO } from '../inicio-pagina/inicio.conteudo';
 
 /** Deslize horizontal mínimo (px) sobre a foto para trocar de ambiente. */
@@ -25,7 +25,7 @@ export class VitrineServicosComponent implements OnInit, OnDestroy {
   @Input() servicos: ItemServico[] = [];
 
   readonly rota = ROTA_PORTFOLIO;
-  readonly srcset = srcsetImagem;
+  readonly foto = imagemResponsiva;
 
   ativo = 0;
   /** O visitante está com o mouse ou o foco na lista. */

@@ -17,12 +17,9 @@ import { CardProjetoComponent } from './components/card-projeto/card-projeto.com
 import { ChipFiltroComponent } from './components/chip-filtro/chip-filtro.component';
 import { EstadoVazioComponent } from './components/estado-vazio/estado-vazio.component';
 import { EstrelasComponent } from './components/estrelas/estrelas.component';
-import { FooterComponent } from './components/footer/footer.component';
-import { IconeComponent } from './components/icone/icone.component';
-import { HeaderComponent } from './components/header/header.component';
+import { ComponentesLayoutModule } from './componentes-layout.module';
 import { MapaSobDemandaComponent } from './components/mapa-sob-demanda/mapa-sob-demanda.component';
 import { SecaoComponent } from './components/secao/secao.component';
-import { WhatsappFlutuanteComponent } from './components/whatsapp-flutuante/whatsapp-flutuante.component';
 import { AutofocoDirective } from './directives/autofoco.directive';
 import { ControleCampoDirective } from './directives/controle-campo.directive';
 import { ParallaxDirective } from './directives/parallax.directive';
@@ -44,11 +41,7 @@ const DECLARACOES = [
   AccordionComponent,
   AntesDepoisComponent,
   ChipFiltroComponent,
-  HeaderComponent,
-  IconeComponent,
-  FooterComponent,
   SecaoComponent,
-  WhatsappFlutuanteComponent,
   MapaSobDemandaComponent,
   AutofocoDirective,
   ControleCampoDirective,
@@ -60,8 +53,8 @@ const DECLARACOES = [
 /** Peças reutilizáveis. Cada feature importa este módulo; ele não tem providers (serviços singleton ficam no core). */
 @NgModule({
   declarations: DECLARACOES,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, ComponentesLayoutModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  exports: [CommonModule, FormsModule, ReactiveFormsModule, ...DECLARACOES],
+  exports: [CommonModule, FormsModule, ReactiveFormsModule, ComponentesLayoutModule, ...DECLARACOES],
 })
 export class SharedModule {}

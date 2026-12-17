@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { ConfigService } from '@core/services/config.service';
-import { srcsetImagem } from '@core/utils/imagem.util';
+import { imagemResponsiva } from '@core/utils/imagem.util';
 import { CHAMADA, ETAPAS, HERO_SOBRE, INTRO, OFICINA } from './sobre.conteudo';
 
 /** Sobre: foto de abertura, intro curta, as quatro etapas, números em faixa, a oficina e a chamada para o orçamento. */
@@ -17,7 +17,7 @@ export class SobrePaginaComponent {
   readonly etapas = ETAPAS;
   readonly oficina = OFICINA;
   readonly chamada = CHAMADA;
-  readonly srcset = srcsetImagem;
+  readonly foto = imagemResponsiva;
   readonly numeros: { valor: string; rotulo: string }[];
 
   constructor(config: ConfigService) {

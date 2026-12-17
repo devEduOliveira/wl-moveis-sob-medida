@@ -3,18 +3,22 @@
   <app-estado-vazio *ngIf="depoimentos.length === 0; else lista" mensagem="Ainda não há depoimentos."></app-estado-vazio>
   <ng-template #lista>
     <div class="grade">
-      <app-card-depoimento *ngFor="let d of depoimentos" [texto]="d.texto" [autor]="d.autor" [detalhe]="d.local" [nota]="d.nota">
+      <app-card-depoimento *ngFor="let d of depoimentos; let primeiro = first" [texto]="d.texto" [autor]="d.autor" [detalhe]="d.local" [nota]="d.nota">
         <div class="extras">
           <app-badge-ambiente>{{ d.ambiente }}</app-badge-ambiente>
-          <img
-            *ngIf="d.foto"
-            class="foto"
-            [src]="d.foto.src"
-            [attr.srcset]="srcset(d.foto.src) || null"
-            sizes="(min-width: 1024px) 380px, 90vw"
-            [alt]="d.foto.alt"
-            loading="lazy"
-          />
+          <picture *ngIf="d.foto">
+            <source type="image/avif" [attr.srcset]="foto(d.foto.src).avif" sizes="(min-width: 768px) 380px, 100vw" />
+            <img
+              class="foto"
+              [src]="d.foto.src"
+              [attr.srcset]="foto(d.foto.src).webp"
+              sizes="(min-width: 768px) 380px, 100vw"
+              [attr.width]="foto(d.foto.src).largura"
+              [attr.height]="foto(d.foto.src).altura"
+              [alt]="d.foto.alt"
+              [attr.loading]="primeiro ? null : 'lazy'"
+            />
+          </picture>
         </div>
       </app-card-depoimento>
     </div>
