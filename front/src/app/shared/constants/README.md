@@ -1,3 +1,3 @@
 # shared/constants
 
-Constantes compartilhadas (`ROTULOS_STATUS`): textos, limites, chaves.
+Constantes compartilhadas (`foto()`: caminho e texto alternativo de cada foto do catálogo).

@@ -23,7 +23,6 @@ import { AutofocoDirective } from './directives/autofoco.directive';
 import { ControleCampoDirective } from './directives/controle-campo.directive';
 import { ParallaxDirective } from './directives/parallax.directive';
 import { RevelarDirective } from './directives/revelar.directive';
-import { RotuloStatusPipe } from './pipes/rotulo-status.pipe';
 
 const DECLARACOES = [
   EstadoVazioComponent,
@@ -45,7 +44,6 @@ const DECLARACOES = [
   ControleCampoDirective,
   ParallaxDirective,
   RevelarDirective,
-  RotuloStatusPipe,
 ];
 
 /** Peças reutilizáveis. Cada feature importa este módulo; ele não tem providers (serviços singleton ficam no core). */
