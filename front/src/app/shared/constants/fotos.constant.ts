@@ -10,11 +10,11 @@ export interface FotoCatalogo {
 /** Descrição de cada foto de `assets/img` (origem e licença em CREDITOS.md). O nome é o caminho dentro de `assets/img`, sem a largura e a extensão. */
 const DESCRICOES = {
   'home/hero/cozinha-planejada-verde-com-ilha': 'Cozinha planejada com armários verde-claros e em tom de madeira, ilha com cooktop e cristaleira iluminada',
-  'home/servicos/armario-cozinha-grafite-cristaleira': 'Armários de cozinha cinza grafite com nichos para geladeira e fornos e cristaleira iluminada',
-  'home/servicos/quarto-de-casal-bege': 'Quarto de casal em tons de bege, com cabeceira em painéis verticais, criado-mudo e porta espelhada',
-  'home/servicos/gabinete-banheiro-amadeirado': 'Gabinete de banheiro em tom de madeira, com gavetas, nichos abertos e bancada branca',
-  'home/servicos/closet-amadeirado-led': 'Closet em tom de madeira, com cabideiros, gavetas e iluminação em LED',
-  'home/servicos/home-office-painel-led': 'Home office com bancada em tom de madeira, moldura com LED e coluna de nichos',
+  'home/ambientes/armario-cozinha-grafite-cristaleira': 'Armários de cozinha cinza grafite com nichos para geladeira e fornos e cristaleira iluminada',
+  'home/ambientes/quarto-de-casal-bege': 'Quarto de casal em tons de bege, com cabeceira em painéis verticais, criado-mudo e porta espelhada',
+  'home/ambientes/gabinete-banheiro-amadeirado': 'Gabinete de banheiro em tom de madeira, com gavetas, nichos abertos e bancada branca',
+  'home/ambientes/closet-amadeirado-led': 'Closet em tom de madeira, com cabideiros, gavetas e iluminação em LED',
+  'home/ambientes/home-office-painel-led': 'Home office com bancada em tom de madeira, moldura com LED e coluna de nichos',
   'home/orcamento/closet-amadeirado-led-faixa': 'Gavetas e bancadas de um closet em tom de madeira',
   'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01':
     'Cozinha planejada com armários verde-claros e em tom de madeira, ilha com cooktop e cristaleira iluminada',
@@ -46,7 +46,20 @@ const DESCRICOES = {
 
 export type NomeFoto = keyof typeof DESCRICOES;
 
+/**
+ * Usos que mostram a mesma foto de outro nome: apontam para o arquivo dele (um arquivo por foto, baixado uma vez só), mas
+ * mantêm o próprio texto alternativo. O "depois" de cada comparativo é a foto 01 do projeto, e o hero é a da cozinha gourmet.
+ */
+const MESMO_ARQUIVO: { [nome in NomeFoto]?: NomeFoto } = {
+  'home/hero/cozinha-planejada-verde-com-ilha': 'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01',
+  'antes-depois/cozinha-1/depois': 'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01',
+  'antes-depois/closet/depois': 'portfolio/closet-aberto/closet-amadeirado-led-01',
+  'antes-depois/banheiro/depois': 'portfolio/banheiro-amadeirado/gabinete-banheiro-amadeirado-01',
+  'antes-depois/escritorio/depois': 'portfolio/escritorio-home-office/home-office-painel-led-01',
+  'antes-depois/cozinha-2/depois': 'portfolio/cozinha-armario-grafite/armario-cozinha-grafite-cristaleira-01',
+};
+
 /** Foto do catálogo, pronta para `[src]` e `[alt]` (a versão de 960px). */
 export function foto(nome: NomeFoto): FotoCatalogo {
-  return { src: caminhoImagem(nome), alt: DESCRICOES[nome] };
+  return { src: caminhoImagem(MESMO_ARQUIVO[nome] || nome), alt: DESCRICOES[nome] };
 }

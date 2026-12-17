@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { ConfigService } from '@core/services/config.service';
 import { imagemResponsiva } from '@core/utils/imagem.util';
-import { COMPARACOES, DEPOIMENTOS, HERO, FUNDO_ORCAMENTO, LEGENDA_COMPARACAO, PORTFOLIO, ROTA_ORCAMENTO, ROTA_PORTFOLIO, SERVICOS } from './inicio.conteudo';
+import {
+  COMPARACOES,
+  DEPOIMENTOS,
+  HERO,
+  FUNDO_ORCAMENTO,
+  LEGENDA_COMPARACAO,
+  PORTFOLIO,
+  ROTA_ORCAMENTO,
+  ROTA_PORTFOLIO,
+  AMBIENTES_VITRINE,
+} from './inicio.conteudo';
 
 /** Home: hero, mural do portfólio, ambientes (levam ao portfólio filtrado), antes e depois, depoimentos, chamada final e contato. Conteúdo estático. */
 @Component({
@@ -14,7 +24,7 @@ import { COMPARACOES, DEPOIMENTOS, HERO, FUNDO_ORCAMENTO, LEGENDA_COMPARACAO, PO
 export class InicioPaginaComponent {
   readonly hero = HERO;
   readonly portfolio = PORTFOLIO;
-  readonly servicos = SERVICOS;
+  readonly ambientes = AMBIENTES_VITRINE;
   readonly comparacoes = COMPARACOES;
   readonly legendaComparacao = LEGENDA_COMPARACAO;
   readonly depoimentos = DEPOIMENTOS;

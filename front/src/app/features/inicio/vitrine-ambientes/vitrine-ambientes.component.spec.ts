@@ -1,21 +1,21 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { SERVICOS } from '../inicio-pagina/inicio.conteudo';
+import { AMBIENTES_VITRINE } from '../inicio-pagina/inicio.conteudo';
 import { InicioModule } from '../inicio.module';
-import { TEMPO_AMBIENTE, VitrineServicosComponent } from './vitrine-servicos.component';
+import { TEMPO_AMBIENTE, VitrineAmbientesComponent } from './vitrine-ambientes.component';
 
-describe('VitrineServicosComponent', () => {
-  let f: ComponentFixture<VitrineServicosComponent>;
+describe('VitrineAmbientesComponent', () => {
+  let f: ComponentFixture<VitrineAmbientesComponent>;
   let el: HTMLElement;
-  let c: VitrineServicosComponent;
+  let c: VitrineAmbientesComponent;
 
   function montar(automatico = true): void {
     TestBed.configureTestingModule({ imports: [InicioModule, RouterTestingModule] });
-    f = TestBed.createComponent(VitrineServicosComponent);
+    f = TestBed.createComponent(VitrineAmbientesComponent);
     c = f.componentInstance;
     c.automatico = automatico;
-    c.servicos = SERVICOS;
+    c.ambientes = AMBIENTES_VITRINE;
     el = f.nativeElement;
     f.detectChanges();
   }
@@ -37,7 +37,7 @@ describe('VitrineServicosComponent', () => {
 
   it('mostra uma foto por ambiente, um só indicador no primeiro item e nenhuma marca de tempo', fakeAsync(() => {
     montar();
-    expect(el.querySelectorAll('.vitrine__foto').length).toBe(SERVICOS.length);
+    expect(el.querySelectorAll('.vitrine__foto').length).toBe(AMBIENTES_VITRINE.length);
     expect(el.querySelectorAll('.vitrine__foto--ativa').length).toBe(1);
     expect(ativos()).toEqual([0]);
     expect(el.querySelectorAll('.vitrine__indicador').length).toBe(1);
@@ -48,9 +48,9 @@ describe('VitrineServicosComponent', () => {
 
   it('troca sozinho, movendo o indicador, e volta ao começo no fim', fakeAsync(() => {
     montar();
-    SERVICOS.forEach((_, i) => {
+    AMBIENTES_VITRINE.forEach((_, i) => {
       passar();
-      const esperado = (i + 1) % SERVICOS.length;
+      const esperado = (i + 1) % AMBIENTES_VITRINE.length;
       expect(ativos()).toEqual([esperado]);
       expect(indicador().style.transform).toBe(`translateY(${esperado * 100}%)`);
     });
@@ -98,10 +98,10 @@ describe('VitrineServicosComponent', () => {
     c.aoSoltarToque(toque(200, 100));
     c.aoTocar(toque(100, 100));
     c.aoSoltarToque(toque(200, 100));
-    expect(c.ativo).toBe(SERVICOS.length - 1);
+    expect(c.ativo).toBe(AMBIENTES_VITRINE.length - 1);
     c.aoTocar(toque(100, 100));
     c.aoSoltarToque(toque(150, 300));
-    expect(c.ativo).toBe(SERVICOS.length - 1);
+    expect(c.ativo).toBe(AMBIENTES_VITRINE.length - 1);
   });
 
   it('com "reduzir movimento" não troca sozinho', fakeAsync(() => {

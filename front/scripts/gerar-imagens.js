@@ -22,7 +22,7 @@ const LARGURAS = [480, 720, 960, 1600];
 const PADRAO = /^(.+)-(\d+)\.webp$/;
 
 /** nome -> proporção (largura / altura) do recorte central em retrato; larguras de 480 e 720 px. */
-const RECORTES = { 'home/hero/cozinha-planejada-verde-com-ilha': 9 / 16 };
+const RECORTES = { 'portfolio/cozinha-gourmet/cozinha-planejada-verde-com-ilha-01': 9 / 16 };
 const LARGURAS_RETRATO = [480, 720];
 
 async function gerarRecortes() {

@@ -14,7 +14,7 @@ export interface ItemPortfolio {
   rota: string;
 }
 
-export interface ItemServico {
+export interface ItemAmbiente {
   imagem: string;
   alt: string;
   titulo: string;
@@ -69,26 +69,30 @@ export const PORTFOLIO: ItemPortfolio[] = [
   item('portfolio/quarto-casal/quarto-de-casal-bege-01', { ambiente: 'Quarto', titulo: 'Quarto de casal em tons de bege', rota: '/portfolio/quarto-casal' }),
 ];
 
-const servico = (nome: NomeFoto, resto: Omit<ItemServico, 'imagem' | 'alt'>): ItemServico => ({ imagem: foto(nome).src, alt: foto(nome).alt, ...resto });
+const ambiente = (nome: NomeFoto, resto: Omit<ItemAmbiente, 'imagem' | 'alt'>): ItemAmbiente => ({ imagem: foto(nome).src, alt: foto(nome).alt, ...resto });
 
-export const SERVICOS: ItemServico[] = [
-  servico('home/servicos/armario-cozinha-grafite-cristaleira', {
+export const AMBIENTES_VITRINE: ItemAmbiente[] = [
+  ambiente('home/ambientes/armario-cozinha-grafite-cristaleira', {
     titulo: 'Cozinha',
     descricao: 'Armários, bancadas e ilhas pensados para a sua rotina.',
     ambiente: 'cozinha',
   }),
-  servico('home/servicos/quarto-de-casal-bege', {
+  ambiente('home/ambientes/quarto-de-casal-bege', {
     titulo: 'Quarto',
     descricao: 'Guarda-roupas, cabeceiras e painéis que aproveitam cada centímetro.',
     ambiente: 'quarto',
   }),
-  servico('home/servicos/gabinete-banheiro-amadeirado', {
+  ambiente('home/ambientes/gabinete-banheiro-amadeirado', {
     titulo: 'Banheiro',
     descricao: 'Gabinetes e nichos resistentes à umidade, com acabamento fino.',
     ambiente: 'banheiro',
   }),
-  servico('home/servicos/closet-amadeirado-led', { titulo: 'Closet', descricao: 'Nichos, gavetas e iluminação para deixar tudo à vista.', ambiente: 'closet' }),
-  servico('home/servicos/home-office-painel-led', {
+  ambiente('home/ambientes/closet-amadeirado-led', {
+    titulo: 'Closet',
+    descricao: 'Nichos, gavetas e iluminação para deixar tudo à vista.',
+    ambiente: 'closet',
+  }),
+  ambiente('home/ambientes/home-office-painel-led', {
     titulo: 'Escritório',
     descricao: 'Bancadas e estantes funcionais para trabalhar com conforto.',
     ambiente: 'escritório',

@@ -1,6 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 
+import { ALTURA_CABECALHO } from '@core/config/layout.config';
 import { srcsetImagem } from '@core/utils/imagem.util';
 import { AVISO_AMOSTRAS, AVISO_PUXADORES, GRUPOS_MDF, PADROES_MDF, PUXADORES } from '../mostruario.conteudo';
 import { GrupoMdf, GrupoPadroes, PadraoMdf } from '../mostruario.models';
@@ -56,7 +57,7 @@ export class MostruarioPaginaComponent {
     // Se as abas já estavam presas no topo, a aba nova começa do começo.
     const raiz = this.conteudo?.nativeElement;
     if (raiz && raiz.getBoundingClientRect().top < 0) {
-      this.rolagem.scrollToPosition([0, raiz.getBoundingClientRect().top + this.rolagem.getScrollPosition()[1] - 72]);
+      this.rolagem.scrollToPosition([0, raiz.getBoundingClientRect().top + this.rolagem.getScrollPosition()[1] - ALTURA_CABECALHO]);
     }
   }
 

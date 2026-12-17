@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, Input, NgZone, OnDestroy, OnInit, PLATFORM_ID } from '@angular/core';
 
 import { imagemResponsiva } from '@core/utils/imagem.util';
-import { ItemServico, ROTA_PORTFOLIO } from '../inicio-pagina/inicio.conteudo';
+import { ItemAmbiente, ROTA_PORTFOLIO } from '../inicio-pagina/inicio.conteudo';
 
 /** Deslize horizontal mínimo (px) sobre a foto para trocar de ambiente. */
 const DESLIZE_MINIMO = 40;
@@ -16,13 +16,13 @@ export const TEMPO_AMBIENTE = 5000;
  * ou deslizar na foto escolhe o ambiente e encerra a troca automática. Com "reduzir movimento" não troca sozinho.
  */
 @Component({
-  selector: 'app-vitrine-servicos',
-  templateUrl: './vitrine-servicos.component.html',
-  styleUrls: ['./vitrine-servicos.component.scss'],
+  selector: 'app-vitrine-ambientes',
+  templateUrl: './vitrine-ambientes.component.html',
+  styleUrls: ['./vitrine-ambientes.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class VitrineServicosComponent implements OnInit, OnDestroy {
-  @Input() servicos: ItemServico[] = [];
+export class VitrineAmbientesComponent implements OnInit, OnDestroy {
+  @Input() ambientes: ItemAmbiente[] = [];
 
   readonly rota = ROTA_PORTFOLIO;
   readonly foto = imagemResponsiva;
@@ -93,7 +93,7 @@ export class VitrineServicosComponent implements OnInit, OnDestroy {
 
   private agendar(): void {
     this.parar();
-    if (!this.automatico || this.escolhido || this.apontando || this.servicos.length < 2) {
+    if (!this.automatico || this.escolhido || this.apontando || this.ambientes.length < 2) {
       return;
     }
     // Fora da zona do Angular: um timer sempre pendente impediria o prerender e os testes de estabilizarem.
@@ -118,7 +118,7 @@ export class VitrineServicosComponent implements OnInit, OnDestroy {
   }
 
   private circular(i: number): number {
-    const n = this.servicos.length;
+    const n = this.ambientes.length;
     return n ? ((i % n) + n) % n : 0;
   }
 }
